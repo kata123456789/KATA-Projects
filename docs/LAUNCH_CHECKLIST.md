@@ -33,10 +33,17 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] Bootstrap the first admin account through a privileged, documented process (there is no admin signup), then confirm it can sign in only at `/admin/login`.
 - [ ] Choose the host and domain. Set `APP_URL` (HTTPS), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` per environment.
 - [ ] Configure Supabase Auth: set the Site URL, add `APP_URL/auth/callback**` to the redirect allow list, enable email/password, and choose the Confirm email setting.
-- [ ] Configure reliable SMTP and the Confirm signup and Reset password email templates (`docs/AUTH_SETUP.md`). Test delivery to a real mailbox.
-- [ ] Set up error monitoring/logging and database backups, and write a restore procedure.
+- [ ] Configure reliable SMTP and the Confirm signup and Reset password email templates (`docs/AUTH_SETUP.md`). Test delivery to a real mailbox. Supabase's built-in mailer is heavily rate-limited, so signup confirmation and password reset will fail at real volume without a proper SMTP provider.
+- [ ] Set up error monitoring/logging and database backups, and write a restore procedure. As of 9 December the code has no error-tracking, analytics or logging integration.
 
-## 4. Remove demo content (test archive)
+## 4. Scale and operations (needed for many users)
+
+- [ ] **Public images bypass the CDN.** Every public image is served through `/api/media/[id]` with `Cache-Control: private, max-age=300`, so each new visitor's image requests run a server function and download from Supabase Storage. The 60 s in-memory cache (`lib/media/server.ts`) only helps the instance that filled it. Serve approved, published images with public CDN caching (or from public derivative copies) while drafts and review media stay private, and keep unpublish invalidation working.
+- [ ] **Bot and abuse protection.** Add bot protection or a server-checked CAPTCHA to signup, login, password reset and reports, in addition to the `X-Forwarded-For` check in section 2 (`app/api/projects/[slug]/reports/route.ts`).
+- [ ] **Moderation capacity.** Every submission waits for a human admin. Decide how many reviewers are needed, the target review time students are told, and how reviewers learn that the queue is growing.
+- [ ] **Load and plan limits.** Load-test the public pages, search and image delivery against the production Supabase plan's limits on database connections, storage egress and auth email, and choose plans that match expected traffic.
+
+## 5. Remove demo content (test archive)
 
 - [ ] **Demo batch 1:** six projects from `scripts/demo-projects.json` (`demo-` slugs, "Demo:" titles, covers from `demo pics/`). There is **no removal script yet**; write and run one, then delete their Storage objects.
 - [ ] **Demo batch 2 (added 9 December):** 40 projects. Run `npx supabase db query --linked -f scripts/demo-batch2-remove.sql`, then `node --env-file=.env.local scripts/demo-batch2.mjs --remove-images`.
@@ -45,7 +52,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] Remove placeholder copy taken from the `Design Screens/` mockups from shipped pages.
 - [ ] Confirm that `/dev/*` routes return 404 in the production build.
 
-## 5. Verification still outstanding
+## 6. Verification still outstanding
 
 - [ ] End-to-end signed-in journeys: signup, email confirmation, login, logout and password reset with real email delivery, and session expiry.
 - [ ] Student journey: create a project, complete Overview, Research, Media and Review, upload in the browser (picker, progress, retry, refresh, mobile), preview, submit, edit after approval, bookmarks and settings.
@@ -56,12 +63,21 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] Re-run every rollback-only permission suite in `tests/*.sql` and the HTTP/parallel scripts against a disposable database, after the final migrations.
 - [ ] Final gate: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `git diff --check` all pass.
 
-## 6. SEO, polish and documentation
+## 7. SEO, polish and documentation
 
 - [ ] Add `app/robots.ts` and `app/sitemap.ts` (published projects, categories, opportunities, blog), plus default Open Graph metadata and images.
 - [ ] Check page titles and descriptions on all public routes, and confirm that admin, dashboard and auth pages are `noindex`.
 - [ ] Rewrite `README.md`: it still describes unfinished features. Cover setup, migrations, secrets, admin bootstrap, deployment and known limitations.
-- [ ] **Commit the work.** The repository has one commit, and roughly 150 files are modified or untracked. Commit in reviewable pieces and confirm `.env.local`, test credentials and `demo pics/` are not committed.
+- [ ] **Commit the work.** As of 9 December the working tree is clean and the repository has 6 commits. Keep committing in reviewable pieces, and before launch confirm that `.env.local`, test credentials and `demo pics/` were never committed.
 - [ ] Write the final honest readiness report in `docs/IMPLEMENTATION_PROGRESS.md`.
+
+## Suggested order
+
+1. Owner and legal decisions (section 1).
+2. Production Supabase project, SMTP, monitoring and backups (section 3).
+3. CDN caching for public images and bot protection (section 4).
+4. Demo content removal (section 5).
+5. End-to-end, accessibility and permission verification (section 6).
+6. robots, sitemap, README and the final readiness report (section 7).
 
 This list is a release gate, not legal advice and not a claim that the draft policies are complete.

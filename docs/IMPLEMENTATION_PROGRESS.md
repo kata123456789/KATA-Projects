@@ -556,3 +556,7 @@ After each prompt, change the relevant milestone status and checklist, add dated
 ## 9 December 2026 — Launch checklist consolidated
 
 At the owner's request, rewrote `docs/LAUNCH_CHECKLIST.md` as the single pre-launch to-do list. It merges the open items scattered across the progress log and the media, auth, reports, responsive and accessibility docs into six sections: owner/legal, security, production environment, demo removal, verification, and SEO/docs. New gaps found while compiling it: demo batch 1 (six projects) has no removal script, there is no `robots.ts`/`sitemap.ts`, the README is out of date, and most of the work is uncommitted (one commit in the repository). This was a documentation change only, so no checks were run.
+
+## 9 December 2026 — Launch checklist: scale and operations
+
+At the owner's request, added the production-readiness review to `docs/LAUNCH_CHECKLIST.md`. A new section 4 covers scale and operations: public images bypass the CDN (served through `/api/media/[id]` as `private, max-age=300`), bot/CAPTCHA protection for signup, login, reset and reports, moderation capacity, and load/plan limits. The SMTP and monitoring items now note Supabase's mailer rate limit and that no monitoring integration exists. The commit item was corrected (clean tree, 6 commits), later sections were renumbered, and a suggested order was added. This was a documentation change only, so no checks were run.
