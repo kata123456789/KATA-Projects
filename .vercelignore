@@ -1,0 +1,9 @@
+.env*
+!.env.example
+Design Screens
+design_files
+design-references
+demo pics
+.next
+node_modules
+tsconfig.tsbuildinfo
