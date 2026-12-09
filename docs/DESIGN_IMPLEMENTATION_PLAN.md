@@ -1,5 +1,7 @@
 # Design implementation plan
 
+> **1 November 2026 owner update:** The owner supplied [Illos](https://illos.dev/) and [beUI Pro](https://pro.beui.dev/) as broad design references and authorized a new visual direction while retaining all archive features. The reference study and route mapping in [REFERENCE_DESIGN_STUDY.md](REFERENCE_DESIGN_STUDY.md) now governs colors, typography, supporting illustration, surfaces, and motion. The V2 specification still governs behavior, public data, routes, permissions and the four/three-column browse rule. The five repository screenshots remain layout and information-hierarchy references, not a strict monochrome styling target. Earlier sections below record the original screenshot-aligned handoff and historical decisions; apply the dated update when they conflict on styling.
+
 **Scope:** Prompt 02 design handoff. This document specifies future React/Tailwind implementation; it does not claim that any UI or data flow exists yet. V2 sections 1–5 define behavior, and the five files in `design-references/` govern the public visual composition. Use actual approved, currently published records and their `projects.published_revision_id` for every public card, count, search result, detail field, and media link. Screenshot names, repeated copy, counts, bylines, and photos are visual placeholders.
 
 ## Reference comparison and decisions
@@ -66,6 +68,10 @@ Below the header use full-width `ResearchPanel` rows with `--surface-muted`, abo
 
 ## Missing screens using the same language
 
+### Secondary illustration reference
+
+The owner initially supplied [illos.dev](https://illos.dev/) for a small dashboard empty-state illustration. The later Illos and [beUI Pro](https://pro.beui.dev/) direction expanded that reference to the whole product; see [REFERENCE_DESIGN_STUDY.md](REFERENCE_DESIGN_STUDY.md). Original code-native drawings may now support the public hero and empty states. They remain decorative and cannot replace real project media or imply that a drawn project or outcome exists.
+
 | Screen group | Layout and controls to implement later |
 | --- | --- |
 | Auth: `/signup`, `/login`, `/forgot-password`, `/reset-password` | Shared header; 400–460px centered white form column/card; crisp heading, fields with labels above pale-grey fills, black submit, understated related links, field and summary errors. Signup is email/password/confirmation only; reset has request and completion states. Do not add location, school, age, guardian, or role-choice fields. |
@@ -89,4 +95,4 @@ Below the header use full-width `ResearchPanel` rows with `--surface-muted`, abo
 1. In Prompts 03–05, establish tokens, shell, semantic controls, responsive navigation, and reusable layout primitives. Do not introduce alternate public styling.
 2. In Prompts 10–16, connect published-only DTOs to toolbar, card, home, Discover, categories, detail and bookmark flows; make query and count state real before screenshot comparison.
 3. In Prompts 17–26, reuse the shell/forms/detail renderer for student and admin screens, with private media and authorization enforced before preview/upload access.
-4. In Prompts 28–29 and 34, compare browser captures at approximately 1512px against every PNG and also at 1200, 1024, 768, 640, and 390px. Check navbar height/order, hero vertical rhythm, toolbar placement, 4/3-column rule, card density, category count placement, detail split/panels, focus/keyboard and all state screens. Record actual deviations and fixes in the progress tracker; never claim screenshot fidelity from this plan alone.
+4. In Prompts 28–29 and 34, compare browser captures at approximately 1512px against every PNG and also at 1200, 1024, 768, 640, and 390px. Check navbar height/order, hero-to-toolbar flow, 4/3-column rule, card density, category count placement, research readability, focus/keyboard and all state screens. Evaluate the new colors, illustration and motion against the dated reference study, and record actual deviations and fixes in the progress tracker; never claim visual fidelity from this plan alone.

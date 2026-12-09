@@ -1,0 +1,48 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createProjectDraft } from "@/app/actions/project-drafts";
+
+const REQUEST_KEY = "zim-new-project-request";
+
+export function NewProjectStart() {
+  const router = useRouter();
+  const inFlight = useRef(false);
+  const [creating, setCreating] = useState(false);
+  const [error, setError] = useState("");
+
+  async function start() {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setCreating(true);
+    setError("");
+    let key = sessionStorage.getItem(REQUEST_KEY);
+    if (!key) {
+      key = crypto.randomUUID();
+      sessionStorage.setItem(REQUEST_KEY, key);
+    }
+    try {
+      const result = await createProjectDraft(key);
+      if (!result.ok) { setError(result.message); return; }
+      router.replace(`/dashboard/projects/${result.projectId}/edit`);
+    } catch {
+      setError("Connection interrupted. Try again; the same draft will be reused.");
+    } finally {
+      inFlight.current = false;
+      setCreating(false);
+    }
+  }
+
+  return <div className="editor-start">
+    <Link className="editor-back-link" href="/dashboard">← My Projects</Link>
+    <h1>Publish a Project</h1>
+    <p>Document your science fair project for others to learn from. Start with an empty private draft and save as you go.</p>
+    <div className="editor-start-panel">
+      <ol className="editor-start-steps"><li>1 Overview</li><li>2 Research</li><li>3 Media</li><li>4 Review</li></ol>
+      {error && <p className="editor-message editor-message-error" role="alert">{error}</p>}
+      <button className="editor-primary" onClick={start} disabled={creating}>{creating ? "Creating draft…" : "Create private draft"}</button>
+    </div>
+  </div>;
+}

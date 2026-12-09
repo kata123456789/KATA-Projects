@@ -1,0 +1,722 @@
+[
+ {
+  "slug": "demo-seed-germination-salinity",
+  "title": "Demo: Salt Levels and Bean Seed Germination",
+  "category": "biology",
+  "year": 2026,
+  "alt": "Demo illustration: abstract biology graphic for the sample project ‘Salt Levels and Bean Seed Germination’",
+  "summary": "A planned comparison of how sugar-bean seeds germinate when watered with different salt concentrations.",
+  "problem": "Irrigation water in some areas can carry dissolved salts. This demonstration outlines how a school laboratory could test whether salt concentration affects early seed germination.",
+  "objectives": "Prepare a range of salt solutions, germinate equal batches of seeds on damp paper, and compare germination counts and root length over one week.",
+  "methodology": "Five Petri dishes receive ten seeds each on paper towel moistened with 0, 1, 2, 4 or 8 g/L salt solution. Dishes are kept together at room temperature and checked daily for sprouted seeds; root length is measured with a ruler on day seven.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no germination counts and root lengths were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "germination",
+   "salinity",
+   "plants"
+  ]
+ },
+ {
+  "slug": "demo-yeast-respiration-temperature",
+  "title": "Demo: Temperature and Yeast Respiration",
+  "category": "biology",
+  "year": 2025,
+  "alt": "Demo illustration: abstract biology graphic for the sample project ‘Temperature and Yeast Respiration’",
+  "summary": "An outline experiment using balloons on bottles to compare how much gas yeast produces at different water temperatures.",
+  "problem": "Yeast is used in baking and brewing, and its activity depends on conditions. This demonstration shows how temperature effects on respiration could be observed with simple equipment.",
+  "objectives": "Compare carbon dioxide production by yeast and sugar solutions held at several temperatures, using balloon circumference as an indirect measure.",
+  "methodology": "Identical bottles containing warm water, sugar and dried yeast are placed in water baths at about 20, 30, 40 and 50 °C. A balloon is fitted to each neck and its circumference is measured with string every ten minutes for one hour.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no balloon circumference readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "yeast",
+   "respiration",
+   "temperature"
+  ]
+ },
+ {
+  "slug": "demo-hand-washing-bacteria",
+  "title": "Demo: Comparing Hand-Washing Methods",
+  "category": "biology",
+  "year": 2026,
+  "alt": "Demo illustration: abstract biology graphic for the sample project ‘Comparing Hand-Washing Methods’",
+  "summary": "A sample study design comparing bacterial growth on agar after hands are rinsed with water, washed with soap, or cleaned with sanitiser.",
+  "problem": "Hand hygiene reduces the spread of illness, but people wash their hands in different ways. This demonstration outlines a safe classroom comparison under teacher supervision.",
+  "objectives": "Compare visible colony growth on agar plates touched after three cleaning methods, and practise sterile technique and safe disposal.",
+  "methodology": "Volunteers press a fingertip onto a sealed agar plate before and after rinsing with water, washing with soap for twenty seconds, or using alcohol sanitiser. Plates are taped shut, incubated at room temperature, photographed after 48 hours and disposed of by the teacher without opening.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no colony counts or photographs were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "hygiene",
+   "microbiology",
+   "public health"
+  ]
+ },
+ {
+  "slug": "demo-leaf-stomata-survey",
+  "title": "Demo: Stomata Density on Local Tree Leaves",
+  "category": "biology",
+  "year": 2024,
+  "alt": "Demo illustration: abstract biology graphic for the sample project ‘Stomata Density on Local Tree Leaves’",
+  "summary": "A demonstration plan for counting leaf stomata with nail-varnish impressions and a school microscope.",
+  "problem": "Stomata control gas exchange and water loss in leaves. Comparing their density across species can show how plants are adapted to their surroundings.",
+  "objectives": "Make leaf-surface impressions from several local tree species, count stomata in a fixed field of view, and compare upper and lower leaf surfaces.",
+  "methodology": "Clear nail varnish is painted on a leaf surface, allowed to dry, lifted with clear tape and mounted on a slide. Stomata are counted in three fields of view at 400× magnification for each leaf, using five leaves per species.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no stomata counts were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "botany",
+   "microscopy",
+   "leaves"
+  ]
+ },
+ {
+  "slug": "demo-pond-water-microorganisms",
+  "title": "Demo: Microorganisms in Pond Water Samples",
+  "category": "biology",
+  "year": 2025,
+  "alt": "Demo illustration: abstract biology graphic for the sample project ‘Microorganisms in Pond Water Samples’",
+  "summary": "A sample project outline for identifying and tallying visible microorganisms in pond water collected from different spots.",
+  "problem": "Small freshwater organisms are useful indicators of water conditions. This demonstration describes how students could compare samples from shaded and sunny parts of a pond.",
+  "objectives": "Collect water samples from two locations, observe them under a microscope, and tally the main groups of organisms seen.",
+  "methodology": "Samples are collected in clean jars from a shaded edge and an open sunny area of the same pond on the same morning. Drops from each jar are examined under 100× and 400× magnification, and organisms are sketched and grouped using a simple identification key.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no organism tallies and sketches were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "ecology",
+   "microscopy",
+   "freshwater"
+  ]
+ },
+ {
+  "slug": "demo-natural-ph-indicator",
+  "title": "Demo: Red Cabbage as a Natural pH Indicator",
+  "category": "chemistry",
+  "year": 2026,
+  "alt": "Demo illustration: abstract chemistry graphic for the sample project ‘Red Cabbage as a Natural pH Indicator’",
+  "summary": "A demonstration plan for extracting a pH indicator from red cabbage and testing common household liquids.",
+  "problem": "Commercial pH indicators may not be available in every school. This demonstration explores how a plant extract could be used to classify household substances as acidic or basic.",
+  "objectives": "Prepare a red-cabbage extract, build a colour reference with solutions of known pH, and classify household liquids by colour.",
+  "methodology": "Chopped red cabbage is steeped in hot water and filtered. A few drops of extract are added to vinegar, lemon juice, water, baking-soda solution and diluted soap. Colours are recorded against a reference chart prepared under the same lighting.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no colour observations were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "acids and bases",
+   "indicators",
+   "household chemistry"
+  ]
+ },
+ {
+  "slug": "demo-vitamin-c-juice-storage",
+  "title": "Demo: Vitamin C in Stored Fruit Juice",
+  "category": "chemistry",
+  "year": 2025,
+  "alt": "Demo illustration: abstract chemistry graphic for the sample project ‘Vitamin C in Stored Fruit Juice’",
+  "summary": "An outline titration project comparing vitamin C content in orange juice stored open and closed over several days.",
+  "problem": "Vitamin C can break down when exposed to air and warmth. This demonstration describes a simple way to compare juice stored under different conditions.",
+  "objectives": "Use an iodine–starch titration to compare the relative vitamin C content of juice samples stored open, closed and refrigerated.",
+  "methodology": "Freshly squeezed juice is divided into three containers. On days 0, 2 and 4, a measured sample from each is titrated with dilute iodine solution and starch indicator until a lasting blue-black colour appears, and the volume of iodine used is recorded.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no titration volumes were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "vitamin C",
+   "titration",
+   "food chemistry"
+  ]
+ },
+ {
+  "slug": "demo-rusting-conditions",
+  "title": "Demo: Conditions That Cause Iron Nails to Rust",
+  "category": "chemistry",
+  "year": 2026,
+  "alt": "Demo illustration: abstract chemistry graphic for the sample project ‘Conditions That Cause Iron Nails to Rust’",
+  "summary": "A sample investigation into which combinations of water, air and salt lead to rust on iron nails.",
+  "problem": "Rust damages tools, roofing and vehicles. This demonstration describes a classic controlled test of the conditions needed for iron to corrode.",
+  "objectives": "Set up nails in dry air, boiled water sealed with oil, tap water and salt water, and compare rust formation over two weeks.",
+  "methodology": "Clean iron nails are placed in four labelled test tubes: one with drying agent, one with boiled water under an oil layer, one with tap water and one with salt water. Each tube is photographed every two days and rust is rated on a simple 0–4 scale.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no rust ratings and photographs were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "corrosion",
+   "oxidation",
+   "metals"
+  ]
+ },
+ {
+  "slug": "demo-water-hardness-soap",
+  "title": "Demo: Testing Water Hardness with Soap Lather",
+  "category": "chemistry",
+  "year": 2024,
+  "alt": "Demo illustration: abstract chemistry graphic for the sample project ‘Testing Water Hardness with Soap Lather’",
+  "summary": "A demonstration plan for comparing the hardness of water from different local sources using soap-lather tests.",
+  "problem": "Hard water wastes soap and leaves scale in kettles and pipes. This demonstration shows how lather tests could compare water samples without specialist equipment.",
+  "objectives": "Measure how many drops of soap solution are needed to form a lasting lather in rainwater, tap water and borehole water.",
+  "methodology": "Equal volumes of each water sample are placed in stoppered test tubes. Soap solution is added one drop at a time, and the tube is shaken after each drop until a lather lasts for thirty seconds. Each sample is tested three times.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no drop counts were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "water quality",
+   "hardness",
+   "solutions"
+  ]
+ },
+ {
+  "slug": "demo-reaction-rate-surface-area",
+  "title": "Demo: Surface Area and Reaction Rate",
+  "category": "chemistry",
+  "year": 2025,
+  "alt": "Demo illustration: abstract chemistry graphic for the sample project ‘Surface Area and Reaction Rate’",
+  "summary": "An outline experiment comparing how quickly whole, broken and crushed antacid tablets react in water.",
+  "problem": "Reaction rate is a core chemistry idea that affects cooking, medicine and industry. This demonstration shows how surface area could be tested with everyday materials.",
+  "objectives": "Compare reaction times for antacid tablets in three forms and relate the differences to surface area.",
+  "methodology": "Identical tablets are added whole, in quarters or as powder to the same volume of water at the same temperature. The time from addition until fizzing stops is recorded with a stopwatch, with three trials for each form.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no reaction times were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "reaction rate",
+   "kinetics",
+   "antacids"
+  ]
+ },
+ {
+  "slug": "demo-pendulum-length-period",
+  "title": "Demo: Pendulum Length and Swing Period",
+  "category": "physics",
+  "year": 2026,
+  "alt": "Demo illustration: abstract physics graphic for the sample project ‘Pendulum Length and Swing Period’",
+  "summary": "A demonstration plan for measuring how the length of a simple pendulum affects the time for one swing.",
+  "problem": "The pendulum is a simple system for practising careful measurement. This demonstration describes how students could test the relationship between length and period.",
+  "objectives": "Time ten swings for pendulums of several lengths and compare the period with length.",
+  "methodology": "A small mass hangs from a string clamped to a stand. For lengths of 20, 40, 60, 80 and 100 cm the mass is released from a small angle, and the time for ten complete swings is measured three times.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no swing times were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "mechanics",
+   "oscillation",
+   "measurement"
+  ]
+ },
+ {
+  "slug": "demo-solar-water-heater",
+  "title": "Demo: Box Solar Water Heater Comparison",
+  "category": "physics",
+  "year": 2025,
+  "alt": "Demo illustration: abstract physics graphic for the sample project ‘Box Solar Water Heater Comparison’",
+  "summary": "A sample project outline comparing water heating in a painted box heater, an unpainted box and an open container.",
+  "problem": "Heating water with electricity or firewood is costly. This demonstration describes a simple comparison of passive solar heating designs.",
+  "objectives": "Compare water temperature rise in three containers placed in the sun under the same conditions.",
+  "methodology": "Three equal water containers are set out in direct sun: one inside a black-painted box with a clear plastic cover, one in an unpainted covered box and one uncovered. A thermometer reading is taken from each every fifteen minutes from 10:00 to 13:00.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no temperature readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "solar energy",
+   "heat transfer",
+   "renewables"
+  ]
+ },
+ {
+  "slug": "demo-lens-focal-length",
+  "title": "Demo: Measuring Focal Length of Lenses",
+  "category": "physics",
+  "year": 2026,
+  "alt": "Demo illustration: abstract physics graphic for the sample project ‘Measuring Focal Length of Lenses’",
+  "summary": "An outline experiment for finding the focal length of convex lenses by focusing a distant image on a screen.",
+  "problem": "Lenses are used in glasses, cameras and microscopes. This demonstration shows how focal length could be measured with a ruler and a white card.",
+  "objectives": "Measure the focal length of several convex lenses and check the results with the lens formula using a near object.",
+  "methodology": "Each lens is held so that a sharp image of a distant window forms on a white card, and the lens-to-card distance is measured. The measurement is repeated with a candle at a known distance and compared with the lens formula.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no distance measurements were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "optics",
+   "lenses",
+   "light"
+  ]
+ },
+ {
+  "slug": "demo-sound-insulation-materials",
+  "title": "Demo: Sound Insulation of Common Materials",
+  "category": "physics",
+  "year": 2024,
+  "alt": "Demo illustration: abstract physics graphic for the sample project ‘Sound Insulation of Common Materials’",
+  "summary": "A demonstration plan for comparing how well different materials reduce sound using a phone sound-level app.",
+  "problem": "Noise in classrooms and homes can make it hard to concentrate. This demonstration describes how students could compare low-cost insulating materials.",
+  "objectives": "Measure the sound level outside a box lined with cardboard, foam, cloth or egg trays while a fixed sound plays inside.",
+  "methodology": "A small speaker plays a steady tone inside a shoebox. The box is lined in turn with each material, and a phone sound-level app at a fixed distance records the level outside the box. Each lining is tested three times.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no sound-level readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "sound",
+   "acoustics",
+   "materials"
+  ]
+ },
+ {
+  "slug": "demo-friction-surfaces",
+  "title": "Demo: Friction on Different Surfaces",
+  "category": "physics",
+  "year": 2025,
+  "alt": "Demo illustration: abstract physics graphic for the sample project ‘Friction on Different Surfaces’",
+  "summary": "A sample investigation into the force needed to drag a block across wood, sandpaper, cloth and plastic.",
+  "problem": "Friction affects walking, braking and machinery. This demonstration outlines a simple force-meter comparison across surfaces.",
+  "objectives": "Measure the force needed to keep a block moving at a steady speed on four surfaces and with added mass.",
+  "methodology": "A wooden block is pulled across each surface with a spring balance at a steady speed. The reading is recorded for the block alone and with 200 g and 400 g added, with three trials for each combination.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no force readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "forces",
+   "friction",
+   "mechanics"
+  ]
+ },
+ {
+  "slug": "demo-attendance-qr-app",
+  "title": "Demo: QR Code Class Attendance Prototype",
+  "category": "computer-science",
+  "year": 2026,
+  "alt": "Demo illustration: abstract computer science graphic for the sample project ‘QR Code Class Attendance Prototype’",
+  "summary": "A demonstration concept for a small web app that records class attendance when students scan a rotating QR code.",
+  "problem": "Paper registers take class time and can be lost. This demonstration outlines how a simple web app could help a teacher record attendance.",
+  "objectives": "Design a teacher screen that shows a QR code, a student scan page that records a check-in, and an exported attendance list.",
+  "methodology": "The concept uses a small web page that generates a QR code changing every thirty seconds. Scanning it opens a check-in form. The design would be tested with volunteers in a mock lesson, recording the time taken and any failed scans.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no check-in times and failed scans were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "web app",
+   "QR codes",
+   "schools"
+  ]
+ },
+ {
+  "slug": "demo-shona-word-predictor",
+  "title": "Demo: Next-Word Suggestions for Shona Text",
+  "category": "computer-science",
+  "year": 2025,
+  "alt": "Demo illustration: abstract computer science graphic for the sample project ‘Next-Word Suggestions for Shona Text’",
+  "summary": "A sample project outline for a simple next-word suggestion model trained on openly licensed Shona text.",
+  "problem": "Most phone keyboards offer weaker suggestions for African languages. This demonstration describes how a small n-gram model could be built and evaluated.",
+  "objectives": "Assemble an openly licensed text collection, build bigram and trigram models, and compare how often the correct next word appears in the top three suggestions.",
+  "methodology": "Openly licensed Shona text is cleaned and split into training and test sets. Bigram and trigram frequency tables are built in Python, and each model is evaluated on held-out sentences by checking whether the true next word appears in its top three suggestions.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no top-three accuracy figures were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "natural language",
+   "Shona",
+   "machine learning"
+  ]
+ },
+ {
+  "slug": "demo-sorting-algorithm-visualiser",
+  "title": "Demo: Sorting Algorithm Visualiser",
+  "category": "computer-science",
+  "year": 2026,
+  "alt": "Demo illustration: abstract computer science graphic for the sample project ‘Sorting Algorithm Visualiser’",
+  "summary": "A demonstration plan for a browser tool that animates bubble, insertion and merge sort side by side.",
+  "problem": "Sorting algorithms can be hard to understand from code alone. This demonstration outlines an interactive way to show how they compare.",
+  "objectives": "Build an animated visualiser, count comparisons for each algorithm, and gather feedback from classmates on whether it helped them understand the algorithms.",
+  "methodology": "The tool draws an array as bars and animates each swap. A counter records comparisons and swaps for lists of 10, 50 and 100 random values. A short quiz before and after using the tool would gauge understanding.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no comparison counts and quiz scores were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "algorithms",
+   "education",
+   "visualisation"
+  ]
+ },
+ {
+  "slug": "demo-phishing-awareness-game",
+  "title": "Demo: Phishing Awareness Quiz Game",
+  "category": "computer-science",
+  "year": 2024,
+  "alt": "Demo illustration: abstract computer science graphic for the sample project ‘Phishing Awareness Quiz Game’",
+  "summary": "An outline for a short quiz game that teaches students to spot suspicious messages and links.",
+  "problem": "Scam messages target students and families through SMS and social media. This demonstration describes a game that practises recognising warning signs.",
+  "objectives": "Write a set of example messages, build a quiz that explains each warning sign, and compare scores before and after playing.",
+  "methodology": "The game shows invented example messages, some safe and some suspicious, and asks players to decide which is which. After each answer it highlights the warning signs. Players would complete a short pre-test and post-test with different messages.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no pre-test and post-test scores were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "cybersecurity",
+   "education",
+   "game"
+  ]
+ },
+ {
+  "slug": "demo-offline-library-catalogue",
+  "title": "Demo: Offline School Library Catalogue",
+  "category": "computer-science",
+  "year": 2025,
+  "alt": "Demo illustration: abstract computer science graphic for the sample project ‘Offline School Library Catalogue’",
+  "summary": "A demonstration concept for a library catalogue that works on a single laptop without internet access.",
+  "problem": "Many school libraries keep records on paper, which makes books hard to find and track. This demonstration outlines an offline-first catalogue design.",
+  "objectives": "Design a database for books and loans, a search screen, and a loan and return workflow that works without a network connection.",
+  "methodology": "The concept uses a local SQLite database with tables for books, borrowers and loans. A simple interface supports searching by title or author and recording loans. A trial would time how long librarians take to find and lend a book compared with the paper register.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no search and lending times were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "databases",
+   "offline-first",
+   "schools"
+  ]
+ },
+ {
+  "slug": "demo-drip-irrigation-controller",
+  "title": "Demo: Soil-Moisture Drip Irrigation Controller",
+  "category": "engineering",
+  "year": 2026,
+  "alt": "Demo illustration: abstract engineering graphic for the sample project ‘Soil-Moisture Drip Irrigation Controller’",
+  "summary": "A sample prototype outline for a microcontroller that opens a drip-line valve only when soil moisture falls below a set level.",
+  "problem": "Watering on a fixed schedule can waste water. This demonstration explores how a soil-moisture sensor could decide when to irrigate a small garden bed.",
+  "objectives": "Build a sensor-and-valve controller, calibrate the moisture threshold, and compare water use with timer-based watering.",
+  "methodology": "A capacitive soil-moisture sensor and a small solenoid valve are connected to a microcontroller. Two identical beds would be watered for two weeks, one by the controller and one by a fixed timer, with water use recorded from a meter on each line.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no water-use readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "irrigation",
+   "sensors",
+   "microcontroller"
+  ]
+ },
+ {
+  "slug": "demo-bridge-truss-designs",
+  "title": "Demo: Comparing Bridge Truss Designs",
+  "category": "engineering",
+  "year": 2025,
+  "alt": "Demo illustration: abstract engineering graphic for the sample project ‘Comparing Bridge Truss Designs’",
+  "summary": "An outline project for building spaghetti-and-glue model bridges in three truss styles and comparing the loads they hold.",
+  "problem": "Truss shape affects how bridges carry loads. This demonstration describes a safe, low-cost way to compare common designs.",
+  "objectives": "Build Warren, Pratt and Howe truss models with the same mass of material and compare the load each holds before failure.",
+  "methodology": "Each model spans the same gap between two tables. A bucket hangs from the centre and sand is added in 100 g steps until the bridge fails. Three models of each design are tested and the failure point is photographed.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no failure loads were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "structures",
+   "bridges",
+   "load testing"
+  ]
+ },
+ {
+  "slug": "demo-pedal-powered-charger",
+  "title": "Demo: Pedal-Powered Phone Charger",
+  "category": "engineering",
+  "year": 2026,
+  "alt": "Demo illustration: abstract engineering graphic for the sample project ‘Pedal-Powered Phone Charger’",
+  "summary": "A demonstration concept for converting a stationary bicycle into a small phone-charging generator.",
+  "problem": "Some households and schools have unreliable electricity. This demonstration outlines how pedal power could charge small devices.",
+  "objectives": "Mount a small DC generator against a bicycle wheel, regulate the output to a safe USB voltage, and measure charging performance.",
+  "methodology": "A DC motor used as a generator is pressed against the rear tyre of a bicycle on a stand. Its output passes through a regulator to a USB port. Voltage and current would be logged with a USB meter at steady pedalling speeds.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no voltage and current readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "energy",
+   "generators",
+   "bicycles"
+  ]
+ },
+ {
+  "slug": "demo-water-filter-layers",
+  "title": "Demo: Layered Sand and Charcoal Water Filter",
+  "category": "engineering",
+  "year": 2024,
+  "alt": "Demo illustration: abstract engineering graphic for the sample project ‘Layered Sand and Charcoal Water Filter’",
+  "summary": "A sample project outline for comparing how layer order affects water clarity in a sand, gravel and charcoal filter.",
+  "problem": "Clean drinking water is not always available. This demonstration explores filtration as a first step only; filtered water still needs disinfection before drinking.",
+  "objectives": "Build filters with different layer arrangements and compare the clarity of muddy water after filtering.",
+  "methodology": "Cut plastic bottles are filled with gravel, coarse sand, fine sand and crushed charcoal in different orders. The same muddy water sample is passed through each filter and clarity is compared by reading a printed scale through a fixed depth of water.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no clarity readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "water treatment",
+   "filtration",
+   "sanitation"
+  ]
+ },
+ {
+  "slug": "demo-wind-turbine-blades",
+  "title": "Demo: Wind Turbine Blade Shape Test",
+  "category": "engineering",
+  "year": 2025,
+  "alt": "Demo illustration: abstract engineering graphic for the sample project ‘Wind Turbine Blade Shape Test’",
+  "summary": "An outline experiment comparing small turbine blades of different shapes in front of a desk fan.",
+  "problem": "Blade design affects how much energy a wind turbine captures. This demonstration describes a classroom-scale comparison.",
+  "objectives": "Make flat, curved and twisted blades from the same card stock and compare the voltage produced by a small turbine.",
+  "methodology": "Each blade set is fixed to a small DC motor hub and placed a fixed distance from a desk fan on its highest setting. Output voltage across a resistor is recorded every ten seconds for one minute, with three runs per blade set.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no voltage readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "wind energy",
+   "aerodynamics",
+   "prototype"
+  ]
+ },
+ {
+  "slug": "demo-compost-vs-fertiliser-maize",
+  "title": "Demo: Compost and Fertiliser on Maize Seedlings",
+  "category": "agricultural-science",
+  "year": 2026,
+  "alt": "Demo illustration: abstract agricultural science graphic for the sample project ‘Compost and Fertiliser on Maize Seedlings’",
+  "summary": "A demonstration plan for comparing maize seedling growth in plain soil, compost-amended soil and soil with fertiliser.",
+  "problem": "Fertiliser costs are high for many small-scale farmers. This demonstration outlines how compost could be compared with fertiliser in seedling trials.",
+  "objectives": "Grow maize seedlings in three soil treatments and compare height and leaf count over four weeks.",
+  "methodology": "Fifteen pots are filled with the same soil, five left plain, five mixed with compost and five given fertiliser at the label rate. Two seeds are planted per pot and thinned to one. Height and leaf count are recorded weekly.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no height and leaf counts were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "maize",
+   "soil fertility",
+   "compost"
+  ]
+ },
+ {
+  "slug": "demo-mulch-soil-moisture",
+  "title": "Demo: Mulch Types and Soil Moisture",
+  "category": "agricultural-science",
+  "year": 2025,
+  "alt": "Demo illustration: abstract agricultural science graphic for the sample project ‘Mulch Types and Soil Moisture’",
+  "summary": "A sample study outline comparing how grass, maize-stover and plastic mulches affect soil moisture in garden plots.",
+  "problem": "Dry spells reduce yields when soil loses water quickly. This demonstration explores mulching as a low-cost way to keep soil moist.",
+  "objectives": "Compare soil moisture under three mulch types and bare soil over two weeks without rain.",
+  "methodology": "Four small plots are watered equally and then covered with dry grass, maize stover, black plastic or nothing. Soil samples from 10 cm depth are weighed, oven-dried and weighed again every three days to calculate moisture content.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no moisture-content values were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "mulch",
+   "water conservation",
+   "soil"
+  ]
+ },
+ {
+  "slug": "demo-natural-aphid-repellent",
+  "title": "Demo: Garlic and Chilli Spray Against Aphids",
+  "category": "agricultural-science",
+  "year": 2026,
+  "alt": "Demo illustration: abstract agricultural science graphic for the sample project ‘Garlic and Chilli Spray Against Aphids’",
+  "summary": "An outline project testing a homemade garlic-and-chilli spray on aphids on rape (leafy brassica) plants.",
+  "problem": "Chemical pesticides can be expensive and harmful when misused. This demonstration describes a controlled test of a homemade alternative.",
+  "objectives": "Compare aphid numbers on sprayed and unsprayed plants over ten days.",
+  "methodology": "Garlic and chilli are blended with water, strained and diluted with a little soap. Ten infested plants are sprayed every three days and ten are sprayed with water only. Aphids on three marked leaves per plant are counted before each spray.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no aphid counts were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "pest control",
+   "vegetables",
+   "organic farming"
+  ]
+ },
+ {
+  "slug": "demo-seed-storage-weevils",
+  "title": "Demo: Traditional Seed Storage and Weevil Damage",
+  "category": "agricultural-science",
+  "year": 2024,
+  "alt": "Demo illustration: abstract agricultural science graphic for the sample project ‘Traditional Seed Storage and Weevil Damage’",
+  "summary": "A demonstration plan comparing weevil damage to stored maize grain kept with ash, neem leaves or no treatment.",
+  "problem": "Post-harvest losses to weevils reduce household food stocks. This demonstration outlines a comparison of low-cost traditional storage treatments.",
+  "objectives": "Store equal samples of grain with different treatments and compare the proportion of damaged kernels after six weeks.",
+  "methodology": "Equal masses of grain are placed in sealed jars mixed with wood ash, dried neem leaves or nothing. After six weeks, one hundred kernels from each jar are inspected and those with holes are counted. Each treatment has three jars.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no damaged-kernel counts were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "seed storage",
+   "post-harvest",
+   "grain"
+  ]
+ },
+ {
+  "slug": "demo-hydroponic-lettuce",
+  "title": "Demo: Low-Cost Hydroponic Lettuce",
+  "category": "agricultural-science",
+  "year": 2025,
+  "alt": "Demo illustration: abstract agricultural science graphic for the sample project ‘Low-Cost Hydroponic Lettuce’",
+  "summary": "A sample project outline for growing lettuce in a bucket hydroponic system and comparing it with soil-grown plants.",
+  "problem": "Urban households often have little space or poor soil. This demonstration explores whether a simple hydroponic setup could grow leafy vegetables.",
+  "objectives": "Build a non-circulating hydroponic system, grow lettuce alongside soil-grown controls, and compare leaf count and fresh mass after five weeks.",
+  "methodology": "Lettuce seedlings sit in net cups above a bucket of nutrient solution, with the solution level kept just below the cups. An equal number are grown in soil pots in the same location. Leaf counts are taken weekly and plants are weighed at harvest.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no leaf counts and fresh mass were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "hydroponics",
+   "vegetables",
+   "urban farming"
+  ]
+ },
+ {
+  "slug": "demo-air-quality-roadside",
+  "title": "Demo: Roadside Dust Collection Survey",
+  "category": "environmental-science",
+  "year": 2026,
+  "alt": "Demo illustration: abstract environmental science graphic for the sample project ‘Roadside Dust Collection Survey’",
+  "summary": "A demonstration plan for comparing settled dust at different distances from a busy road using sticky collection cards.",
+  "problem": "Dust and particles from traffic can affect health. This demonstration outlines a simple way to compare how dust levels change with distance from a road.",
+  "objectives": "Place sticky cards at set distances from a road and compare the amount of settled dust after one day.",
+  "methodology": "Cards coated with petroleum jelly are fixed at 2, 10, 25 and 50 m from a road at the same height. After 24 hours, each card is photographed against a grid and the proportion of squares with visible particles is counted.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no grid-square counts were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "air quality",
+   "dust",
+   "urban environment"
+  ]
+ },
+ {
+  "slug": "demo-plastic-in-river-banks",
+  "title": "Demo: Plastic Litter Along River Banks",
+  "category": "environmental-science",
+  "year": 2025,
+  "alt": "Demo illustration: abstract environmental science graphic for the sample project ‘Plastic Litter Along River Banks’",
+  "summary": "A sample survey outline for classifying plastic litter found in measured sections of a river bank.",
+  "problem": "Plastic waste washes into rivers and can harm wildlife. This demonstration describes how a structured survey could show which items are most common.",
+  "objectives": "Survey marked sections of river bank, sort litter by type, and identify the most common items.",
+  "methodology": "Volunteers wearing gloves mark three 10 m sections above and below a bridge. All visible plastic items are collected, sorted into categories such as bottles, sachets and bags, counted, and disposed of properly. The survey would be repeated monthly.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no item counts by category were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "plastic pollution",
+   "rivers",
+   "survey"
+  ]
+ },
+ {
+  "slug": "demo-tree-shade-temperature",
+  "title": "Demo: Tree Shade and Ground Temperature",
+  "category": "environmental-science",
+  "year": 2026,
+  "alt": "Demo illustration: abstract environmental science graphic for the sample project ‘Tree Shade and Ground Temperature’",
+  "summary": "An outline project comparing ground and air temperatures under trees, beside buildings and in open areas of a school.",
+  "problem": "Paved and bare areas can become very hot. This demonstration explores how tree cover could help keep school grounds cooler.",
+  "objectives": "Measure temperature at shaded and unshaded sites through the day and compare the differences.",
+  "methodology": "Thermometers are placed at the same height in five shaded and five open locations. Air and surface readings are taken every hour from 08:00 to 15:00 on three clear days.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no temperature readings were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "urban heat",
+   "trees",
+   "climate"
+  ]
+ },
+ {
+  "slug": "demo-rainwater-harvesting-model",
+  "title": "Demo: School Rainwater Harvesting Estimate",
+  "category": "environmental-science",
+  "year": 2024,
+  "alt": "Demo illustration: abstract environmental science graphic for the sample project ‘School Rainwater Harvesting Estimate’",
+  "summary": "A demonstration plan for estimating how much rainwater a school roof could collect using roof measurements and rainfall records.",
+  "problem": "Many schools face water shortages in the dry season. This demonstration outlines how roof area and rainfall data could estimate harvesting potential.",
+  "objectives": "Measure roof catchment areas, obtain long-term rainfall averages, and estimate monthly collection and storage needs.",
+  "methodology": "Roof dimensions are measured with a tape and drawn to scale. Published monthly rainfall averages are multiplied by catchment area and a runoff coefficient. The estimate would be compared with water used by the school each month.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no collection estimates were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "rainwater",
+   "water supply",
+   "modelling"
+  ]
+ },
+ {
+  "slug": "demo-bird-diversity-habitats",
+  "title": "Demo: Bird Diversity in Different Habitats",
+  "category": "environmental-science",
+  "year": 2025,
+  "alt": "Demo illustration: abstract environmental science graphic for the sample project ‘Bird Diversity in Different Habitats’",
+  "summary": "A sample survey outline comparing bird species seen in a school garden, a sports field and a nearby woodland.",
+  "problem": "Bird diversity can indicate the health of an ecosystem. This demonstration describes a simple point-count survey students could carry out.",
+  "objectives": "Carry out timed point counts at three habitats and compare species numbers and diversity.",
+  "methodology": "Observers stand at a fixed point in each habitat for ten minutes in the early morning, recording every species seen or heard with the help of a field guide. Counts are repeated on five mornings.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no species lists and counts were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "birds",
+   "biodiversity",
+   "ecology"
+  ]
+ },
+ {
+  "slug": "demo-traffic-flow-modelling",
+  "title": "Demo: Modelling Traffic at a School Gate",
+  "category": "mathematics",
+  "year": 2026,
+  "alt": "Demo illustration: abstract mathematics graphic for the sample project ‘Modelling Traffic at a School Gate’",
+  "summary": "A demonstration plan for counting vehicles at a school gate and fitting a simple model to arrival patterns.",
+  "problem": "Congestion at drop-off time can be unsafe. This demonstration outlines how counts and a simple model could suggest better gate arrangements.",
+  "objectives": "Count vehicle arrivals in one-minute intervals, compare the pattern with a Poisson model, and test the effect of staggered start times in a simulation.",
+  "methodology": "Vehicles are counted per minute at the gate from 06:45 to 07:45 for five school days. The mean arrival rate is calculated and the observed distribution is compared with a Poisson distribution. A spreadsheet simulation tests staggered start times.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no arrival counts and simulation outputs were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "modelling",
+   "statistics",
+   "traffic"
+  ]
+ },
+ {
+  "slug": "demo-golden-ratio-nature",
+  "title": "Demo: Searching for the Golden Ratio in Plants",
+  "category": "mathematics",
+  "year": 2025,
+  "alt": "Demo illustration: abstract mathematics graphic for the sample project ‘Searching for the Golden Ratio in Plants’",
+  "summary": "A sample project outline for measuring spiral counts and length ratios in local plants and comparing them with the golden ratio.",
+  "problem": "Claims that the golden ratio appears everywhere in nature are common. This demonstration describes how students could test such a claim with their own measurements.",
+  "objectives": "Count spirals on sunflower heads and pine cones, measure leaf and stem ratios, and compare results with Fibonacci numbers and the golden ratio.",
+  "methodology": "Clockwise and anticlockwise spirals are counted on a sample of flower heads and cones. Ratios of successive measurements are calculated and plotted, and the spread is compared with 1.618 using summary statistics.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no spiral counts and ratios were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "ratios",
+   "Fibonacci",
+   "patterns"
+  ]
+ },
+ {
+  "slug": "demo-exam-revision-survey",
+  "title": "Demo: Revision Habits Survey Analysis",
+  "category": "mathematics",
+  "year": 2026,
+  "alt": "Demo illustration: abstract mathematics graphic for the sample project ‘Revision Habits Survey Analysis’",
+  "summary": "An outline project for surveying anonymous revision habits and practising correlation analysis.",
+  "problem": "Students often wonder which revision methods work best. This demonstration focuses on survey design and on the difference between correlation and causation.",
+  "objectives": "Design an anonymous survey, collect responses with consent, and analyse relationships between reported study habits and self-rated confidence.",
+  "methodology": "A short anonymous questionnaire asks about weekly study hours, methods used and confidence ratings. Responses are entered in a spreadsheet, and scatter plots and correlation coefficients are calculated, with a discussion of why correlation does not prove cause.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no survey responses and coefficients were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "statistics",
+   "surveys",
+   "education"
+  ]
+ },
+ {
+  "slug": "demo-optimal-garden-fencing",
+  "title": "Demo: Optimising a Garden Fence Layout",
+  "category": "mathematics",
+  "year": 2024,
+  "alt": "Demo illustration: abstract mathematics graphic for the sample project ‘Optimising a Garden Fence Layout’",
+  "summary": "A demonstration plan for finding the garden shape that encloses the most area with a fixed length of fencing.",
+  "problem": "Fencing is expensive for school gardens. This demonstration shows how geometry and optimisation could help use materials well.",
+  "objectives": "Compare the areas enclosed by rectangles, a square and a semicircle along a wall using the same fence length, and confirm the result algebraically.",
+  "methodology": "A fixed fence length is modelled for several shapes. Areas are calculated in a spreadsheet, plotted against side length, and the maximum is checked by completing the square and by differentiation. A scale model would be laid out with string.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no calculated areas were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "optimisation",
+   "geometry",
+   "calculus"
+  ]
+ },
+ {
+  "slug": "demo-dice-probability-experiment",
+  "title": "Demo: Testing Fairness of Homemade Dice",
+  "category": "mathematics",
+  "year": 2025,
+  "alt": "Demo illustration: abstract mathematics graphic for the sample project ‘Testing Fairness of Homemade Dice’",
+  "summary": "A sample project outline for rolling homemade dice many times and using a chi-square test to judge whether they are fair.",
+  "problem": "Homemade dice may not be balanced. This demonstration shows how statistics could decide whether observed outcomes differ from what chance would predict.",
+  "objectives": "Roll each die at least 300 times, tabulate outcomes, and apply a chi-square goodness-of-fit test.",
+  "methodology": "Dice are carved from wood or moulded from clay. Each is rolled 300 times in a tray and results are tallied. Expected frequencies are calculated and a chi-square statistic is compared with the critical value at the 5% level.",
+  "results": "This is demo content for visual testing. No experiment was carried out and no tallies and test statistics were collected, so this entry does not report results or claim any outcome.",
+  "conclusion": "As a demonstration entry, this project only shows how a completed submission would be laid out. A real submission would draw conclusions from its own recorded data.",
+  "tags": [
+   "probability",
+   "statistics",
+   "experiments"
+  ]
+ }
+]

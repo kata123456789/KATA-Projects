@@ -1,13 +1,72 @@
-export default function HomePage() {
-  return (
-    <section className="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center sm:py-32">
-      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-        Zim Science Projects Archive
-      </h1>
-      <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted-foreground)]">
-        A home for student science projects in Zimbabwe. The public archive is
-        being prepared.
-      </p>
+import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { CategoryCarousel } from "@/components/home/CategoryCarousel";
+import { EditorialRow } from "@/components/home/EditorialRow";
+import { InspiredCarousel } from "@/components/home/InspiredCarousel";
+import { ArchiveEmptyVisual } from "@/components/ui/ArchiveEmptyVisual";
+import { getCurrentViewer } from "@/lib/auth/viewer";
+import { getLatestEditorial } from "@/lib/data/editorial";
+import { getActivePublicCategories, getPublicProjects } from "@/lib/data/public";
+import { parsePublicProjectFilters } from "@/lib/data/public-input";
+import { getSavedIdsAmong } from "@/lib/data/saved";
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function HomePage({ searchParams }: { searchParams: SearchParams }) {
+  // The homepage used to host the filterable grid; keep old filtered links working on Discover.
+  const legacy = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) {
+    if (!["q", "category", "year", "sort", "page"].includes(key)) continue;
+    for (const item of Array.isArray(value) ? value : value ? [value] : []) legacy.append(key, item);
+  }
+  if (legacy.size) redirect(`/discover?${legacy.toString()}`);
+
+  const [projects, categories, viewer, opportunities, posts] = await Promise.all([
+    getPublicProjects(parsePublicProjectFilters({})),
+    getActivePublicCategories(),
+    getCurrentViewer(),
+    getLatestEditorial("opportunity"),
+    getLatestEditorial("blog_post"),
+  ]);
+  const savedIds = viewer.signedIn ? await getSavedIdsAmong(projects.items.map(project => project.id)) : [];
+
+  const publishHref = viewer.signedIn ? "/dashboard/projects/new" : "/login?next=/dashboard/projects/new";
+  return <div className="home-page">
+    <section className="home-hero" aria-labelledby="home-heading">
+      <Image src="/design/hero-earth.png" alt="" width={343} height={384} preload className="home-hero-art home-hero-earth" />
+      <Image src="/design/hero-satellite.png" alt="" width={381} height={481} preload className="home-hero-art home-hero-satellite" />
+      <div className="home-hero-copy">
+        <h1 id="home-heading">Unlock your potential within you</h1>
+        <p>Discover science fair projects created by students across Zimbabwe. Explore their ideas, learn from their discoveries, and share your own work to inspire the next generation of innovators.</p>
+        <Link href={publishHref} className="home-primary-button">Publish a project</Link>
+      </div>
     </section>
-  );
+
+    <div className="home-sections">
+      {projects.items.length
+        ? <InspiredCarousel projects={projects.items} signedIn={viewer.signedIn} savedIds={savedIds} />
+        : <section className="home-empty" aria-labelledby="home-empty-title">
+          <ArchiveEmptyVisual />
+          <h2 id="home-empty-title">No projects published yet</h2>
+          <p>The archive is ready for student discoveries. Share a project to help it grow.</p>
+          <Link href={publishHref}>Publish a project</Link>
+        </section>}
+
+      <section className="home-cta" aria-labelledby="home-cta-title">
+        <div className="home-cta-copy">
+          <h2 id="home-cta-title">Ready to get started?</h2>
+          <p>Document your experiment or prototype in four short steps: overview, research, media and review. An administrator checks every submission before it appears in the public archive.</p>
+          <Link href={publishHref} className="home-primary-button">Start a project</Link>
+        </div>
+        <Image src="/design/cta-gears.png" alt="" width={376} height={258} className="home-cta-art" />
+      </section>
+
+      {categories.length > 0 && <CategoryCarousel categories={categories} />}
+
+      <EditorialRow label="Competing opportunities" title="Competing opportunities" href="/opportunities" linkLabel="More fairs" cards={opportunities} compact />
+
+      <EditorialRow label="Blog posts" title="From the blog" href="/blog" linkLabel="Read the blog" cards={posts} />
+    </div>
+  </div>;
 }

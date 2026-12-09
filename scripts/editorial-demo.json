@@ -1,0 +1,384 @@
+{
+  "opportunities": [
+    {
+      "slug": "demo-national-schools-science-expo",
+      "image": "demo pics/pro2.png",
+      "alt": "Student-built rover with solar panel and large wheels on a carpet",
+      "title": "Demo: National Schools Science Expo",
+      "summary": "Sample listing for testing the archive. This is not a real event: details and dates are invented to show how an opportunity page looks.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-science-expo",
+      "deadline": "2027-03-31",
+      "eventStartsOn": "2027-05-20",
+      "eventEndsOn": "2027-05-22",
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## About the expo\n\nA sample national exhibition where secondary school students present investigations and prototypes to judges and visitors.\n\n## Who can enter\n\n- Individual students or teams of up to three\n- Projects in any science, technology, engineering or mathematics field\n- Work completed in the current or previous school year\n\n## What to prepare\n\n1. A short written report covering your question, method, results and conclusion\n2. A display board or poster\n3. Photos or a working model of your experiment or prototype\n\n## How judging works\n\nJudges look for a clear question, a fair method, honest results and a conclusion that follows from the evidence. You can publish your finished project in the archive afterwards."
+    },
+    {
+      "slug": "demo-young-innovators-challenge",
+      "image": "demo pics/pro4.png",
+      "alt": "Close-up of an electronics project with a battery pack and wiring",
+      "title": "Demo: Young Innovators Engineering Challenge",
+      "summary": "Sample listing for testing the archive. This is not a real challenge: the organiser, dates and prizes are invented.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-innovators-challenge",
+      "deadline": "2027-02-15",
+      "eventStartsOn": "2027-04-10",
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## The challenge\n\nDesign a low-cost device that solves a problem in your school or community. Entries are judged on usefulness, how well the prototype works and how clearly the design process is explained.\n\n## Entry steps\n\n1. Register your team before the deadline\n2. Submit a one-page design proposal\n3. Build and test your prototype\n4. Present it on the challenge day\n\n## Tips\n\n- Keep a dated record of every design change and test\n- Explain what did **not** work as well as what did\n- Credit any help you received from teachers, mentors or online sources"
+    },
+    {
+      "slug": "demo-regional-science-fair",
+      "image": "demo pics/pro6.png",
+      "alt": "Science fair prototype photographed on a table",
+      "title": "Demo: Regional Science Fair (closed example)",
+      "summary": "Sample listing for testing how a closed opportunity looks. This is not a real event.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": null,
+      "deadline": "2026-10-15",
+      "eventStartsOn": "2026-11-12",
+      "eventEndsOn": "2026-11-13",
+      "body": "> This is demo content for testing. It is not a real event and must be removed before launch.\n\nThis example has a deadline in the past, so the page shows it as closed. Use it to check how past opportunities appear on cards and detail pages.\n\n## Categories\n\n- Life sciences\n- Physical sciences\n- Engineering and technology"
+    },
+    {
+      "slug": "demo-schools-water-quality-challenge",
+      "image": "demo pics/pro1.png",
+      "alt": "Cardboard waste-sorting machine with a conveyor belt and paper, plastic and metal bins",
+      "title": "Demo: Schools Water Quality Challenge",
+      "summary": "Sample listing for testing the archive, not a real competition. Test the water in your community and present what you find.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-schools-water-quality-challenge",
+      "deadline": "2027-03-05",
+      "eventStartsOn": "2027-04-22",
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## The challenge\n\nCollect samples from a borehole, well, river or tap near you and measure simple indicators such as pH, turbidity and temperature. Explain what your results could mean for the people who use that water.\n\n## Who can enter\n\n- Secondary school students, individually or in teams of up to three\n- One entry per team\n\n## What to submit\n\n1. A sampling plan with dates and locations\n2. A results table with units\n3. A one-page conclusion that names the limits of your testing"
+    },
+    {
+      "slug": "demo-renewable-energy-design-prize",
+      "image": "demo pics/pro2.png",
+      "alt": "Student-built rover with solar panel and large wheels on a carpet",
+      "title": "Demo: Renewable Energy Design Prize",
+      "summary": "Sample listing for testing the archive, not a real competition. Design and test a small solar, wind or biogas system for a real need.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-renewable-energy-design-prize",
+      "deadline": "2027-04-30",
+      "eventStartsOn": "2027-06-12",
+      "eventEndsOn": "2027-06-13",
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## About the prize\n\nTeams design a renewable energy device sized for a home, classroom or small business and measure how well it performs.\n\n## Judging\n\n- How clearly the need is described\n- Quality of measurements (power, energy, cost)\n- Honest comparison with an existing option\n\n## Tips\n\nRecord readings at the same times each day and note the weather so judges can interpret your data."
+    },
+    {
+      "slug": "demo-young-coders-hackathon",
+      "image": "demo pics/pro3.png",
+      "alt": "Floating litter-collecting boat made from plastic bottles with a small solar panel",
+      "title": "Demo: Young Coders Weekend Hackathon",
+      "summary": "Sample listing for testing the archive, not a real event. A weekend event for students who want to build software that solves a local problem.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-young-coders-hackathon",
+      "deadline": "2027-01-25",
+      "eventStartsOn": "2027-02-13",
+      "eventEndsOn": "2027-02-14",
+      "body": "> This is demo content for testing. It is not a real event and must be removed before launch.\n\n## What happens\n\nTeams have two days to plan, build and present a working app, website or data tool.\n\n## Bring\n\n- A laptop if you have one (shared machines are available at this fictional venue)\n- An idea, or join a team on the day\n\n## Rules\n\n- All code must be written during the event\n- Credit any libraries or tutorials you use"
+    },
+    {
+      "slug": "demo-agriculture-innovation-fair",
+      "image": "demo pics/pro4.png",
+      "alt": "Close-up of an electronics project with a battery pack and wiring",
+      "title": "Demo: Agriculture Innovation Fair",
+      "summary": "Sample listing for testing the archive, not a real event. Show research or inventions that help farmers grow more with less.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-agriculture-innovation-fair",
+      "deadline": "2027-05-15",
+      "eventStartsOn": "2027-07-08",
+      "eventEndsOn": "2027-07-09",
+      "body": "> This is demo content for testing. It is not a real event and must be removed before launch.\n\n## Categories\n\n- Soil and crop science\n- Irrigation and water saving\n- Food storage and post-harvest loss\n- Livestock health\n\n## Entry steps\n\n1. Submit a short abstract before the deadline\n2. Shortlisted teams prepare a poster and demonstration\n3. Present to judges on the fair day"
+    },
+    {
+      "slug": "demo-girls-in-stem-scholarship",
+      "image": "demo pics/pro5.png",
+      "alt": "3D-printed robotic hand with servo motors, a microcontroller board and batteries",
+      "title": "Demo: Girls in STEM Project Scholarship",
+      "summary": "Sample listing for testing the archive, not a real scholarship. A sample scholarship listing for students who have completed a science or engineering project.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-girls-in-stem-scholarship",
+      "deadline": "2027-02-28",
+      "eventStartsOn": null,
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real scholarship and must be removed before launch.\n\n## Who can apply\n\nStudents in their final two years of secondary school who have completed an independent science, technology, engineering or mathematics project.\n\n## How to apply\n\n1. Publish your project in the archive\n2. Write a 500-word statement about what you learned\n3. Ask a teacher for a short reference\n\n## What it covers\n\nIn this fictional example, the award covers materials for a follow-up project and mentoring from a university researcher."
+    },
+    {
+      "slug": "demo-maths-modelling-olympiad",
+      "image": "demo pics/pro6.png",
+      "alt": "Science fair prototype photographed on a table",
+      "title": "Demo: Mathematical Modelling Olympiad",
+      "summary": "Sample listing for testing the archive, not a real competition. Use mathematics to model a real-world problem in a timed team challenge.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-maths-modelling-olympiad",
+      "deadline": "2027-03-20",
+      "eventStartsOn": "2027-04-03",
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## Format\n\nTeams of three receive an open problem, such as predicting queue lengths at a clinic, and have one day to build and explain a model.\n\n## Judges look for\n\n- Clearly stated assumptions\n- A model that matches the data provided\n- Discussion of where the model breaks down\n\n## Preparing\n\nPractise with past problems and get comfortable with spreadsheets."
+    },
+    {
+      "slug": "demo-health-science-symposium",
+      "image": "Design Screens/Earth.png",
+      "alt": "Illustration of planet Earth made from grass and stone textures",
+      "title": "Demo: Student Health Science Symposium",
+      "summary": "Sample listing for testing the archive, not a real event. Present investigations about nutrition, hygiene, disease prevention or first aid.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-health-science-symposium",
+      "deadline": "2027-06-01",
+      "eventStartsOn": "2027-08-19",
+      "eventEndsOn": "2027-08-20",
+      "body": "> This is demo content for testing. It is not a real event and must be removed before launch.\n\n## About\n\nA sample symposium where students present short talks on health-related investigations.\n\n## Ethics reminder\n\nAny project involving people must have consent from participants and approval from your teacher. Never collect personal medical information.\n\n## Format\n\n- Five-minute talk\n- Three minutes of questions from judges"
+    },
+    {
+      "slug": "demo-robotics-league-qualifier",
+      "image": "Design Screens/gear picture.png",
+      "alt": "Three interlocking metal gears",
+      "title": "Demo: Junior Robotics League Qualifier",
+      "summary": "Sample listing for testing the archive, not a real competition. Build a robot that completes a set course of tasks.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-robotics-league-qualifier",
+      "deadline": "2027-02-10",
+      "eventStartsOn": "2027-03-13",
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## The course\n\nRobots must follow a line, pick up a small object and place it in a marked zone within two minutes.\n\n## Rules\n\n- Maximum size 30 × 30 × 30 cm\n- Any microcontroller or kit is allowed\n- Teams must explain their code to judges\n\n## Scoring\n\nPoints for each completed task, with a bonus for the fastest clean run."
+    },
+    {
+      "slug": "demo-climate-action-video-contest",
+      "image": "Design Screens/Satellite.png",
+      "alt": "Illustration of a satellite with solar panels",
+      "title": "Demo: Climate Action Science Video Contest",
+      "summary": "Sample listing for testing the archive, not a real competition. Explain a climate science idea in a video of three minutes or less.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-climate-action-video-contest",
+      "deadline": "2027-04-15",
+      "eventStartsOn": null,
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## What to make\n\nA short video that explains one climate science idea, such as the greenhouse effect or how trees store carbon, using an experiment or demonstration you filmed yourself.\n\n## Requirements\n\n- Maximum three minutes\n- Cite your sources at the end\n- No copyrighted music\n\n## Judging\n\nAccuracy first, then clarity and creativity."
+    },
+    {
+      "slug": "demo-astronomy-night-observation-project",
+      "image": "demo pics/pro1.png",
+      "alt": "Cardboard waste-sorting machine with a conveyor belt and paper, plastic and metal bins",
+      "title": "Demo: Astronomy Night Observation Project",
+      "summary": "Sample listing for testing the archive, not a real programme. A month-long programme recording observations of the Moon and planets.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-astronomy-night-observation-project",
+      "deadline": "2027-03-31",
+      "eventStartsOn": "2027-04-05",
+      "eventEndsOn": "2027-05-05",
+      "body": "> This is demo content for testing. It is not a real programme and must be removed before launch.\n\n## How it works\n\nParticipants observe the night sky on at least ten evenings over one month and record what they see.\n\n## You will need\n\n- A notebook and pencil\n- Binoculars (optional)\n- A free star-chart app or printed chart\n\n## Final submission\n\nA short report on how the Moon's phase and position changed, with your sketches."
+    },
+    {
+      "slug": "demo-chemistry-quiz-bowl",
+      "image": "demo pics/pro2.png",
+      "alt": "Student-built rover with solar panel and large wheels on a carpet",
+      "title": "Demo: Inter-Schools Chemistry Quiz Bowl",
+      "summary": "Sample listing for testing the archive, not a real event. A team quiz on chemistry fundamentals for lower and upper secondary students.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-chemistry-quiz-bowl",
+      "deadline": "2027-01-31",
+      "eventStartsOn": "2027-03-06",
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real event and must be removed before launch.\n\n## Format\n\n- Teams of four from the same school\n- Rapid-fire rounds, a practical identification round and a final\n\n## Topics\n\n- Atomic structure and the periodic table\n- Acids, bases and salts\n- Reaction rates\n- Laboratory safety"
+    },
+    {
+      "slug": "demo-biodiversity-survey-challenge",
+      "image": "demo pics/pro3.png",
+      "alt": "Floating litter-collecting boat made from plastic bottles with a small solar panel",
+      "title": "Demo: School Grounds Biodiversity Survey",
+      "summary": "Sample listing for testing the archive, not a real programme. Survey the plants, insects and birds on your school grounds and share your data.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-biodiversity-survey-challenge",
+      "deadline": "2027-05-01",
+      "eventStartsOn": "2027-03-01",
+      "eventEndsOn": "2027-05-31",
+      "body": "> This is demo content for testing. It is not a real programme and must be removed before launch.\n\n## The task\n\nMark out sample areas on your school grounds, count the species you find and repeat the survey at least three times.\n\n## Method tips\n\n- Use quadrats of the same size each time\n- Photograph species you cannot identify\n- Never harm or remove animals\n\n## Submission\n\nA data table, a map of your sample areas and a short discussion."
+    },
+    {
+      "slug": "demo-engineering-bridge-build",
+      "image": "demo pics/pro4.png",
+      "alt": "Close-up of an electronics project with a battery pack and wiring",
+      "title": "Demo: Paper Bridge Engineering Contest",
+      "summary": "Sample listing for testing the archive, not a real competition. Build the strongest bridge you can from paper and glue.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-engineering-bridge-build",
+      "deadline": "2027-02-20",
+      "eventStartsOn": "2027-03-27",
+      "eventEndsOn": null,
+      "body": "> This is demo content for testing. It is not a real competition and must be removed before launch.\n\n## Rules\n\n- Materials: A4 paper and white glue only\n- Span: 40 cm between supports\n- Maximum mass: 200 g\n\n## Testing\n\nBridges are loaded in steps until they fail. The score is load carried divided by bridge mass.\n\n## Report\n\nInclude sketches of each design you tried and explain why the final one worked best."
+    },
+    {
+      "slug": "demo-national-science-week-showcase",
+      "image": "demo pics/pro5.png",
+      "alt": "3D-printed robotic hand with servo motors, a microcontroller board and batteries",
+      "title": "Demo: Science Week Showcase (closed example)",
+      "summary": "Sample listing for testing the archive, not a real event. A sample closed listing used to check how past opportunities appear.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": null,
+      "deadline": "2026-09-30",
+      "eventStartsOn": "2026-10-20",
+      "eventEndsOn": "2026-10-24",
+      "body": "> This is demo content for testing. It is not a real event and must be removed before launch.\n\nThis example has a deadline in the past, so the page shows it as closed.\n\n## What it was\n\nA week of school displays, talks and demonstrations."
+    },
+    {
+      "slug": "demo-innovation-mentorship-programme",
+      "image": "demo pics/pro6.png",
+      "alt": "Science fair prototype photographed on a table",
+      "title": "Demo: Student Innovation Mentorship Programme",
+      "summary": "Sample listing for testing the archive, not a real programme. Six months of mentoring to turn a school project into a working prototype.",
+      "organizer": "Archive Demo (fictional organiser)",
+      "externalUrl": "https://example.org/demo-innovation-mentorship-programme",
+      "deadline": "2027-03-15",
+      "eventStartsOn": "2027-04-01",
+      "eventEndsOn": "2027-09-30",
+      "body": "> This is demo content for testing. It is not a real programme and must be removed before launch.\n\n## About\n\nSelected students are paired with a mentor who meets them online every two weeks.\n\n## Who should apply\n\nStudents who already have a published project and want to improve it.\n\n## Application\n\n1. Link to your archive project\n2. Describe what you would improve and why\n3. List the materials or skills you need"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "demo-how-to-write-a-research-paper",
+      "image": "Design Screens/gear picture.png",
+      "alt": "Three interlocking metal gears",
+      "title": "Demo: How to Write Up Your Science Project",
+      "summary": "A sample guide to turning your experiment notes into a clear report: question, method, results and conclusion.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nA good write-up lets someone who was not there understand what you asked, what you did and what you found. Most science fair reports follow the same order.\n\n## 1. Start with your question\n\nState the problem in one or two sentences. A focused question such as *Does the amount of light change how fast bean seedlings grow?* is easier to answer than a broad one.\n\n## 2. Explain why it matters\n\nSay who the problem affects and what is already known. Credit every source you used.\n\n## 3. Describe your method\n\nWrite the steps so another student could repeat them:\n\n- What materials and equipment you used\n- What you changed (the **independent variable**)\n- What you measured (the **dependent variable**)\n- What you kept the same so the test was fair\n- How many times you repeated each trial\n\n## 4. Report your results honestly\n\nUse tables and graphs, and include results that surprised you. Do not leave out data because it does not fit your prediction.\n\n## 5. Draw a conclusion from the evidence\n\nAnswer your question using your results. Mention the limits of your test and what you would change next time.\n\n## Checklist before you submit\n\n1. Every section has a heading\n2. Units are given for every measurement\n3. Photos have no personal information in them\n4. Sources are listed at the end\n\nWhen it is ready, read the [submission guidelines](/guidelines) and publish it to the archive."
+    },
+    {
+      "slug": "demo-finding-a-project-idea",
+      "image": "Design Screens/Earth.png",
+      "alt": "Illustration of planet Earth made from grass and stone textures",
+      "title": "Demo: Finding a Project Idea You Care About",
+      "summary": "A sample guide to finding a question worth investigating, starting from problems you already see around you.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nThe best projects usually start with something you have noticed, not something you looked up.\n\n## Look around you\n\n- What wastes time, water or energy at home or school?\n- What do farmers, shopkeepers or nurses in your area struggle with?\n- What have you wondered about but never tested?\n\n## Turn an interest into a testable question\n\nA topic like *solar power* is too wide. Narrow it until you can measure something:\n\n1. Topic: solar power\n2. Narrower: solar panels and dust\n3. Testable question: *How much does a layer of dust reduce the output of a small solar panel?*\n\n## Check that it is doable\n\nAsk yourself whether you can get the materials, run enough trials in the time you have, and do it safely. Talk to a teacher before working with chemicals, electricity or animals.\n\n## Get inspired by past work\n\nBrowse [projects in the archive](/discover) to see how other students framed their questions. Build on an idea, but do not copy it."
+    },
+    {
+      "slug": "demo-keeping-a-lab-notebook",
+      "image": "Design Screens/Satellite.png",
+      "alt": "Illustration of a satellite with solar panels",
+      "title": "Demo: Keeping a Useful Lab Notebook",
+      "summary": "A sample guide to recording your work as you go, so your final report is easier to write and your results are easier to trust.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nA lab notebook is the record of what you actually did. Judges often ask to see it.\n\n## What to write down\n\n- The date of every session\n- What you planned to do and what you actually did\n- Every measurement, with units, straight into the notebook\n- Problems, mistakes and changes to your plan\n- Sketches and photos of your setup\n\n## Habits that help\n\n1. Write in pen and cross out mistakes with a single line instead of erasing them\n2. Never copy results from scraps of paper later; record them directly\n3. Number your pages\n4. Note anything unusual, such as a hot day or a broken thermometer\n\n## Why it matters\n\nYour notebook shows that your results are genuine and lets you explain exactly how you got them. It also makes the method section of your write-up much easier to complete."
+    },
+    {
+      "slug": "demo-asking-a-testable-question",
+      "image": "demo pics/pro4.png",
+      "alt": "Close-up of an electronics project with a battery pack and wiring",
+      "title": "Demo: Turning a Topic into a Testable Question",
+      "summary": "A sample guide: how to narrow a broad interest into a question you can answer with an experiment.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nA topic like \"plants\" is too broad to test. A good question names what you will change and what you will measure.\n\n## The pattern\n\n**How does [what you change] affect [what you measure]?**\n\n- How does the amount of shade affect the height of maize seedlings after three weeks?\n- How does water temperature affect how fast sugar dissolves?\n\n## Check your question\n\n- Can you measure the answer with tools you have?\n- Can you finish within your time limit?\n- Is it safe?"
+    },
+    {
+      "slug": "demo-variables-and-fair-tests",
+      "image": "demo pics/pro5.png",
+      "alt": "3D-printed robotic hand with servo motors, a microcontroller board and batteries",
+      "title": "Demo: Variables and Fair Tests Explained",
+      "summary": "A sample guide: independent, dependent and controlled variables, and why they matter.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nA fair test changes one thing at a time.\n\n## Three kinds of variable\n\n- **Independent:** the one thing you change on purpose\n- **Dependent:** what you measure\n- **Controlled:** everything you keep the same\n\n## Example\n\nTesting whether fertiliser affects growth? Keep the soil, pot size, water and light the same for every plant. Only the fertiliser amount changes.\n\n## Common mistake\n\nChanging two things at once means you cannot tell which one caused the result."
+    },
+    {
+      "slug": "demo-writing-a-hypothesis",
+      "image": "demo pics/pro6.png",
+      "alt": "Science fair prototype photographed on a table",
+      "title": "Demo: Writing a Clear Hypothesis",
+      "summary": "A sample guide: how to make a prediction you can actually test, and why being wrong is fine.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nA hypothesis is a prediction with a reason.\n\n## Format\n\n**If** I change this, **then** I expect this to happen, **because** of this reason.\n\n## Being wrong is useful\n\nIf your results do not support your hypothesis, say so. Explaining why is often the most interesting part of the project."
+    },
+    {
+      "slug": "demo-how-many-trials",
+      "image": "Design Screens/Earth.png",
+      "alt": "Illustration of planet Earth made from grass and stone textures",
+      "title": "Demo: How Many Trials Do You Need?",
+      "summary": "A sample guide: why repeating measurements makes results more trustworthy.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nOne measurement can be a fluke. Repeating it shows whether your result is consistent.\n\n## A simple rule\n\nAim for at least three trials for each condition, and more if your readings vary a lot.\n\n## What to report\n\n- Every individual reading\n- The average\n- The range (highest minus lowest)\n\nA large range tells the reader your measurement was noisy."
+    },
+    {
+      "slug": "demo-making-good-graphs",
+      "image": "Design Screens/gear picture.png",
+      "alt": "Three interlocking metal gears",
+      "title": "Demo: Making Graphs Judges Can Read",
+      "summary": "A sample guide: choosing the right chart and labelling it properly.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\n## Pick the right graph\n\n- **Bar chart:** comparing separate groups\n- **Line graph:** showing change over time or a continuous variable\n- **Scatter plot:** looking for a relationship between two measurements\n\n## Always include\n\n- A title that says what was measured\n- Axis labels with units\n- A consistent scale starting from a sensible value\n\n## Avoid\n\n3D effects, too many colours and unlabelled lines."
+    },
+    {
+      "slug": "demo-literature-research-basics",
+      "image": "Design Screens/Satellite.png",
+      "alt": "Illustration of a satellite with solar panels",
+      "title": "Demo: Background Research Without Getting Lost",
+      "summary": "A sample guide: finding reliable sources and keeping track of what you read.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nBackground research tells you what is already known so your project adds something.\n\n## Where to look\n\n- Textbooks and your school library\n- Government and university websites\n- Articles that list their own sources\n\n## Keep a source list\n\nFor each source write the author, title, date and where you found it. You will need this for your references.\n\n## Be careful with\n\nPages with no author, no date or a product to sell."
+    },
+    {
+      "slug": "demo-citing-sources",
+      "image": "demo pics/pro1.png",
+      "alt": "Cardboard waste-sorting machine with a conveyor belt and paper, plastic and metal bins",
+      "title": "Demo: Citing Sources Simply",
+      "summary": "A sample guide: a beginner's guide to giving credit for ideas, images and data.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nCiting sources shows where your information came from and gives credit to others.\n\n## When to cite\n\n- Facts you did not discover yourself\n- Images, diagrams or data from someone else\n- Direct quotes\n\n## A simple format\n\nAuthor. (Year). *Title*. Where it was published. Link if online.\n\n## Photos in your project\n\nUse your own photos where you can. If you use someone else's, check you are allowed to and credit them."
+    },
+    {
+      "slug": "demo-lab-safety-at-home",
+      "image": "demo pics/pro2.png",
+      "alt": "Student-built rover with solar panel and large wheels on a carpet",
+      "title": "Demo: Staying Safe When Experimenting at Home",
+      "summary": "A sample guide: basic safety rules for projects done outside a school lab.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\n## Before you start\n\n- Tell an adult what you plan to do\n- Read labels on every chemical or product\n- Work in a ventilated space\n\n## Never\n\n- Mix household cleaning products\n- Taste or smell substances directly\n- Work with mains electricity\n\n## Keep a first-aid plan\n\nKnow where clean water is and who to call if something goes wrong."
+    },
+    {
+      "slug": "demo-low-cost-equipment",
+      "image": "demo pics/pro3.png",
+      "alt": "Floating litter-collecting boat made from plastic bottles with a small solar panel",
+      "title": "Demo: Science on a Small Budget",
+      "summary": "A sample guide: building useful equipment from everyday materials.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nGood science does not need expensive equipment.\n\n## Ideas\n\n- Measuring cylinders from marked plastic bottles (check them against a known volume)\n- A simple balance from a ruler, string and paper cups\n- A phone camera and ruler for measuring growth over time\n\n## Calibrate\n\nWhatever you build, test it against something known and record how accurate it is."
+    },
+    {
+      "slug": "demo-presenting-to-judges",
+      "image": "demo pics/pro4.png",
+      "alt": "Close-up of an electronics project with a battery pack and wiring",
+      "title": "Demo: Presenting Your Project to Judges",
+      "summary": "A sample guide: how to prepare a short, confident talk about your work.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\n## Plan a two-minute version\n\n1. Your question and why it matters\n2. What you did\n3. What you found\n4. What you would do next\n\n## Answering questions\n\nIt is fine to say \"I don't know, but I could test that by…\". Judges value honesty more than guesses.\n\n## Practise\n\nPresent to family or classmates and ask them what was unclear."
+    },
+    {
+      "slug": "demo-designing-a-poster",
+      "image": "demo pics/pro5.png",
+      "alt": "3D-printed robotic hand with servo motors, a microcontroller board and batteries",
+      "title": "Demo: Designing a Clear Project Poster",
+      "summary": "A sample guide: layout tips for display boards and digital posters.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\n## Layout\n\nArrange sections in reading order: question, method, results, conclusion.\n\n## Text\n\n- Large title readable from two metres\n- Short paragraphs and bullet points\n- No more than two fonts\n\n## Visuals\n\nOne clear graph beats three crowded ones. Add photos of your actual setup."
+    },
+    {
+      "slug": "demo-engineering-design-process",
+      "image": "demo pics/pro6.png",
+      "alt": "Science fair prototype photographed on a table",
+      "title": "Demo: The Engineering Design Process",
+      "summary": "A sample guide: how invention projects differ from experiments, and how to document them.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\nEngineering projects build something to solve a problem instead of answering a question.\n\n## The cycle\n\n1. Define the problem and requirements\n2. Brainstorm and choose a design\n3. Build a prototype\n4. Test against your requirements\n5. Improve and test again\n\n## Document every version\n\nPhotograph each prototype and record why you changed it."
+    },
+    {
+      "slug": "demo-working-in-a-team",
+      "image": "Design Screens/Earth.png",
+      "alt": "Illustration of planet Earth made from grass and stone textures",
+      "title": "Demo: Working Well in a Project Team",
+      "summary": "A sample guide: sharing tasks fairly and keeping a team project on track.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\n## Agree roles early\n\nSomeone tracks the schedule, someone manages data, someone leads the write-up. Rotate if you can.\n\n## Use one shared notebook\n\nEveryone writes in the same record so nothing is lost.\n\n## Credit everyone\n\nIn your report, say who did what."
+    },
+    {
+      "slug": "demo-analysing-results",
+      "image": "Design Screens/gear picture.png",
+      "alt": "Three interlocking metal gears",
+      "title": "Demo: What Do Your Results Actually Show?",
+      "summary": "A sample guide: drawing conclusions that match your evidence.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\n## Look for patterns\n\nDoes the measured value go up, down or stay the same as you change your variable?\n\n## Do not overclaim\n\nA test on ten plants in one garden does not prove something about all plants everywhere. Say what your evidence supports.\n\n## Sources of error\n\nList what could have affected your results and how you would reduce it next time."
+    },
+    {
+      "slug": "demo-publishing-in-the-archive",
+      "image": "Design Screens/Satellite.png",
+      "alt": "Illustration of a satellite with solar panels",
+      "title": "Demo: Getting Your Project Ready to Publish",
+      "summary": "A sample guide: a checklist for preparing a finished project for the archive.",
+      "body": "> Demo post for testing the blog. Review, rewrite or remove before launch.\n\n## Before you submit\n\n- Your title says what you investigated\n- Your summary is two or three sentences\n- Photos are your own and show your setup or results\n- No personal details such as your address or phone number appear anywhere\n\n## After review\n\nAn administrator checks every submission. If changes are requested, edit your draft and submit again."
+    }
+  ]
+}

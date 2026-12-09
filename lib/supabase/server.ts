@@ -18,8 +18,7 @@ export async function createSupabaseServerClient() {
             cookieStore.set(name, value, options),
           );
         } catch {
-          // Server Components cannot write cookies. Auth routes will add the
-          // documented Next.js proxy before this client handles sessions.
+          // Server Components cannot write cookies; proxy.ts refreshes sessions.
         }
       },
     },

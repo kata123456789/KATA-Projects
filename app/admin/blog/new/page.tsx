@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import { AdminEditorialEditPage } from "@/lib/editorial/admin-pages";
+
+export const metadata: Metadata = { title: "New blog post | Archive administration", robots: { index: false } };
+export const dynamic = "force-dynamic";
+
+export default function Page() {
+  return <AdminEditorialEditPage kind="blog_post" id={null} />;
+}

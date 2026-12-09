@@ -540,12 +540,22 @@ Audit and implement these states wherever relevant: initial loading, skeleton, e
 Do not use a generic spinner forever or nonfunctional decorative controls. If automation is available, run axe/playwright checks; also perform manual keyboard walkthrough and summarize failures/fixes. Preserve design-system restraint, rerun typecheck/lint/build.
 ```
 
+## Prompt 29A — Illos and beUI reference-led design integration
+
+**Goal:** Carry the owner's 1 November 2026 visual direction through the working archive without changing its product contract.
+
+```text
+Read docs/REFERENCE_DESIGN_STUDY.md and the updated docs/DESIGN_IMPLEMENTATION_PLAN.md. Use the public Illos and beUI Pro pages as references for typography, surfaces, purposeful motion, illustrations, form hierarchy, upload feedback, empty states, search and review density. Do not copy access-controlled premium source or import demo content. Preserve V2 routes, data model, approved published-pointer reads, owner/admin authorization, bookmarks, private media and moderation rules.
+
+Work in small reviewable passes: (1) shared palette, type, motion tokens, header/hero/cards; (2) auth, editor steps, uploads and empty/error states; (3) student/admin lists, review detail, settings and public reading pages; (4) responsive, keyboard, reduced-motion and performance verification. Keep four desktop cards with filters closed and three beside an open filter sidebar. Any success state must follow persisted success. Update docs/IMPLEMENTATION_PROGRESS.md after each pass with exact files, checks, visual evidence and gaps. Do not advance past a failed required gate.
+```
+
 ## Prompt 30 — SEO and performance for the public archive
 
 **Goal:** Fast public browsing that works well on mobile connections.
 
 ```text
-Optimize the public archive without redesigning it. Implement stable document titles/descriptions, canonical URLs, Open Graph image when a safe approved cover exists, structured sitemap for ONLY currently public project/category routes, and robots/indexing rules that keep dashboard/admin/draft/private previews nonindexable. Avoid indexing login reset tokens or private signed file routes.
+Optimize the public archive after the reference-led design pass. Implement stable document titles/descriptions, canonical URLs, Open Graph image when a safe approved cover exists, structured sitemap for ONLY currently public project/category routes, and robots/indexing rules that keep dashboard/admin/draft/private previews nonindexable. Avoid indexing login reset tokens or private signed file routes.
 
 Ensure public project list/filter/category queries paginate on server; avoid N+1 bookmark and media queries; optimize images through appropriate Next.js image handling with authorized URLs and fallbacks. Tune layout shifts, font loading, client bundle size and caching according to private/public visibility. Never permanently cache unpublished content or expose signed URLs longer than authorized. Support meaningful loading and error states and a performant mobile toolbar/filter drawer.
 
@@ -607,21 +617,21 @@ Add Playwright (or existing browser test framework) tests for the complete user 
 If external services are unavailable, document test setup and mark skipped tests truthfully. Do not replace E2E checks with a bunch of static UI assertions. Run tests and report actual results, screenshots/traces of failures, fixes and remaining gaps.
 ```
 
-## Prompt 34 — Five-reference visual comparison and targeted fixes
+## Prompt 34 — Reference-led visual comparison and targeted fixes
 
-**Goal:** Match the actual screenshots, not a generic lookalike.
+**Goal:** Verify the archive's information structure against the five PNGs and its updated visual language against the Illos/beUI study.
 
 ```text
-Open the original five PNGs in design-references/ and capture current app screenshots at comparable viewports and scroll positions. Compare EACH relevant page, then fix structural differences in order of user impact.
+Open the original five PNGs in design-references/, read docs/REFERENCE_DESIGN_STUDY.md, and capture current app screenshots at comparable viewports and scroll positions. Compare EACH relevant page, then fix structural differences in order of user impact. The owner's 1 November visual direction supersedes monochrome, centered-hero and grey/black-only styling requirements while retaining the archive behavior and responsive grid.
 
 Reference checklist:
-A. Main page.png — navbar, centered bold hero, generous blank space, grey/black CTAs, toolbar position, 4-col grid.
+A. Main page.png — navbar, hero-to-toolbar flow, toolbar position, 4-col grid. Evaluate the new split hero and accent palette against the updated design study.
 B. Main page scrolled.png — browsing toolbar followed directly by dense repeated card grid.
 C. Category page.png — centered heading, real count, toolbar/grid spacing and 4-col layout.
 D. Filter.png — fixed-feeling pale-grey sidebar, grouped checkbox sections, clear-all, toolbar shifted right, 3-col grid.
-E. Project detail page.png — left text/right photo split header, category chip, byline/share, stacked broad pale-grey research sections.
+E. Project detail page.png — category, byline/share, real media and readable research sections; verify the current editorial reading layout serves the same information.
 
-Assess margins, widths, type scale, image aspect/crop, card heights, borders, controls, grid gaps, section vertical rhythm and breakpoint behavior. Screenshots contain duplicated placeholder content; DO NOT copy fake titles, fake counts or inaccurate scientific text. Replace them with real public records / neutral development fixtures.
+Assess margins, widths, type scale, image aspect/crop, card heights, borders, controls, grid gaps, section vertical rhythm, breakpoint behavior, keyboard states and reduced motion. Screenshots contain duplicated placeholder content; DO NOT copy fake titles, fake counts or inaccurate scientific text. Replace them with real public records / neutral development fixtures.
 
 Avoid changing the underlying app's data/business logic merely to achieve a screenshot match. Save comparison images only as development artifacts if useful, report what changed, list any remaining notable visual deviations and rerun regression checks.
 ```
