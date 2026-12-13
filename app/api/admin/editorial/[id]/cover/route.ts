@@ -36,7 +36,7 @@ export async function POST(request: Request, { params }: Params) {
   if (!alt || alt.length > EDITORIAL_LIMITS.coverAlt) return Response.json({ error: `Describe the image in 1–${EDITORIAL_LIMITS.coverAlt} characters.` }, { status: 400, headers });
   let media;
   try {
-    media = await validateMediaFile(file);
+    media = await validateMediaFile(file, { allowPdf: false });
   } catch (error) {
     if (error instanceof MediaValidationError) return Response.json({ error: error.message }, { status: error.status, headers });
     return Response.json({ error: "Image could not be processed." }, { status: 400, headers });

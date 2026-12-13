@@ -17,7 +17,9 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 
 ## 2. Security and safety blockers
 
-- [ ] **PDF malware scanning.** No trusted scanner, release process or quarantine operation exists. PDFs stay `pending` and block submission. Either connect a scanner to `recordPdfScanResult` and define how a PDF is cleared or removed, or have the owner explicitly decide to disable PDF uploads for launch.
+- [x] **PDF uploads off for launch (owner decision, 13 December 2026).** `PDF_UPLOADS_ENABLED` is unset or `false`: the server rejects PDFs and the editor hides the report upload. Keep it that way in the production environment.
+- [ ] **Old pending PDFs.** Drafts that already hold a `pending` PDF can't submit. The editor tells the student to remove it. Before launch, check for any such rows on the production database.
+- [ ] **If PDF uploads are turned on later:** apply migration `20261213090000_rebuilt_pdf_replacement.sql`, run `node --env-file=.env.local scripts/setup-pdf-renderer.mjs` once (rerun with `--replace` for Poppler security updates), set `PDF_UPLOADS_ENABLED=true`, then test a real upload end to end. Also add a per-student upload rate limit, because every PDF upload starts a billed sandbox.
 - [ ] **Image safety.** Sharp removes image metadata, but there is no image content moderation or malware scan. The owner should either accept that human review is the only control or add scanning.
 - [ ] **Orphaned Storage cleanup.** Add a reconciliation job for private objects left behind when a cleanup step fails (`docs/MEDIA_STORAGE_FOUNDATION.md`).
 - [ ] **Proxy trust for report rate limiting.** The deployment ingress must overwrite `X-Forwarded-For` with the real client address and block direct access to the origin. Verify this on the real host. Add a server-checked CAPTCHA if abuse continues.

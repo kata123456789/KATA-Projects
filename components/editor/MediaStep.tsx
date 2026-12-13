@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SafeMediaRecord } from "@/lib/media/server";
+import { PDF_MAX_PAGES } from "@/lib/media/pdf-config";
 
 type Pending = { file: File; url: string | null; kind: "cover" | "image" | "pdf"; replaceId?: string; progress: number; phase: "sending" | "processing" | "failed"; error?: string };
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -28,7 +29,7 @@ async function responseError(response: Response, fallback: string): Promise<stri
   catch { return fallback; }
 }
 
-export function MediaStep({ revisionId, onBusyChange }: { revisionId: string; onBusyChange: (busy: boolean) => void }) {
+export function MediaStep({ revisionId, onBusyChange, pdfUploadsEnabled = false }: { revisionId: string; onBusyChange: (busy: boolean) => void; pdfUploadsEnabled?: boolean }) {
   const [media, setMedia] = useState<SafeMediaRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -123,6 +124,7 @@ export function MediaStep({ revisionId, onBusyChange }: { revisionId: string; on
 
   function choose(file: File | null | undefined, kind: Pending["kind"], replaceId?: string) {
     if (!file || busy || mutatingId) return;
+    if (kind === "pdf" && !pdfUploadsEnabled) return;
     const reason = validateChoice(file, kind, images.length, !!replaceId, !!report);
     if (reason) { setError(reason); return; }
     const url = kind === "pdf" ? null : URL.createObjectURL(file);
@@ -211,20 +213,21 @@ export function MediaStep({ revisionId, onBusyChange }: { revisionId: string; on
         </div></article>)}</div> : !loading && <div className="media-dropzone media-dropzone-small" onDragOver={event => event.preventDefault()} onDrop={event => drop(event, "image")}><span>Photos of the apparatus, process or results</span><button type="button" className="editor-secondary" disabled={disabled || images.length >= 6} onClick={() => imageInput.current?.click()}>Choose Image</button></div>}
     </section>
 
-    <section className="media-section" aria-labelledby="media-report-title">
-      <div className="media-section-heading"><div><h3 id="media-report-title">Project Report (PDF) <span className="editor-optional">Optional</span></h3><p>One PDF · maximum 15 MB.</p></div></div>
-      <input ref={pdfInput} className="media-file-input" type="file" tabIndex={-1} accept="application/pdf,.pdf" aria-label="Choose project report PDF" onChange={event => { choose(event.target.files?.[0], "pdf", report?.id); event.target.value = ""; }} />
-      {report ? <div className="media-report"><span aria-hidden>▤</span><div><strong>{report.original_filename}</strong><small>{formatSize(report.size_bytes)} · {report.validation_status === "pending" ? "Awaiting safety review" : report.validation_status === "blocked" ? "Blocked" : "Accepted"}</small></div><button type="button" className="editor-secondary" disabled={disabled} onClick={() => pdfInput.current?.click()}>Change</button><button type="button" className="media-text-button" disabled={disabled} onClick={() => void remove(report)}>Remove</button></div>
+    {(pdfUploadsEnabled || report) && <section className="media-section" aria-labelledby="media-report-title">
+      <div className="media-section-heading"><div><h3 id="media-report-title">Project Report (PDF) <span className="editor-optional">Optional</span></h3><p>{pdfUploadsEnabled ? `One PDF · up to ${PDF_MAX_PAGES} pages · maximum 15 MB.` : "PDF reports are not being accepted at the moment."}</p></div></div>
+      {pdfUploadsEnabled && <input ref={pdfInput} className="media-file-input" type="file" tabIndex={-1} accept="application/pdf,.pdf" aria-label="Choose project report PDF" onChange={event => { choose(event.target.files?.[0], "pdf", report?.id); event.target.value = ""; }} />}
+      {report ? <div className="media-report"><span aria-hidden>▤</span><div><strong>{report.original_filename}</strong><small>{formatSize(report.size_bytes)} · {report.validation_status === "pending" ? "Not safety-processed" : report.validation_status === "blocked" ? "Blocked" : "Safety-processed"}</small></div>{pdfUploadsEnabled && <button type="button" className="editor-secondary" disabled={disabled} onClick={() => pdfInput.current?.click()}>Change</button>}<button type="button" className="media-text-button" disabled={disabled} onClick={() => void remove(report)}>Remove</button></div>
         : <div className="media-dropzone media-dropzone-small" onDragOver={event => event.preventDefault()} onDrop={event => drop(event, "pdf")}><span>Attach a full written report if you have one.</span><button type="button" className="editor-secondary" disabled={disabled} onClick={() => pdfInput.current?.click()}>Choose PDF</button></div>}
-      {report?.validation_status === "pending" && <p className="media-hint">This report stays private and cannot be submitted or published until a trusted PDF safety check is available.</p>}
-    </section>
+      {pdfUploadsEnabled && !report && <p className="media-hint">For safety, each page is converted to an image. Text in the saved copy can&apos;t be selected or searched, so keep your key findings in the Research step too.</p>}
+      {report?.validation_status === "pending" && <p className="media-hint">{pdfUploadsEnabled ? "This report was uploaded before safety processing. Choose Change to upload it again, or remove it, before you submit." : "This report can't be submitted. Remove it to submit your project."}</p>}
+    </section>}
 
     {pending && <div className="media-upload-status" role={pending.phase === "failed" ? "alert" : "status"}>
       {pending.url && <>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={pending.url} alt="Selected image preview" />
       </>}
-      <div><strong>{pending.file.name}</strong><p>{pending.phase === "failed" ? pending.error : pending.phase === "processing" ? "Upload sent; processing and saving…" : `Sending file ${pending.progress}%`}</p>
+      <div><strong>{pending.file.name}</strong><p>{pending.phase === "failed" ? pending.error : pending.phase === "processing" ? (pending.kind === "pdf" ? "Upload sent; making a safe copy of each page. This can take up to a minute…" : "Upload sent; processing and saving…") : `Sending file ${pending.progress}%`}</p>
         {pending.phase !== "failed" && <progress max={100} value={pending.progress} aria-label="File transfer progress" />}
         {pending.phase === "failed" && <button type="button" className="editor-secondary" onClick={() => void upload(pending)}>Retry upload</button>}
       </div>

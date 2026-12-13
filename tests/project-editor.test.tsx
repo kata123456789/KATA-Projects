@@ -73,7 +73,8 @@ describe("project draft validation", () => {
     const media = renderToStaticMarkup(<ProjectEditor {...props} initialStep="media" />);
     expect(media).toContain("Project Cover Image");
     expect(media).toContain("Additional Project Images");
-    expect(media).toContain("Project Report (PDF)");
+    expect(media).not.toContain("Project Report (PDF)");
+    expect(renderToStaticMarkup(<ProjectEditor {...props} initialStep="media" pdfUploadsEnabled />)).toContain("Project Report (PDF)");
     expect(renderToStaticMarkup(<ProjectEditor {...props} initialStep="review" />)).toContain("Save and Open Preview");
   });
 });

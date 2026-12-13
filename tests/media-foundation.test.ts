@@ -1,8 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import sharp from "sharp";
+
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/media/pdf-rebuild", () => ({ rebuildPdf: vi.fn(async () => Buffer.from("%PDF-1.4 rebuilt\n%%EOF\n")) }));
 import { canMutateDraftMedia, canReadMedia, mediaObjectKey, type MediaActor, type MediaContext } from "@/lib/media/policy";
 import { MediaValidationError, validateMediaFile } from "@/lib/media/validation";
 import { isSameOriginRequest } from "@/lib/media/origin";
+import { rebuildPdf } from "@/lib/media/pdf-rebuild";
 
 const owner: MediaActor = { id: "11111111-1111-4111-8111-111111111111", role: "student", accountStatus: "active" };
 const other: MediaActor = { id: "22222222-2222-4222-8222-222222222222", role: "student", accountStatus: "active" };
@@ -78,10 +82,35 @@ describe("server file verification", () => {
     expect((await sharp(checked.bytes).metadata()).exif).toBeUndefined();
   });
 
-  it("quarantines basic PDFs and rejects active content", async () => {
-    const safe = new File(["%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF"], "report.pdf", { type: "application/pdf" });
-    expect((await validateMediaFile(safe)).validationStatus).toBe("pending");
-    const active = new File(["%PDF-1.7\n/OpenAction 1 0 R\n%%EOF"], "report.pdf", { type: "application/pdf" });
-    await expect(validateMediaFile(active)).rejects.toBeInstanceOf(MediaValidationError);
+  describe("PDF reports", () => {
+    const safe = () => new File(["%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF"], "report.pdf", { type: "application/pdf" });
+    afterEach(() => { vi.unstubAllEnvs(); vi.mocked(rebuildPdf).mockClear(); });
+
+    it("rejects PDFs while uploads are switched off (the launch default)", async () => {
+      vi.stubEnv("PDF_UPLOADS_ENABLED", "");
+      await expect(validateMediaFile(safe())).rejects.toThrow(/not being accepted/);
+      expect(rebuildPdf).not.toHaveBeenCalled();
+    });
+
+    it("never runs PDF processing where only images are allowed", async () => {
+      vi.stubEnv("PDF_UPLOADS_ENABLED", "true");
+      await expect(validateMediaFile(safe(), { allowPdf: false })).rejects.toThrow(/images are allowed/);
+      expect(rebuildPdf).not.toHaveBeenCalled();
+    });
+
+    it("stores only the rebuilt bytes and marks them accepted", async () => {
+      vi.stubEnv("PDF_UPLOADS_ENABLED", "true");
+      const checked = await validateMediaFile(safe());
+      expect(rebuildPdf).toHaveBeenCalledTimes(1);
+      expect(checked.validationStatus).toBe("accepted");
+      expect(checked.bytes.toString("latin1")).toContain("rebuilt");
+    });
+
+    it("rejects active content before spending sandbox time", async () => {
+      vi.stubEnv("PDF_UPLOADS_ENABLED", "true");
+      const active = new File(["%PDF-1.7\n/OpenAction 1 0 R\n%%EOF"], "report.pdf", { type: "application/pdf" });
+      await expect(validateMediaFile(active)).rejects.toBeInstanceOf(MediaValidationError);
+      expect(rebuildPdf).not.toHaveBeenCalled();
+    });
   });
 });

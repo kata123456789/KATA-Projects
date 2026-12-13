@@ -1,4 +1,9 @@
 import sharp from "sharp";
+import { MediaValidationError } from "./errors";
+import { pdfUploadsEnabled } from "./pdf-config";
+import { rebuildPdf } from "./pdf-rebuild";
+
+export { MediaValidationError };
 
 export type ValidatedMedia = {
   bytes: Buffer;
@@ -8,10 +13,6 @@ export type ValidatedMedia = {
   originalFilename: string;
   validationStatus: "accepted" | "pending";
 };
-
-export class MediaValidationError extends Error {
-  constructor(message: string, public readonly status = 400) { super(message); }
-}
 
 const IMAGE_LIMIT = 5 * 1024 * 1024;
 const PDF_LIMIT = 15 * 1024 * 1024;
@@ -30,11 +31,17 @@ function hasSignature(bytes: Buffer, format: string): boolean {
   return bytes.toString("ascii", 0, 5) === "%PDF-" && bytes.toString("latin1", Math.max(0, bytes.length - 1024)).includes("%%EOF");
 }
 
-export async function validateMediaFile(file: File): Promise<ValidatedMedia> {
+export async function validateMediaFile(file: File, options: { allowPdf?: boolean } = {}): Promise<ValidatedMedia> {
   const name = file.name.split(/[\\/]/).at(-1)?.replace(/[\x00-\x1f\x7f]/g, "").trim() ?? "";
   const extension = name.slice(name.lastIndexOf(".")).toLowerCase() as keyof typeof formats;
   const expected = formats[extension];
   if (!expected || file.type !== expected.mime) throw new MediaValidationError("Only JPEG, PNG, WebP images or PDF reports are allowed.");
+  if (expected.format === "pdf" && options.allowPdf === false) {
+    throw new MediaValidationError("Only JPEG, PNG or WebP images are allowed here.");
+  }
+  if (expected.format === "pdf" && !pdfUploadsEnabled()) {
+    throw new MediaValidationError("PDF reports are not being accepted at the moment. Add your report's key findings to the Research step instead.");
+  }
   const limit = expected.format === "pdf" ? PDF_LIMIT : IMAGE_LIMIT;
   if (file.size < 1 || file.size > limit) throw new MediaValidationError("File exceeds the allowed size or is empty.", 413);
   const bytes = Buffer.from(await file.arrayBuffer());
@@ -42,12 +49,16 @@ export async function validateMediaFile(file: File): Promise<ValidatedMedia> {
     throw new MediaValidationError("The file content does not match its declared type.");
   }
   if (expected.format === "pdf") {
-    // This is a conservative format screen, not a malware scan or full parser.
+    // A cheap first screen that refuses obviously active or encrypted files
+    // before any sandbox time is spent. It is not a malware scan or parser.
     const text = bytes.toString("latin1");
     if (/\/(JavaScript|JS|AA|OpenAction|Launch|EmbeddedFile|RichMedia|XFA|AcroForm|Encrypt)\b/i.test(text)) {
       throw new MediaValidationError("PDF contains unsupported active or encrypted content.");
     }
-    return { bytes, mediaType: "report_pdf", mimeType: "application/pdf", extension: "pdf", originalFilename: name, validationStatus: "pending" };
+    // The stored file is a new PDF built from rendered page images (see
+    // pdf-rebuild.ts); none of the uploaded bytes are kept.
+    const rebuilt = await rebuildPdf(bytes);
+    return { bytes: rebuilt, mediaType: "report_pdf", mimeType: "application/pdf", extension: "pdf", originalFilename: name, validationStatus: "accepted" };
   }
   try {
     const pipeline = sharp(bytes, { limitInputPixels: 50_000_000, failOn: "error" });

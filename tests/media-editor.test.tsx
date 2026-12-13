@@ -28,11 +28,19 @@ describe("media step validation and layout", () => {
   });
 
   it("renders distinct cover, image, and PDF controls without a mandatory cover", () => {
-    const html = renderToStaticMarkup(<MediaStep revisionId={revisionId} onBusyChange={() => {}} />);
+    const html = renderToStaticMarkup(<MediaStep revisionId={revisionId} onBusyChange={() => {}} pdfUploadsEnabled />);
     expect(html).toContain("Project Cover Image");
     expect(html).toContain("Additional Project Images");
     expect(html).toContain("Project Report (PDF)");
+    expect(html).toContain("Choose project report PDF");
     expect(html).toContain("A cover is recommended");
+  });
+
+  it("offers no PDF upload while PDF reports are switched off", () => {
+    const html = renderToStaticMarkup(<MediaStep revisionId={revisionId} onBusyChange={() => {}} />);
+    expect(html).toContain("Project Cover Image");
+    expect(html).not.toContain("Project Report (PDF)");
+    expect(html).not.toContain("Choose project report PDF");
   });
 });
 

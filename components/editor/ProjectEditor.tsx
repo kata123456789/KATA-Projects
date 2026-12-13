@@ -25,9 +25,9 @@ function fieldStep(field: DraftField): EditorStep {
   return field === "title" || field === "category_id" || field === "project_year" || field === "summary" ? "overview" : "research";
 }
 
-export function ProjectEditor({ projectId, revisionId, updatedAt, initial, categories, initialStep }: {
+export function ProjectEditor({ projectId, revisionId, updatedAt, initial, categories, initialStep, pdfUploadsEnabled = false }: {
   projectId: string; revisionId: string; updatedAt: string; initial: ProjectDraft;
-  categories: { id: string; name: string }[]; initialStep: EditorStep;
+  categories: { id: string; name: string }[]; initialStep: EditorStep; pdfUploadsEnabled?: boolean;
 }) {
   const router = useRouter();
   const storageKey = `zim-draft-${projectId}`;
@@ -266,7 +266,7 @@ export function ProjectEditor({ projectId, revisionId, updatedAt, initial, categ
           <input id="tags" value={tagsText} placeholder="e.g. solar power, charging" onChange={event => { setTagsText(event.target.value); setValue("tags", event.target.value.split(",").map(tag => tag.trim()).filter(Boolean)); }} aria-invalid={!!errors.tags} aria-describedby={errors.tags ? "tags-error" : "tags-hint"} />
           <small id="tags-hint">Separate tags with commas.</small>{errors.tags && <p id="tags-error" className="editor-field-error">{errors.tags}</p>}</div>
       </div>}
-      {step === "media" && <MediaStep revisionId={revisionId} onBusyChange={setMediaBusy} />}
+      {step === "media" && <MediaStep revisionId={revisionId} onBusyChange={setMediaBusy} pdfUploadsEnabled={pdfUploadsEnabled} />}
       {step === "review" && <div className="editor-upcoming"><h3>Review your saved project</h3><p>Open the private preview to see the public layout, choose your author name, confirm originality, and submit for review. Submission does not publish the project.</p>
         <button type="button" className="editor-secondary editor-check" onClick={() => void checkReadiness()} disabled={checkingReadiness}>{checkingReadiness ? "Checking…" : "Check readiness"}</button>
         {Object.keys(visibleReadiness).length ? <div className="editor-readiness"><strong>Complete before submission</strong><ul>{(Object.entries(visibleReadiness) as [DraftField, string][]).map(([field, error]) => <li key={field}><button type="button" onClick={async () => {

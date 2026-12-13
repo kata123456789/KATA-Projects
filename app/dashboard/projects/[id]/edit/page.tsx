@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getCurrentStudentId } from "@/lib/auth/viewer";
 import { isUuid, type ProjectDraft } from "@/lib/validation/project-draft";
 import { ProjectEditor, type EditorStep } from "@/components/editor/ProjectEditor";
+import { pdfUploadsEnabled } from "@/lib/media/pdf-config";
 
 export const metadata: Metadata = { title: "Edit Project | Zim Science Projects Archive", robots: { index: false } };
 
@@ -42,5 +43,5 @@ export default async function EditProjectPage({ params, searchParams }: {
   const query = await searchParams;
   const step: EditorStep = query.step === "research" || query.step === "media" || query.step === "review" ? query.step : "overview";
   return <ProjectEditor projectId={id} revisionId={revision.id} updatedAt={revision.updated_at}
-    initial={initial} categories={categories ?? []} initialStep={step} />;
+    initial={initial} categories={categories ?? []} initialStep={step} pdfUploadsEnabled={pdfUploadsEnabled()} />;
 }
