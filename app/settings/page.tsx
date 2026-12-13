@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { StudentAreaShell } from "@/components/layout/StudentAreaNav";
 import { AccountSettingsForm } from "@/components/auth/AccountSettingsForm";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -14,19 +14,12 @@ export default async function SettingsPage() {
   const { data: profile, error: profileError } = await supabase.from("profiles")
     .select("display_name, account_status").eq("id", user.id).maybeSingle();
   if (profileError || !profile || profile.account_status !== "active") {
-    return <div className="settings-page"><h1>Account Settings</h1><p role="alert">Your account settings are unavailable. Please contact the archive team.</p></div>;
+    return <StudentAreaShell current="/settings" displayName="" title="Account Settings" description="Manage your public name and sign-in details.">
+      <p role="alert">Your account settings are unavailable. Please contact the archive team.</p>
+    </StudentAreaShell>;
   }
 
-  return <div className="settings-page">
-    <header className="settings-intro">
-      <h1>Account Settings</h1>
-      <p>Manage your public name and sign-in details.</p>
-    </header>
-    <nav className="dashboard-section-tabs settings-tabs" aria-label="Student area">
-      <Link href="/dashboard">My Projects</Link>
-      <Link href="/dashboard/saved">Saved Projects</Link>
-      <Link href="/settings" aria-current="page">Settings</Link>
-    </nav>
+  return <StudentAreaShell current="/settings" displayName={profile.display_name ?? ""} title="Account Settings" description="Manage your public name and sign-in details.">
     <AccountSettingsForm displayName={profile.display_name ?? ""} email={user.email ?? ""} />
-  </div>;
+  </StudentAreaShell>;
 }

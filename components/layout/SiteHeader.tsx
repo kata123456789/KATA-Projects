@@ -8,6 +8,7 @@ import { logOut } from "@/app/actions/auth";
 import { trapDialogFocus } from "@/components/ui/dialog-focus";
 import type { Viewer } from "@/lib/auth/viewer";
 import { LinkPending } from "@/components/ui/LinkPending";
+import { studentAreaLinks } from "./StudentAreaNav";
 
 const infoLinks = [
   { href: "/opportunities", label: "Opportunities" },
@@ -18,11 +19,7 @@ const infoLinks = [
   { href: "/terms", label: "Terms" },
 ] as const;
 
-const accountLinks = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/dashboard/saved", label: "Saved Projects" },
-  { href: "/settings", label: "Settings" },
-] as const;
+const accountLinks = studentAreaLinks;
 
 export type HeaderCategory = { slug: string; name: string };
 
@@ -122,6 +119,7 @@ function MobileMenu({ viewer, close }: { viewer: Viewer; close: () => void }) {
     {infoLinks.map(link => <Link key={link.href} className="mobile-nav-link" href={link.href} onClick={close}>{link.label}</Link>)}
     <div className="my-2 border-t border-border" />
     {viewer.signedIn ? <>
+      <p className="mobile-nav-heading">Your account</p>
       {accountLinks.map(link => <Link key={link.href} className="mobile-nav-link" href={link.href} onClick={close}>{link.label}</Link>)}
       <LogoutButton />
     </> : <Link className="mobile-nav-link" href="/login" onClick={close}>Log in</Link>}

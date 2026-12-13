@@ -50,7 +50,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] **Demo batch 1:** six projects from `scripts/demo-projects.json` (`demo-` slugs, "Demo:" titles, covers from `demo pics/`). There is **no removal script yet**; write and run one, then delete their Storage objects.
 - [ ] **Demo batch 2 (added 9 December):** 40 projects. Run `npx supabase db query --linked -f scripts/demo-batch2-remove.sql`, then `node --env-file=.env.local scripts/demo-batch2.mjs --remove-images`.
 - [ ] **Demo opportunities and blog posts:** 36 items. Run `npx supabase db query --linked -f scripts/editorial-demo-remove.sql`, then `node --env-file=.env.local scripts/editorial-demo.mjs --remove-images`. Confirm `/opportunities` and `/blog` show their empty states. If any blog guide is worth keeping, an admin rewrites it as a real post first, without the "Demo:" label.
-- [ ] Delete the disposable test student account(s) and any test reports, reviews or bookmarks.
+- [ ] Delete the disposable test student account(s), the demo accounts `demo.student@zsa-test.invalid` and `demo.admin@zsa-test.invalid` (created 13 December; credentials in ignored `.env.demo-accounts.local`), and any test reports, reviews or bookmarks.
 - [ ] Remove placeholder copy taken from the `Design Screens/` mockups from shipped pages.
 - [ ] Confirm that `/dev/*` routes return 404 in the production build.
 

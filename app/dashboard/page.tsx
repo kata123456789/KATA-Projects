@@ -7,6 +7,8 @@ import {
   parseDashboardPage, type DashboardFilter,
 } from "@/lib/data/dashboard";
 import { ProjectDraftIllustration } from "@/components/ui/ProjectDraftIllustration";
+import { StudentAreaShell } from "@/components/layout/StudentAreaNav";
+import { getStudentDisplayName } from "@/lib/data/student";
 
 export const metadata: Metadata = { title: "My Projects | Zim Science Projects Archive", robots: { index: false } };
 
@@ -35,28 +37,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
   const query = await searchParams;
   const filter = parseDashboardFilter(query.status);
-  const projects = await getDashboardProjects(userId, filter, parseDashboardPage(query.page));
+  const [projects, displayName] = await Promise.all([
+    getDashboardProjects(userId, filter, parseDashboardPage(query.page)), getStudentDisplayName(userId),
+  ]);
 
-  return <div className="dashboard-page">
-    <header className="dashboard-intro">
-      <div>
-        <h1>My Projects</h1>
-        <p>Manage the projects you’ve shared or drafted.</p>
-      </div>
-      <Link className="dashboard-create" href="/dashboard/projects/new"><span aria-hidden="true">+</span> Create Project</Link>
-    </header>
+  return <StudentAreaShell current="/dashboard" displayName={displayName} title="My Projects" description="Manage the projects you’ve shared or drafted."
+    action={<Link className="dashboard-create" href="/dashboard/projects/new"><span aria-hidden="true">+</span> Create Project</Link>}>
 
     <section className="dashboard-summary" aria-label="Project summary">
-      <div><span>My Projects</span><strong>{projects.total}</strong></div>
+      <div><span>All projects</span><strong>{projects.total}</strong></div>
       <div><span>Published</span><strong>{projects.published}</strong></div>
-      <div><span>Pending Review</span><strong>{projects.pendingReview}</strong></div>
+      <div><span>Pending review</span><strong>{projects.pendingReview}</strong></div>
     </section>
-
-    <nav className="dashboard-section-tabs" aria-label="Student projects">
-      <Link href="/dashboard" aria-current="page">My Projects</Link>
-      <Link href="/dashboard/saved">Saved Projects</Link>
-      <Link href="/settings">Settings</Link>
-    </nav>
 
     {projects.total > 0 && <nav className="dashboard-filters" aria-label="Filter my projects">
       {filters.map(option => <Link key={option.value} href={filterHref(option.value)} aria-current={filter === option.value ? "page" : undefined}>
@@ -75,20 +67,24 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <Link href="/dashboard">View all projects</Link>
     </section> : <section aria-label="Your projects">
       <p className="dashboard-result-count">{projects.filteredTotal} {projects.filteredTotal === 1 ? "project" : "projects"} · Newest updated first</p>
+      <div className="dashboard-table-head" aria-hidden="true">
+        <span>Project</span><span>Status</span><span>Updated</span><span>Actions</span>
+      </div>
       <ul className="dashboard-list">
         {projects.items.map(project => {
           const status = dashboardStatus(project);
           return <li className="dashboard-project" key={project.id}>
             <div className="dashboard-project-main">
               <h2>{project.title}</h2>
-              <p className="dashboard-project-meta">
-                {[project.categoryName, project.projectYear?.toString(), `Updated ${updatedLabel(project.updatedAt)}`].filter(Boolean).join(" · ")}
-              </p>
+              {(project.categoryName || project.projectYear) && <p className="dashboard-project-meta">
+                {[project.categoryName, project.projectYear?.toString()].filter(Boolean).join(" · ")}
+              </p>}
             </div>
             <div className="dashboard-project-state">
               <span className={status.publication === "Published" ? "dashboard-state-published" : ""}>{status.publication}</span>
               {status.revision && <span>{status.revision}</span>}
             </div>
+            <p className="dashboard-project-date"><span className="dashboard-project-date-label">Updated </span>{updatedLabel(project.updatedAt)}</p>
             <div className="dashboard-project-actions">
               {dashboardActions(project).map(action => <Link key={action.label} href={action.href}>{action.label}</Link>)}
             </div>
@@ -104,5 +100,5 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         {projects.page < projects.totalPages && <Link href={filterHref(filter, projects.page + 1)}>Next</Link>}
       </div>
     </nav>}
-  </div>;
+  </StudentAreaShell>;
 }

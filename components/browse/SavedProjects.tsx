@@ -12,16 +12,7 @@ export function SavedProjects({ projects }: { projects: SavedProjectPage }) {
   const saved = useSavedProjects(projects.items.map(item => item.id));
   const visible = projects.items.filter(item => saved.savedIds.has(item.id));
 
-  return <div className="saved-page">
-    <header className="saved-page-intro">
-      <h1>Saved Projects</h1>
-      <p>Return to the published projects you’ve saved.</p>
-    </header>
-    <nav className="dashboard-section-tabs" aria-label="Student projects">
-      <Link href="/dashboard">My Projects</Link>
-      <Link href="/dashboard/saved" aria-current="page">Saved Projects</Link>
-      <Link href="/settings">Settings</Link>
-    </nav>
+  return <div className="saved-projects">
     {visible.length ? <ProjectGrid projects={visible} label="Saved projects" saveFor={project => ({
       kind: "student",
       saved: saved.savedIds.has(project.id),
