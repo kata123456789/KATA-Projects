@@ -1,27 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { StudentAreaShell } from "@/components/layout/StudentAreaNav";
+import { StudentAreaShell, WorkspacePills } from "@/components/layout/StudentAreaNav";
+import { ProjectTile } from "@/components/dashboard/ProjectTile";
+import type { DashboardProject } from "@/lib/data/dashboard";
 
+const base = { slug: "#", published_revision_id: null, updated_at: "2026-10-20T10:00:00Z", updatedAt: "2026-10-20T10:00:00Z", categoryName: null, projectYear: null, cover: null } as const;
+const sample: DashboardProject[] = [
+  { ...base, id: "1", title: "Untitled draft", publication_state: "not_published", latestStatus: "draft", latestRevisionId: "r1" },
+  { ...base, id: "2", title: "Layout preview with a longer title that wraps onto a second line", categoryName: "Biology", projectYear: 2026, publication_state: "not_published", latestStatus: "pending_review", latestRevisionId: "r2" },
+  { ...base, id: "3", title: "Layout preview: published with feedback", categoryName: "Physics", projectYear: 2025, publication_state: "published", published_revision_id: "p3", latestStatus: "changes_requested", latestRevisionId: "r3" },
+  { ...base, id: "4", title: "Layout preview: published", categoryName: "Chemistry", projectYear: 2025, publication_state: "published", published_revision_id: "r4", latestStatus: "approved", latestRevisionId: "r4" },
+];
+
+/** Development-only layout preview; never served in production. */
 export default function DashboardLayoutPreview() {
   if (process.env.NODE_ENV !== "development") notFound();
-  return <StudentAreaShell current="/dashboard" displayName="" title="My Projects" description="Manage the projects you’ve shared or drafted."
-    action={<Link className="dashboard-create" href="#"><span aria-hidden="true">+</span> Create Project</Link>}>
-    <section className="dashboard-summary" aria-label="Project summary">
-      <div><span>All projects</span><strong>3</strong></div>
-      <div><span>Published</span><strong>1</strong></div>
-      <div><span>Pending review</span><strong>1</strong></div>
-    </section>
-    <nav className="dashboard-filters" aria-label="Filter my projects">
-      <Link href="#" aria-current="page">All</Link><Link href="#">Drafts</Link><Link href="#">In Review</Link><Link href="#">Published</Link>
-    </nav>
-    <section aria-label="Your projects">
-      <p className="dashboard-result-count">3 projects · Newest updated first</p>
-      <div className="dashboard-table-head" aria-hidden="true"><span>Project</span><span>Status</span><span>Updated</span><span>Actions</span></div>
-      <ul className="dashboard-list">
-        <li className="dashboard-project"><div className="dashboard-project-main"><h2>Untitled draft</h2></div><div className="dashboard-project-state"><span>Not published</span><span>Draft</span></div><p className="dashboard-project-date"><span className="dashboard-project-date-label">Updated </span>20 Oct 2026</p><div className="dashboard-project-actions"><Link href="#">Continue Editing</Link></div></li>
-        <li className="dashboard-project"><div className="dashboard-project-main"><h2>Science fair project with a longer title that wraps naturally</h2><p className="dashboard-project-meta">Biology · 2026</p></div><div className="dashboard-project-state"><span>Not published</span><span>In Review</span></div><p className="dashboard-project-date"><span className="dashboard-project-date-label">Updated </span>20 Oct 2026</p><div className="dashboard-project-actions"><Link href="#">View Submitted Version</Link></div></li>
-        <li className="dashboard-project"><div className="dashboard-project-main"><h2>Published project update</h2><p className="dashboard-project-meta">Physics · 2025</p></div><div className="dashboard-project-state"><span className="dashboard-state-published">Published</span><span>Update: Changes Requested</span></div><p className="dashboard-project-date"><span className="dashboard-project-date-label">Updated </span>20 Oct 2026</p><div className="dashboard-project-actions"><Link href="#">Read Feedback</Link><Link href="#">Create Revision</Link><Link href="#">View Public Page</Link></div></li>
-      </ul>
-    </section>
+  return <StudentAreaShell title="My projects" description="4 projects · 2 published"
+    action={<Link className="workspace-primary" href="#"><span aria-hidden="true">+</span> New project</Link>}
+    toolbar={<WorkspacePills label="Filter my projects" items={[
+      { href: "#all", label: "All", count: 4, current: true }, { href: "#drafts", label: "Drafts", count: 1, current: false },
+      { href: "#review", label: "In review", count: 1, current: false }, { href: "#published", label: "Published", count: 2, current: false },
+    ]} />}>
+    <ul className="workspace-grid">{sample.map((project, index) => <li key={project.id}><ProjectTile project={project} eager={index < 4} /></li>)}</ul>
   </StudentAreaShell>;
 }

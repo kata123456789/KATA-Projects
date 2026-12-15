@@ -1,3 +1,4 @@
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -5,11 +6,14 @@ import { CategoryCarousel } from "@/components/home/CategoryCarousel";
 import { EditorialRow } from "@/components/home/EditorialRow";
 import { InspiredCarousel } from "@/components/home/InspiredCarousel";
 import { ArchiveEmptyVisual } from "@/components/ui/ArchiveEmptyVisual";
+import { RevealChildren } from "@/components/ui/RevealChildren";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getLatestEditorial } from "@/lib/data/editorial";
 import { getActivePublicCategories, getPublicProjects } from "@/lib/data/public";
 import { parsePublicProjectFilters } from "@/lib/data/public-input";
 import { getSavedIdsAmong } from "@/lib/data/saved";
+
+const HERO_TITLE = "Unlock your potential within you";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -37,13 +41,16 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
       <Image src="/design/hero-earth.png" alt="" width={343} height={384} preload className="home-hero-art home-hero-earth" />
       <Image src="/design/hero-satellite.png" alt="" width={381} height={481} preload className="home-hero-art home-hero-satellite" />
       <div className="home-hero-copy">
-        <h1 id="home-heading">Unlock your potential within you</h1>
-        <p>Discover science fair projects created by students across Zimbabwe. Explore their ideas, learn from their discoveries, and share your own work to inspire the next generation of innovators.</p>
-        <Link href={publishHref} className="home-primary-button">Publish a project</Link>
+        {/* Each word is its own span so the headline can blur in word by word; spaces stay outside. */}
+        <h1 id="home-heading">
+          {HERO_TITLE.split(" ").map((word, index) => <Fragment key={index}>{index > 0 && " "}<span className="motion-hero-word" style={{ "--word": index } as CSSProperties}>{word}</span></Fragment>)}
+        </h1>
+        <p className="motion-hero-support">Discover science fair projects created by students across Zimbabwe. Explore their ideas, learn from their discoveries, and share your own work to inspire the next generation of innovators.</p>
+        <Link href={publishHref} className="home-primary-button motion-hero-action">Publish a project</Link>
       </div>
     </section>
 
-    <div className="home-sections">
+    <RevealChildren className="home-sections">
       {projects.items.length
         ? <InspiredCarousel projects={projects.items} signedIn={viewer.signedIn} savedIds={savedIds} />
         : <section className="home-empty" aria-labelledby="home-empty-title">
@@ -67,6 +74,6 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
       <EditorialRow label="Competing opportunities" title="Competing opportunities" href="/opportunities" linkLabel="More fairs" cards={opportunities} compact />
 
       <EditorialRow label="Blog posts" title="From the blog" href="/blog" linkLabel="Read the blog" cards={posts} />
-    </div>
+    </RevealChildren>
   </div>;
 }

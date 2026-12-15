@@ -7,6 +7,7 @@ import { ProjectGalleryImage } from "./ProjectGalleryImage";
 import { ProjectSaveAction } from "./ProjectSaveAction";
 import { ProjectMediaCarousel } from "./ProjectMediaCarousel";
 import { SectionIndex } from "./SectionIndex";
+import { RevealChildren } from "@/components/ui/RevealChildren";
 
 function ResearchSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section className="project-detail-panel" id={id} aria-labelledby={`${id}-title`}>
@@ -70,7 +71,7 @@ export function ProjectDetail({ project, canonicalUrl, privatePreview = false, s
 
     <div className={`project-detail-body${showSimilar ? " project-detail-body-with-similar" : ""}`}>
       <SectionIndex sections={sections} />
-      <div className="project-detail-main">
+      <RevealChildren className="project-detail-main">
         <details className="project-detail-mobile-index">
           <summary>Jump to a section</summary>
           <ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
@@ -89,7 +90,7 @@ export function ProjectDetail({ project, canonicalUrl, privatePreview = false, s
           {report && <a className="project-detail-report-link" href={report.url}>Download project report (PDF)</a>}
         </ResearchSection>}
         {!privatePreview && <ReportProjectAction slug={project.slug} />}
-      </div>
+      </RevealChildren>
       {showSimilar && similarSlot}
     </div>
   </article>;

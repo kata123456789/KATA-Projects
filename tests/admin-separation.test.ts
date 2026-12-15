@@ -110,7 +110,7 @@ describe("student viewer", () => {
 
   it("recognises an active student", async () => {
     studentClient.mockResolvedValue(sessionClient({ role: "student", account_status: "active" }).client);
-    expect(await getCurrentViewer()).toEqual({ signedIn: true });
+    expect(await getCurrentViewer()).toEqual({ signedIn: true, account: { displayName: "", email: "" } });
   });
 });
 

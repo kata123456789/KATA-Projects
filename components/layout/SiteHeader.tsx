@@ -4,11 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { logOut } from "@/app/actions/auth";
 import { trapDialogFocus } from "@/components/ui/dialog-focus";
 import type { Viewer } from "@/lib/auth/viewer";
 import { LinkPending } from "@/components/ui/LinkPending";
-import { studentAreaLinks } from "./StudentAreaNav";
+import { AccountMenu } from "./AccountMenu";
 
 const infoLinks = [
   { href: "/opportunities", label: "Opportunities" },
@@ -18,8 +17,6 @@ const infoLinks = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ] as const;
-
-const accountLinks = studentAreaLinks;
 
 export type HeaderCategory = { slug: string; name: string };
 
@@ -107,10 +104,6 @@ function MenuLink({ href, children }: { href: string; children: ReactNode }) {
   return <Link href={href} role="menuitem" className="flex min-h-11 items-center rounded px-3 text-sm hover:bg-surface-muted focus-visible:bg-surface-muted">{children}</Link>;
 }
 
-function LogoutButton({ menuItem = false }: { menuItem?: boolean }) {
-  return <form action={logOut}><button type="submit" role={menuItem ? "menuitem" : undefined} className="flex min-h-11 w-full items-center rounded px-3 text-left text-sm hover:bg-surface-muted focus-visible:bg-surface-muted">Log out</button></form>;
-}
-
 function MobileMenu({ viewer, close }: { viewer: Viewer; close: () => void }) {
   return <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
     <Link className="mobile-nav-link" href="/discover" onClick={close}>Discover</Link>
@@ -118,11 +111,7 @@ function MobileMenu({ viewer, close }: { viewer: Viewer; close: () => void }) {
     <div className="my-2 border-t border-border" />
     {infoLinks.map(link => <Link key={link.href} className="mobile-nav-link" href={link.href} onClick={close}>{link.label}</Link>)}
     <div className="my-2 border-t border-border" />
-    {viewer.signedIn ? <>
-      <p className="mobile-nav-heading">Your account</p>
-      {accountLinks.map(link => <Link key={link.href} className="mobile-nav-link" href={link.href} onClick={close}>{link.label}</Link>)}
-      <LogoutButton />
-    </> : <Link className="mobile-nav-link" href="/login" onClick={close}>Log in</Link>}
+    {!viewer.signedIn && <Link className="mobile-nav-link" href="/login" onClick={close}>Log in</Link>}
     <Link className="mobile-nav-link font-semibold" href={viewer.signedIn ? "/dashboard/projects/new" : "/login?next=/dashboard/projects/new"} onClick={close}>Publish</Link>
   </nav>;
 }
@@ -165,14 +154,11 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
       <div className="site-header-actions">
         <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
           <Link href="/discover" aria-current={pathname === "/discover" ? "page" : undefined} className="site-nav-link">Discover</Link>
-          <Dropdown label="More" active={moreActive}>{infoLinks.map(link => <MenuLink key={link.href} href={link.href}>{link.label}</MenuLink>)}</Dropdown>
-          {viewer.signedIn ? <Dropdown label="Account" active={pathname.startsWith("/dashboard") || pathname === "/settings"}>
-            {accountLinks.map(link => <MenuLink key={link.href} href={link.href}>{link.label}</MenuLink>)}
-            <div className="my-1 border-t border-border" role="separator" />
-            <LogoutButton menuItem />
-          </Dropdown> : <Link href="/login" className="site-nav-link">Log in</Link>}
+          {!viewer.signedIn && <Dropdown label="More" active={moreActive}>{infoLinks.map(link => <MenuLink key={link.href} href={link.href}>{link.label}</MenuLink>)}</Dropdown>}
+          {!viewer.signedIn && <Link href="/login" className="site-nav-link">Log in</Link>}
         </nav>
         <Link href={publishHref} className="site-publish">Publish</Link>
+        {viewer.account && <AccountMenu account={viewer.account} />}
         <button ref={mobileTrigger} type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls={mobileId} onClick={() => setMobileOpen(open => !open)} className="inline-flex size-11 items-center justify-center rounded-md md:hidden">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={mobileOpen ? "M5 5l14 14M19 5 5 19" : "M4 7h16M4 12h16M4 17h16"} /></svg>
         </button>

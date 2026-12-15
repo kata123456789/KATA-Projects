@@ -4,6 +4,7 @@ import { getActivePublicCategories } from "@/lib/data/public";
 import { ArchiveEmptyVisual } from "@/components/ui/ArchiveEmptyVisual";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { LinkPending } from "@/components/ui/LinkPending";
+import { RevealChildren } from "@/components/ui/RevealChildren";
 
 export const metadata: Metadata = { title: "Categories | Zim Science Projects Archive" };
 
@@ -14,7 +15,7 @@ export default async function CategoriesPage() {
       <h1>Categories</h1>
       <p>Find published student projects across the sciences.</p>
     </header>
-    {categories.length ? <div className="category-tiles" role="list" aria-label="Project categories">
+    {categories.length ? <RevealChildren className="category-tiles" role="list" aria-label="Project categories" stagger>
       {categories.map(category => <div role="listitem" key={category.id}>
         <Link className="category-tile" href={`/categories/${encodeURIComponent(category.slug)}`}>
           <CategoryIcon slug={category.slug} name={category.name} size={72} />
@@ -29,7 +30,7 @@ export default async function CategoriesPage() {
           <LinkPending />
         </Link>
       </div>)}
-    </div> : <div className="home-empty" role="status">
+    </RevealChildren> : <div className="home-empty" role="status">
       <ArchiveEmptyVisual />
       <h2>No categories are available yet</h2>
       <p>Come back soon to explore published projects by subject.</p>

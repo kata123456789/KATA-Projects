@@ -1,2 +1,2 @@
-import { RouteLoading } from "@/components/layout/RouteLoading";
-export default function Loading() { return <RouteLoading label="Loading settings" />; }
+import { SettingsLoading } from "@/components/layout/RouteLoading";
+export default function Loading() { return <SettingsLoading />; }

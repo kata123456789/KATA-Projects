@@ -73,8 +73,8 @@ describe("account settings", () => {
     expect(fake.state.published.author_byline).toBe("Approved author");
     const html = renderToStaticMarkup(await SettingsPage());
     expect(html).toContain('data-name="New pseudonym"');
-    expect(html).toContain('href="/dashboard/saved"');
-    expect(html).toContain('href="/dashboard"');
+    // Navigation lives in the header avatar menu; the settings page has no sidebar of links.
+    expect(html).not.toContain('href="/dashboard/saved"');
     expect(html).toContain('data-email="student@example.test"');
     expect((await saveDisplayName({}, form({ displayName: "   " }))).displayName).toBe("");
     expect(fake.state.profile.display_name).toBeNull();

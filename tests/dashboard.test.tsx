@@ -61,7 +61,7 @@ describe("dashboard ownership and rendering", () => {
     clientMock.mockResolvedValue({ auth: { getClaims: async () => ({ data: { claims: { sub: userA } }, error: null }) }, from: () => projects } as never);
     const html = renderToStaticMarkup(await DashboardPage({ searchParams: Promise.resolve({}) }));
     expect(html).toContain("No projects yet");
-    expect(html).toContain("Saved Projects");
+    expect(html).toContain("My projects");
     expect(html).toContain('href="/dashboard/projects/new"');
     expect(html).not.toContain("My science project");
     expect(projects.eq).toHaveBeenCalledWith("owner_id", userA);
@@ -77,7 +77,8 @@ describe("dashboard ownership and rendering", () => {
     expect(result.items[0].title).toBe("Untitled draft");
     expect(own.eq).toHaveBeenCalledWith("owner_id", userA);
     expect(revisions.in).toHaveBeenCalledWith("project_id", [id]);
-    expect(from.mock.calls.map(call => call[0])).toEqual(["projects", "project_revisions"]);
+    expect(from.mock.calls.map(call => call[0])).toEqual(["projects", "project_revisions", "project_media"]);
+    expect(revisions.in).toHaveBeenCalledWith("revision_id", [publishedId]);
   });
 
   it("returns the same not-found result for another student's UUID and a missing UUID", async () => {

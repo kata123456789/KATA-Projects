@@ -16,3 +16,21 @@ export function HideOnAuthRoutes({ children }: { children: ReactNode }) {
   if (hidesSiteChrome(pathname)) return null;
   return children;
 }
+
+/**
+ * The footer follows mobbin.com: it closes marketing and editorial pages (home, about, policies,
+ * the categories directory, blog, opportunities) but never the browsing product (Discover, a
+ * category's project grid, project pages), the student workspace, auth pages or the admin portal.
+ */
+const FOOTER_PAGES = ["/", "/about", "/guidelines", "/privacy", "/terms", "/categories", "/blog", "/opportunities"] as const;
+const FOOTER_SECTIONS = ["/blog/", "/opportunities/"] as const;
+
+export function showsSiteFooter(pathname: string) {
+  return (FOOTER_PAGES as readonly string[]).includes(pathname) || FOOTER_SECTIONS.some(prefix => pathname.startsWith(prefix));
+}
+
+export function ShowOnFooterRoutes({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  if (!showsSiteFooter(pathname)) return null;
+  return children;
+}

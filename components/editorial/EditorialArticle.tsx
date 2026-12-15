@@ -3,6 +3,7 @@ import type { EditorialPost } from "@/lib/data/editorial";
 import { deadlineLabel, eventRange, formatTimestamp } from "@/lib/format/editorial-dates";
 import { EditorialCover } from "./EditorialCard";
 import { RichText } from "./RichText";
+import { RevealChildren } from "@/components/ui/RevealChildren";
 
 export function EditorialArticle({ post, preview = false }: { post: EditorialPost; preview?: boolean }) {
   const isOpportunity = post.kind === "opportunity";
@@ -10,7 +11,7 @@ export function EditorialArticle({ post, preview = false }: { post: EditorialPos
   const dates = isOpportunity ? eventRange(post.eventStartsOn, post.eventEndsOn) : null;
   const published = formatTimestamp(post.publishedAt);
   const backHref = isOpportunity ? "/opportunities" : "/blog";
-  return <article className="editorial-article">
+  return <RevealChildren as="article" className="editorial-article">
     <header className="editorial-article-header">
       {!preview && <Link href={backHref} className="editorial-back">{isOpportunity ? "All opportunities" : "All posts"}</Link>}
       <h1>{post.title}</h1>
@@ -31,5 +32,5 @@ export function EditorialArticle({ post, preview = false }: { post: EditorialPos
     </section>}
     <RichText source={post.body} />
     {isOpportunity && <p className="editorial-disclaimer">Rules, dates and eligibility are set by the organiser. Confirm details on their official page before applying.</p>}
-  </article>;
+  </RevealChildren>;
 }

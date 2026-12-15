@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { EditorialCard as Card } from "@/lib/data/editorial";
 import { EditorialCard } from "./EditorialCard";
+import { RevealChildren } from "@/components/ui/RevealChildren";
 
 type Page = { items: Card[]; page: number; totalPages: number; total: number };
 
@@ -16,9 +17,9 @@ export function EditorialListPage({ basePath, title, intro, emptyTitle, emptyTex
     <div className="editorial-list-body">
       {data.items.length === 0
         ? <section className="editorial-empty" role="status"><h2>{emptyTitle}</h2><p>{emptyText}</p></section>
-        : <ul className="editorial-grid" aria-label={title}>
+        : <RevealChildren as="ul" className="editorial-grid" aria-label={title} stagger>
           {data.items.map((card, index) => <li key={card.id}><EditorialCard card={card} eager={index < 3} /></li>)}
-        </ul>}
+        </RevealChildren>}
       {data.totalPages > 1 && <nav className="editorial-pagination" aria-label={`${title} pages`}>
         {data.page > 1 ? <Link href={href(data.page - 1)}>Previous</Link> : <span />}
         <span>Page {data.page} of {data.totalPages}</span>

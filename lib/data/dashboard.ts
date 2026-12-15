@@ -19,6 +19,8 @@ export type DashboardProject = ProjectRow & {
   latestStatus: RevisionStatus | null;
   latestRevisionId: string | null;
   updatedAt: string;
+  /** The latest revision's accepted cover image, served to its owner through `/api/media/[id]`. */
+  cover?: { url: string; alt: string | null } | null;
 };
 
 export type DashboardData = {
@@ -26,6 +28,7 @@ export type DashboardData = {
   total: number;
   published: number;
   pendingReview: number;
+  drafts: number;
   filteredTotal: number;
   page: number;
   totalPages: number;
@@ -109,6 +112,7 @@ export function pageDashboardProjects(all: DashboardProject[], filter: Dashboard
     total: all.length,
     published: all.filter(project => project.publication_state === "published" && !!project.published_revision_id).length,
     pendingReview: all.filter(project => project.latestStatus === "pending_review").length,
+    drafts: all.filter(project => project.latestStatus === "draft").length,
     filteredTotal: filtered.length,
     page: currentPage,
     totalPages,
@@ -155,5 +159,19 @@ export async function getDashboardProjects(ownerId: string, filter: DashboardFil
     if (error) throw new Error("Could not load project categories.");
     for (const category of data ?? []) categoryNames.set(category.id, category.name);
   }
-  return pageDashboardProjects(selectDashboardProjects(projects, revisions, categoryNames), filter, page);
+  const paged = pageDashboardProjects(selectDashboardProjects(projects, revisions, categoryNames), filter, page);
+  return { ...paged, items: await withCovers(client, paged.items) };
+}
+
+/** Adds each listed project's cover. Only the current page (at most 12) is looked up; a failure leaves the fallback tile. */
+async function withCovers(client: Awaited<ReturnType<typeof createSupabaseServerClient>>, items: DashboardProject[]): Promise<DashboardProject[]> {
+  const revisionIds = items.map(item => item.latestRevisionId).filter((id): id is string => !!id);
+  if (!revisionIds.length) return items;
+  const { data, error } = await client.from("project_media")
+    .select("id,revision_id,alt_text")
+    .in("revision_id", revisionIds)
+    .eq("is_cover", true).eq("media_type", "image").eq("validation_status", "accepted");
+  if (error || !data) return items;
+  const covers = new Map(data.map(row => [row.revision_id, { url: `/api/media/${encodeURIComponent(row.id)}`, alt: row.alt_text }]));
+  return items.map(item => ({ ...item, cover: item.latestRevisionId ? covers.get(item.latestRevisionId) ?? null : null }));
 }
