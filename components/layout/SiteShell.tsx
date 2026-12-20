@@ -1,10 +1,11 @@
-import { ViewTransition, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getActivePublicCategories } from "@/lib/data/public";
 import { SiteHeader, type HeaderCategory } from "./SiteHeader";
 import { NetworkStatus } from "./NetworkStatus";
 import { HideOnAuthRoutes, ShowOnFooterRoutes } from "./HideOnAuthRoutes";
 import { SiteFooter } from "./SiteFooter";
+import { PageTransition } from "./PageTransition";
 
 async function headerCategories(): Promise<HeaderCategory[]> {
   // The category row is navigation only; a failed lookup must not take down every page.
@@ -23,8 +24,8 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <HideOnAuthRoutes><SiteHeader viewer={viewer} categories={categories} /></HideOnAuthRoutes>
       <NetworkStatus />
       <main className="flex-1" id="main-content" tabIndex={-1}>
-        {/* Crossfades page content on navigation and when loading skeletons resolve; the header and footer stay put. */}
-        <ViewTransition default="page">{children}</ViewTransition>
+        {/* Fades page content on navigation; the header and footer stay put. */}
+        <PageTransition>{children}</PageTransition>
       </main>
       <ShowOnFooterRoutes><SiteFooter signedIn={viewer.signedIn} /></ShowOnFooterRoutes>
     </div>

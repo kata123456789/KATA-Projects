@@ -1276,15 +1276,20 @@ h1, h2, h3 { font-family: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-/* Page crossfade (React <ViewTransition default="page"> around <main>'s content).
-   A plain in-place crossfade on a standard ease curve: old and new share one duration so
-   unchanged pixels stay solid. The group does not morph, so the outgoing page never slides or
-   stretches toward the incoming one's position or height (e.g. from a scrolled grid to the editor);
-   each loading skeleton already matches the layout of the page it resolves into. */
+/* Page changes (components/layout/PageTransition.tsx). The old page fades out as a view
+   transition, and whatever arrives in <main> (a loading skeleton or the page) fades in as a CSS
+   animation when it mounts, so a skeleton resolving into its page fades the same way. The root
+   snapshot does not animate (the header is unchanged), so nothing fades twice or moves. */
 ::view-transition { pointer-events: none; }
-::view-transition-group(.page) { animation: none; }
-::view-transition-old(.page),
-::view-transition-new(.page) { animation-duration: var(--motion-base); animation-timing-function: ease; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(.page-exit) { animation: none; }
+::view-transition-old(.page-exit) { animation: motion-fade-out .16s ease both; }
+::view-transition-new(.page-exit) { animation: none; opacity: 0; }
+@keyframes motion-fade-out { to { opacity: 0; } }
+/* Zero-specificity, so a root with its own entrance (.loading-reveal, .home-loading) keeps it.
+   In the admin portal only the content under the portal bar fades. */
+:where(#main-content) > :where(:not(.admin-shell)),
+:where(.admin-shell) > :where(:not(.admin-shell-bar)) { animation: motion-fade-in .22s ease both; }
 
 /* Skeleton shimmer instead of a flat pulse. */
 @keyframes ui-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
