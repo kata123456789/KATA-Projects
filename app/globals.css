@@ -1397,6 +1397,7 @@ h1, h2, h3 { font-family: inherit; }
 .motion-hero-support { animation: motion-blur-rise .5s var(--motion-out-expo) .28s both; }
 .motion-hero-action { animation: motion-blur-rise .5s var(--motion-out-expo) .36s both; }
 .home-hero-art { animation: motion-blur-rise-lg .8s var(--motion-out-expo) .4s both; }
+.home-hero-earth { animation: motion-blur-rise-lg .8s var(--motion-out-expo) .4s both, motion-float 7s ease-in-out 1.3s infinite; }
 .home-hero-satellite { animation: motion-blur-rise-lg .8s var(--motion-out-expo) .5s both, motion-float 7s ease-in-out 1.4s infinite; }
 
 /* Scroll reveal (components/ui/RevealChildren.tsx): only below-the-fold children are ever hidden. */
@@ -1436,7 +1437,7 @@ dialog.mobile-menu-dialog[open] { animation: motion-slide-down var(--motion-base
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .ui-skeleton { background-image: none; }
-  .home-hero-satellite, .home-hero-art, .motion-hero-word, .motion-hero-support, .motion-hero-action, .project-grid-item { animation: none !important; }
+  .home-hero-earth, .home-hero-satellite, .home-hero-art, .motion-hero-word, .motion-hero-support, .motion-hero-action, .project-grid-item { animation: none !important; }
   [data-reveal] { opacity: 1 !important; animation: none !important; }
   .project-card:hover .project-card-cover img, .home-category-link:hover .category-icon, .editorial-card-link:hover .editorial-cover,
   .project-bookmark svg, .site-publish, .home-primary-button, .browse-apply, .editor-primary, .editor-secondary, .dashboard-create,
