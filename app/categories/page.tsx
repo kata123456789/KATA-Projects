@@ -18,7 +18,7 @@ export default async function CategoriesPage() {
     {categories.length ? <RevealChildren className="category-tiles" role="list" aria-label="Project categories" stagger>
       {categories.map(category => <div role="listitem" key={category.id}>
         <Link className="category-tile" href={`/categories/${encodeURIComponent(category.slug)}`}>
-          <CategoryIcon slug={category.slug} name={category.name} size={72} />
+          <CategoryIcon slug={category.slug} name={category.name}/>
           <span className="category-tile-main">
             <span className="category-tile-name">{category.name}</span>
             {category.description && <span className="category-tile-description">{category.description}</span>}

@@ -907,6 +907,8 @@ h1, h2, h3 { font-family: inherit; }
 .home-category-link { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 4px; border-radius: 8px; text-align: center; }
 .home-category-link:hover .home-category-name { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 4px; }
 .category-icon { display: block; width: 100%; max-width: 150px; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.category-art { overflow: hidden; }
+.category-art svg { display: block; width: 100%; height: 100%; }
 .category-icon-fallback { display: grid; place-items: center; background: var(--accent-surface); color: var(--brand); font-size: clamp(38px, 4vw, 54px); font-weight: 700; }
 .home-category-name { font-size: 17px; }
 .home-category-count { margin-top: -8px; color: var(--muted-foreground); font-size: 13px; }

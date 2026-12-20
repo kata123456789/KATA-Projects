@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { relativeTimeFrom } from "../lib/format/relative-time";
-import { categoryArtFor } from "../lib/format/category-art";
 
 describe("card relative time", () => {
   const now = new Date("2026-11-30T12:00:00.000Z");
@@ -16,10 +15,3 @@ describe("card relative time", () => {
   });
 });
 
-describe("category art", () => {
-  it("maps only supplied illustrations and falls back for others", () => {
-    expect(categoryArtFor("chemistry")).toBe("/design/category-chemistry.png");
-    expect(categoryArtFor("biology")).toBeNull();
-    expect(categoryArtFor("mathematics")).toBeNull();
-  });
-});

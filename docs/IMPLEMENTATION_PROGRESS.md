@@ -748,3 +748,9 @@ The owner approved serving public images from the CDN, with tag-based purge and 
   - No signed-in browser check yet.
   - The privacy policy and terms do not yet describe withdrawal or what is kept after deletion (legal review is already a launch prerequisite).
   - Students cannot cancel a submission that is awaiting review.
+
+## 20 December 2026 — Category icons use the placeholder-cover style
+
+- **Request (owner):** replace the category icons with the designs used on placeholder project covers: a coloured gradient with a line motif per category.
+- **Change:** `components/ui/CategoryIcon.tsx` now draws inline SVG art: the category's two-tone gradient (CSS `linear-gradient`), a soft highlight and its motif (cell, flask, atom, code brackets, gear, seedling, globe, graph). It uses the same palettes and motifs as the demo covers, cropped to the existing circle, with thicker lines so they read at 72 px. All eight built-in categories now have art; Biology, Agricultural Science and Mathematics previously showed a letter. Admin-added categories still fall back to a letter circle. The home Categories carousel and `/categories` both use it, and the unused `size` prop is gone. Removed `lib/format/category-art.ts` and the five `public/design/category-*.png` copies (the originals remain in `Design Screens/`). The new `tests/category-icon.test.tsx` replaces the old mapping test.
+- **Checks:** `npx tsc --noEmit` passed, `npm run lint` passed (2 existing warnings), and `npx vitest run` passed 195/195. Headless Chrome on the dev server at 1440 px: `/categories` tiles (72 px) and the home carousel (150 px) show all motifs clearly.
