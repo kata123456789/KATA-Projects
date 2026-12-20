@@ -89,7 +89,7 @@ insert into public.project_revisions (id,project_id,revision_no,status,title,cat
   project_year,summary,problem_statement,objectives,methodology,results,conclusion,
   author_byline,submitted_at,originality_attested_at) values
 ('95555555-5555-4555-8555-555555555555','93333333-3333-4333-8333-333333333333',2,'pending_review','Unpublished category update',
- (select id from public.categories where slug='biology'),2026,
+ (select id from public.categories where slug='physics'),2026,
  repeat('A pending update summary with enough words. ',2),
  'A documented research problem.', 'Documented research objectives.',
  'A documented research method.', 'Documented observations.',

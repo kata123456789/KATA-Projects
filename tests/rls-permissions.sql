@@ -23,11 +23,11 @@ insert into public.project_revisions (id, project_id, revision_no, title, catego
   project_year, summary, problem_statement, objectives, methodology, results,
   conclusion, originality_attested_at, submitted_at) values
 ('bbbbbbbb-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000001', 1,
- 'Published test project', (select id from public.categories where slug = 'biology'),
+ 'Published test project', (select id from public.categories where slug = 'physics'),
  2026, repeat('Published project summary. ', 3), 'Problem', 'Objectives', 'Method',
  'Results', 'Conclusion', now(), now()),
 ('bbbbbbbb-0000-4000-8000-000000000003', 'aaaaaaaa-0000-4000-8000-000000000003', 1,
- 'Pending test project', (select id from public.categories where slug = 'biology'),
+ 'Pending test project', (select id from public.categories where slug = 'physics'),
  2026, repeat('Pending project summary. ', 3), 'Problem', 'Objectives', 'Method',
  'Results', 'Conclusion', now(), now());
 insert into public.project_revisions (id, project_id, revision_no, title) values

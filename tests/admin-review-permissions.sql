@@ -25,7 +25,7 @@ insert into public.project_revisions (id,project_id,revision_no,status,title,cat
   author_byline,submitted_at,originality_attested_at) values
 ('82111111-1111-4111-8111-111111111111','81111111-1111-4111-8111-111111111111',1,'pending_review','New review fixture',(select id from public.categories where slug='engineering'),
  2026,repeat('This is a measured new project summary. ',2),repeat('The problem is documented. ',2),repeat('The objectives are documented. ',2),repeat('The method is documented. ',2),repeat('The results are documented. ',2),repeat('The conclusion is documented. ',2),'Test Author',now(),now()),
-('82222222-2222-4222-8222-222222222221','81222222-2222-4222-8222-222222222222',1,'approved','Prior public review fixture',(select id from public.categories where slug='biology'),
+('82222222-2222-4222-8222-222222222221','81222222-2222-4222-8222-222222222222',1,'approved','Prior public review fixture',(select id from public.categories where slug='physics'),
  2026,repeat('This is the earlier public project summary. ',2),repeat('The problem is documented. ',2),repeat('The objectives are documented. ',2),repeat('The method is documented. ',2),repeat('The results are documented. ',2),repeat('The conclusion is documented. ',2),'Test Author',now(),now()),
 ('82222222-2222-4222-8222-222222222222','81222222-2222-4222-8222-222222222222',2,'pending_review','Pending updated review fixture',(select id from public.categories where slug='engineering'),
  2026,repeat('This is the pending updated project summary. ',2),repeat('The problem is documented. ',2),repeat('The objectives are documented. ',2),repeat('The method is documented. ',2),repeat('The results are documented. ',2),repeat('The conclusion is documented. ',2),'Test Author',now(),now()),
@@ -49,7 +49,7 @@ alter table public.project_media enable trigger project_media_guard_change;
 create temp table review_baseline as select
  (select count(*) from public.public_project_content) as total,
  (select project_count from public.public_category_counts() where slug='engineering') as engineering,
- (select project_count from public.public_category_counts() where slug='biology') as biology;
+ (select project_count from public.public_category_counts() where slug='physics') as biology;
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub','80111111-1111-4111-8111-111111111111',true);
@@ -141,7 +141,7 @@ do $$ begin
     or (select published_revision_id from public.projects where id='81222222-2222-4222-8222-222222222222') <> '82222222-2222-4222-8222-222222222223'
     or (select title from public.public_project_content where slug='review-update-fixture') <> 'Approved updated review fixture'
     or (select project_count from public.public_category_counts() where slug='engineering') <> (select engineering+2 from review_baseline)
-    or (select project_count from public.public_category_counts() where slug='biology') <> (select biology-1 from review_baseline) then
+    or (select project_count from public.public_category_counts() where slug='physics') <> (select biology-1 from review_baseline) then
     raise exception 'updated approval pointer/timestamps/category counts incorrect';
   end if;
 end $$;
@@ -149,7 +149,7 @@ end $$;
 insert into public.project_revisions (id,project_id,revision_no,status,title,category_id,
   project_year,summary,problem_statement,objectives,methodology,results,conclusion,
   author_byline,submitted_at,originality_attested_at) values
-('82222222-2222-4222-8222-222222222224','81222222-2222-4222-8222-222222222222',4,'pending_review','Rejected later review fixture',(select id from public.categories where slug='biology'),
+('82222222-2222-4222-8222-222222222224','81222222-2222-4222-8222-222222222222',4,'pending_review','Rejected later review fixture',(select id from public.categories where slug='physics'),
  2026,repeat('This is a later rejected project summary. ',2),repeat('The problem is documented. ',2),repeat('The objectives are documented. ',2),repeat('The method is documented. ',2),repeat('The results are documented. ',2),repeat('The conclusion is documented. ',2),'Test Author',now(),now());
 set local role authenticated;
 select set_config('request.jwt.claim.sub','80222222-2222-4222-8222-222222222222',true);

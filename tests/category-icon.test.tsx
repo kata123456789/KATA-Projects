@@ -3,9 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 
 describe("category icon", () => {
-  it("draws placeholder-style art for every built-in category", () => {
-    for (const slug of ["biology", "chemistry", "physics", "computer-science", "engineering",
-      "agricultural-science", "environmental-science", "mathematics"]) {
+  it("draws placeholder-style art for every active category", () => {
+    for (const slug of ["agricultural-science", "animal-sciences", "biomedical-sciences", "chemistry",
+      "computer-science", "earth-sciences", "energy", "engineering", "environmental-science", "mathematics",
+      "plant-sciences", "physics", "astronomy-space-sciences", "social-sciences"]) {
       const html = renderToStaticMarkup(<CategoryIcon slug={slug} name={slug} />);
       expect(html).toContain("category-art");
       expect(html).toContain("<svg");

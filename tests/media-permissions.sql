@@ -18,7 +18,7 @@ insert into public.project_revisions (id, project_id, revision_no, title, catego
   project_year, summary, problem_statement, objectives, methodology, results,
   conclusion, originality_attested_at, submitted_at) values
 ('66666666-6666-4666-8666-666666666662', '55555555-5555-4555-8555-555555555552', 1,
- 'Media pending test', (select id from public.categories where slug = 'biology'),
+ 'Media pending test', (select id from public.categories where slug = 'physics'),
  2026, repeat('Pending media summary. ', 3), 'Problem', 'Objectives', 'Method',
  'Results', 'Conclusion', now(), now());
 insert into public.project_media (id, revision_id, media_type, storage_key,

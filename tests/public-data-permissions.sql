@@ -22,7 +22,7 @@ insert into public.project_revisions (
 select md5('public-revision-' || n)::uuid,
   md5('public-project-' || n)::uuid, 1,
   case when n = 1 then 'Solar published title' else 'Published project ' || n end,
-  (select id from public.categories where slug = case when n = 14 then 'chemistry' else 'biology' end),
+  (select id from public.categories where slug = case when n = 14 then 'chemistry' else 'social-sciences' end),
   case when n % 2 = 1 then 2025 else 2026 end,
   case when n = 2 then repeat('Water summary for search. ', 3)
     else repeat('Approved science summary. ', 3) end,
@@ -109,18 +109,18 @@ begin
     raise exception 'title, summary, tag, or draft search was incorrect';
   end if;
   select project_count into biology_count from public.public_category_counts()
-    where slug = 'biology';
+    where slug = 'physics';
   select project_count into chemistry_count from public.public_category_counts()
     where slug = 'chemistry';
   if biology_count <> 13 or chemistry_count <> 1 then
     raise exception 'category counts included wrong revisions: %, %', biology_count, chemistry_count;
   end if;
   if (select count(*) from public.public_project_content
-      where category_slug in ('biology', 'chemistry')
+      where category_slug in ('social-sciences', 'chemistry')
         and project_year in (2025, 2026)) <> 14
     or (select count(*) from public.public_project_content
       where search_document @@ websearch_to_tsquery('english', 'tagonly')
-        and category_slug in ('biology', 'chemistry')
+        and category_slug in ('social-sciences', 'chemistry')
         and project_year in (2025, 2026)) <> 1
     or (select count(*) from public.public_project_content
       where search_document @@ websearch_to_tsquery('english', 'tagonly')

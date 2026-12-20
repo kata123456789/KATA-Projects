@@ -13,7 +13,7 @@ insert into public.project_revisions (id,project_id,revision_no,title,category_i
   project_year,summary,problem_statement,objectives,methodology,results,conclusion,
   author_byline,originality_attested_at,submitted_at) values
 ('97979797-9797-4797-8797-979797979797','96969696-9696-4696-8696-969696969696',1,
- 'Parallel revision source',(select id from public.categories where slug='biology'),2026,
+ 'Parallel revision source',(select id from public.categories where slug='physics'),2026,
  repeat('A measured project summary. ',3),repeat('The original problem statement. ',2),
  repeat('The project objectives. ',2),repeat('The research methodology. ',2),
  repeat('The research results. ',2),repeat('The research conclusion. ',2),

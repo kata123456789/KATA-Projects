@@ -21,7 +21,7 @@ insert into public.project_revisions (id, project_id, revision_no, title, catego
   project_year, summary, problem_statement, objectives, methodology, results,
   conclusion, originality_attested_at, submitted_at) values
 ('5bbbbbbb-0000-4000-8000-000000000001', '5aaaaaaa-0000-4000-8000-000000000001', 1,
- 'Separation published', (select id from public.categories where slug = 'biology'),
+ 'Separation published', (select id from public.categories where slug = 'physics'),
  2026, repeat('Separation summary text. ', 3), 'Problem', 'Objectives', 'Method',
  'Results', 'Conclusion', now(), now());
 insert into public.project_revisions (id, project_id, revision_no, title) values

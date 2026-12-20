@@ -17,7 +17,7 @@ insert into public.project_revisions (id, project_id, revision_no, title, catego
   project_year, summary, problem_statement, objectives, methodology, results,
   conclusion, author_byline, originality_attested_at, submitted_at) values
 ('77777777-0000-4000-8000-000000000002', '77777777-0000-4000-8000-000000000001', 1,
- 'Published settings test', (select id from public.categories where slug = 'biology'),
+ 'Published settings test', (select id from public.categories where slug = 'physics'),
  2026, repeat('Published project summary. ', 3), 'Problem', 'Objectives', 'Method',
  'Results', 'Conclusion', 'Approved author', now(), now());
 update public.project_revisions set status = 'pending_review'

@@ -12,9 +12,10 @@ where table_schema = 'public' and table_type = 'BASE TABLE'
 select count(*) as default_category_count,
        array_agg(name order by display_order) as default_categories
 from public.categories
-where slug in (
-  'biology', 'chemistry', 'physics', 'computer-science', 'engineering',
-  'agricultural-science', 'environmental-science', 'mathematics'
+where is_active and slug in (
+  'agricultural-science', 'animal-sciences', 'biomedical-sciences', 'chemistry',
+  'computer-science', 'earth-sciences', 'energy', 'engineering', 'environmental-science',
+  'mathematics', 'plant-sciences', 'physics', 'astronomy-space-sciences', 'social-sciences'
 );
 
 select count(*) as rls_enabled_table_count
