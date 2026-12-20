@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { trapDialogFocus } from "@/components/ui/dialog-focus";
 import type { Viewer } from "@/lib/auth/viewer";
 import { LinkPending } from "@/components/ui/LinkPending";
@@ -35,53 +35,59 @@ function HeaderSearch({ id }: { id: string }) {
   </form>;
 }
 
-function CategoryNav({ categories, pathname }: { categories: readonly HeaderCategory[]; pathname: string }) {
-  const scroller = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
+/**
+ * "Categories" opens a full-width panel listing every category in four columns
+ * (filled top to bottom). A disclosure of plain links, not an ARIA menu.
+ */
+function CategoryMenu({ categories, pathname }: { categories: readonly HeaderCategory[]; pathname: string }) {
+  // Open for one path only, so navigating anywhere closes the panel.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const setOpen = (next: boolean | ((value: boolean) => boolean)) =>
+    setOpenPath(current => (typeof next === "function" ? next(current === pathname) : next) ? pathname : null);
+  const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const active = pathname === "/categories" || pathname.startsWith("/categories/");
+  const rows = Math.max(1, Math.ceil(categories.length / 4));
 
-  // One row that scrolls sideways; the arrows and fades show only where more categories are hidden.
   useEffect(() => {
-    const element = scroller.current;
-    if (!element) return;
-    const update = () => {
-      const max = element.scrollWidth - element.clientWidth;
-      setEdges({ start: element.scrollLeft > 2, end: element.scrollLeft < max - 2 });
-    };
-    update();
-    element.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    return () => { element.removeEventListener("scroll", update); observer.disconnect(); };
-  }, [categories.length]);
-
-  // Keep the current category in view when its page opens.
-  useEffect(() => {
-    const current = scroller.current?.querySelector<HTMLElement>("[aria-current='page']");
-    current?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [pathname]);
+    if (!open) return;
+    const outside = (event: Event) => { if (!root.current?.contains(event.target as Node)) setOpenPath(null); };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("focusin", outside); };
+  }, [open]);
+  useEffect(() => () => { if (hoverTimer.current) clearTimeout(hoverTimer.current); }, []);
 
   if (!categories.length) return null;
-  const scrollBy = (direction: 1 | -1) => {
-    const element = scroller.current;
-    if (!element) return;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollBy({ left: direction * element.clientWidth * 0.7, behavior: smooth ? "smooth" : "auto" });
+  // Hover opens it for mouse users after a short pause, so passing over the header does not flash it.
+  const hover = (event: React.PointerEvent, next: boolean) => {
+    if (event.pointerType !== "mouse") return;
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setOpen(next), next ? 120 : 220);
   };
-  return <nav aria-label="Categories" className="site-category-nav" data-fade-start={edges.start || undefined} data-fade-end={edges.end || undefined}>
-    {edges.start && <button type="button" className="site-category-scroll site-category-scroll-start" aria-label="Show previous categories" onClick={() => scrollBy(-1)}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>}
-    <div ref={scroller} className="site-category-scroller">
-      <ul>
-        {categories.map(category => {
-          const href = `/categories/${encodeURIComponent(category.slug)}`;
-          const active = pathname === href;
-          return <li key={category.slug}><Link href={href} aria-current={active ? "page" : undefined} className="site-category-link">{category.name}<LinkPending /></Link></li>;
-        })}
-      </ul>
+  return <div ref={root} className="site-category-menu" onPointerEnter={event => hover(event, true)} onPointerLeave={event => hover(event, false)}
+    onKeyDown={event => { if (event.key === "Escape" && open) { event.preventDefault(); setOpen(false); trigger.current?.focus(); } }}>
+    <button ref={trigger} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}
+      aria-label="Categories" className={`site-nav-link site-category-trigger ${active ? "site-nav-link-active" : ""}`}>
+      <svg className="site-category-trigger-grid" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg>
+      <span className="site-category-trigger-label">Categories</span>
+      <svg className="site-category-trigger-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+    <div id={id} className="site-category-panel" hidden={!open}>
+      <nav aria-label="Categories" className="site-category-panel-inner">
+        <ul style={{ "--category-rows": rows } as CSSProperties}>
+          {categories.map(category => {
+            const href = `/categories/${encodeURIComponent(category.slug)}`;
+            return <li key={category.slug}><Link href={href} aria-current={pathname === href ? "page" : undefined} className="site-category-link">{category.name}<LinkPending /></Link></li>;
+          })}
+        </ul>
+        <Link href="/categories" className="site-category-all">All categories <span aria-hidden="true">→</span></Link>
+      </nav>
     </div>
-    {edges.end && <button type="button" className="site-category-scroll site-category-scroll-end" aria-label="Show more categories" onClick={() => scrollBy(1)}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>}
-  </nav>;
+  </div>;
 }
 
 function Dropdown({ label, active, children }: { label: string; active?: boolean; children: ReactNode }) {
@@ -195,6 +201,7 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
       <Logo />
       <div className="site-header-search"><HeaderSearch id="site-search" /></div>
       <div className="site-header-actions">
+        <CategoryMenu categories={categories} pathname={pathname} />
         {viewer.account
           ? <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">
               <HeaderIconLink href="/dashboard/saved" label="Saved projects" current={pathname === "/dashboard/saved"}><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" /></HeaderIconLink>
@@ -213,7 +220,6 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
         </button>}
       </div>
     </div>
-    <CategoryNav categories={categories} pathname={pathname} />
     {mobileOpen &&
       <dialog ref={mobilePanel} id={mobileId} aria-label="Navigation menu" onKeyDown={trapDialogFocus} onCancel={event => { event.preventDefault(); setMobileOpen(false); }} onClick={event => { if (event.target === mobilePanel.current) setMobileOpen(false); }} className="mobile-menu-dialog fixed inset-x-0 top-0 z-50 m-0 w-full max-w-none max-h-[100dvh] overflow-y-auto border-0 border-b border-border bg-surface-raised p-4 shadow-sm md:hidden">
         <div className="mb-2 flex items-center justify-between"><span className="text-sm font-semibold">Menu</span><button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="inline-flex size-11 items-center justify-center rounded-md text-2xl">×</button></div>
