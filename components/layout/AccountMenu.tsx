@@ -19,6 +19,7 @@ const icons = {
   projects: <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>,
   saved: <path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" />,
   publish: <><path d="M12 5v14M5 12h14" /></>,
+  discover: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" /></>,
   settings: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></>,
   opportunities: <><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.4l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" /></>,
   blog: <><path d="M4.5 5.5A1.5 1.5 0 0 1 6 4h4.5a2 2 0 0 1 1.5.7A2 2 0 0 1 13.5 4H18a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 19h-4.5a1.5 1.5 0 0 0-1.5 1.5A1.5 1.5 0 0 0 10.5 19H6a1.5 1.5 0 0 1-1.5-1.5z" /><path d="M12 4.7V20.5" /></>,
@@ -43,8 +44,8 @@ function Avatar({ account, size }: { account: ViewerAccount; size: "sm" | "lg" }
   return <span aria-hidden="true" className={`account-avatar account-avatar-${size}`}>{initial(account)}</span>;
 }
 
-function MenuLink({ href, icon, current, children }: { href: string; icon: keyof typeof icons; current?: boolean; children: ReactNode }) {
-  return <Link href={href} role="menuitem" aria-current={current ? "page" : undefined} className="account-menu-item">
+function MenuLink({ href, icon, current, className = "", children }: { href: string; icon: keyof typeof icons; current?: boolean; className?: string; children: ReactNode }) {
+  return <Link href={href} role="menuitem" aria-current={current ? "page" : undefined} className={`account-menu-item ${className}`}>
     <Icon name={icon} /><span>{children}</span>
     {current && <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="account-menu-check"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
   </Link>;
@@ -153,10 +154,16 @@ export function AccountMenu({ account }: { account: ViewerAccount }) {
           {account.email && <p className="account-menu-email">{account.email}</p>}
         </div>
       </div>
+      {/* Phones have no header Publish button; it leads the menu instead. */}
+      <div className="account-menu-publish only-mobile" onClick={() => setOpen(false)}>
+        <Link href="/dashboard/projects/new" role="menuitem" className="site-publish">Publish a project</Link>
+      </div>
       <div className="account-menu-group" onClick={() => setOpen(false)}>
         <MenuLink href="/dashboard" icon="projects" current={pathname === "/dashboard"}>My projects</MenuLink>
         <MenuLink href="/dashboard/saved" icon="saved" current={pathname === "/dashboard/saved"}>Saved projects</MenuLink>
-        <MenuLink href="/dashboard/projects/new" icon="publish" current={pathname === "/dashboard/projects/new"}>Publish a project</MenuLink>
+        <MenuLink href="/dashboard/projects/new" icon="publish" current={pathname === "/dashboard/projects/new"} className="only-desktop">Publish a project</MenuLink>
+        <MenuLink href="/discover" icon="discover" current={pathname === "/discover"} className="only-mobile">Discover</MenuLink>
+        <MenuLink href="/categories" icon="projects" current={pathname === "/categories"} className="only-mobile">All categories</MenuLink>
       </div>
       <div className="account-menu-group" onClick={() => setOpen(false)}>
         {pathname === "/settings"

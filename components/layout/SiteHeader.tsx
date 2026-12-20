@@ -104,6 +104,13 @@ function MenuLink({ href, children }: { href: string; children: ReactNode }) {
   return <Link href={href} role="menuitem" className="flex min-h-11 items-center rounded px-3 text-sm hover:bg-surface-muted focus-visible:bg-surface-muted">{children}</Link>;
 }
 
+/** Icon-only header link for signed-in students; the label is its accessible name and tooltip. */
+function HeaderIconLink({ href, label, current, children }: { href: string; label: string; current: boolean; children: ReactNode }) {
+  return <Link href={href} aria-label={label} title={label} aria-current={current ? "page" : undefined} className="site-icon-link">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
+  </Link>;
+}
+
 function MobileMenu({ viewer, close }: { viewer: Viewer; close: () => void }) {
   return <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
     <Link className="mobile-nav-link" href="/discover" onClick={close}>Discover</Link>
@@ -150,21 +157,26 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
   return <header className="site-header">
     <div className="site-header-bar">
       <Logo />
-      <div className="site-header-search"><HeaderSearch id="site-search-desktop" /></div>
+      <div className="site-header-search"><HeaderSearch id="site-search" /></div>
       <div className="site-header-actions">
-        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
-          <Link href="/discover" aria-current={pathname === "/discover" ? "page" : undefined} className="site-nav-link">Discover</Link>
-          {!viewer.signedIn && <Dropdown label="More" active={moreActive}>{infoLinks.map(link => <MenuLink key={link.href} href={link.href}>{link.label}</MenuLink>)}</Dropdown>}
-          {!viewer.signedIn && <Link href="/login" className="site-nav-link">Log in</Link>}
-        </nav>
-        <Link href={publishHref} className="site-publish">Publish</Link>
+        {viewer.account
+          ? <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+              <HeaderIconLink href="/dashboard/saved" label="Saved projects" current={pathname === "/dashboard/saved"}><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" /></HeaderIconLink>
+              <HeaderIconLink href="/discover" label="Discover projects" current={pathname === "/discover"}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" /></HeaderIconLink>
+            </nav>
+          : <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+              <Link href="/discover" aria-current={pathname === "/discover" ? "page" : undefined} className="site-nav-link">Discover</Link>
+              <Dropdown label="More" active={moreActive}>{infoLinks.map(link => <MenuLink key={link.href} href={link.href}>{link.label}</MenuLink>)}</Dropdown>
+              <Link href="/login" className="site-nav-link">Log in</Link>
+            </nav>}
+        {/* On phones Publish moves into the avatar menu (students) or the menu panel (guests). */}
+        <Link href={publishHref} className="site-publish site-publish-header">Publish</Link>
         {viewer.account && <AccountMenu account={viewer.account} />}
-        <button ref={mobileTrigger} type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls={mobileId} onClick={() => setMobileOpen(open => !open)} className="inline-flex size-11 items-center justify-center rounded-md md:hidden">
+        {!viewer.account && <button ref={mobileTrigger} type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls={mobileId} onClick={() => setMobileOpen(open => !open)} className="inline-flex size-11 items-center justify-center rounded-md md:hidden">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={mobileOpen ? "M5 5l14 14M19 5 5 19" : "M4 7h16M4 12h16M4 17h16"} /></svg>
-        </button>
+        </button>}
       </div>
     </div>
-    <div className="site-header-search-mobile"><HeaderSearch id="site-search-mobile" /></div>
     <CategoryNav categories={categories} pathname={pathname} />
     {mobileOpen &&
       <dialog ref={mobilePanel} id={mobileId} aria-label="Navigation menu" onKeyDown={trapDialogFocus} onCancel={event => { event.preventDefault(); setMobileOpen(false); }} onClick={event => { if (event.target === mobilePanel.current) setMobileOpen(false); }} className="mobile-menu-dialog fixed inset-x-0 top-0 z-50 m-0 w-full max-w-none max-h-[100dvh] overflow-y-auto border-0 border-b border-border bg-surface-raised p-4 shadow-sm md:hidden">

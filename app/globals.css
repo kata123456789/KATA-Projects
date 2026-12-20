@@ -637,20 +637,22 @@ h1, h2, h3 { font-family: inherit; }
 /* Header: search row + category row. */
 .site-header { position: relative; z-index: 40; border-bottom: 1px solid var(--border); background: var(--background); }
 .site-header-bar { display: flex; align-items: center; gap: 16px; max-width: 1512px; height: 72px; margin: 0 auto; padding: 0 var(--page-gutter); }
-.site-header-search { display: none; flex: 1; justify-content: center; }
-.site-header-actions { display: flex; flex: none; align-items: center; gap: 10px; margin-left: auto; }
+.site-header-search { display: flex; flex: 1; min-width: 0; justify-content: center; }
+.site-header-actions { display: flex; flex: none; align-items: center; gap: 12px; margin-left: auto; }
 .site-search { position: relative; display: flex; width: min(100%, 520px); align-items: center; border: 1px solid #d9d9d9; border-radius: 4px; background: var(--background); }
 .site-search:focus-within { border-color: var(--foreground); outline: 2px solid var(--focus); outline-offset: 2px; }
 .site-search-icon { position: absolute; left: 14px; width: 18px; height: 18px; pointer-events: none; }
 .site-search-input { width: 100%; height: 40px; padding: 0 14px 0 44px; background: transparent; font-size: 15px; outline: none; }
 .site-search-input::placeholder { color: #8a8a8a; opacity: 1; }
 .site-search-input::-webkit-search-cancel-button { cursor: pointer; }
-.site-header-search-mobile { padding: 0 var(--page-gutter) 12px; }
-.site-header-search-mobile .site-search { width: 100%; }
 .site-nav-link { position: relative; display: inline-flex; min-height: 44px; align-items: center; padding: 0 10px; border-radius: 4px; color: var(--foreground); font-size: 16px; white-space: nowrap; }
 .site-nav-link:hover { background: var(--surface-muted); }
 .site-nav-link[aria-current="page"], .site-nav-link-active { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.site-publish { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 20px; border-radius: 4px; background: var(--primary); color: var(--primary-foreground); font-size: 16px; font-weight: 500; }
+.site-publish { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 24px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-size: 18px; font-weight: 600; white-space: nowrap; }
+.site-icon-link { position: relative; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; color: var(--foreground); transition: background .15s var(--motion-ease); }
+.site-icon-link svg { width: 24px; height: 24px; }
+.site-icon-link:hover { background: var(--surface-muted); }
+.site-icon-link[aria-current="page"] { background: var(--surface-muted); }
 .site-publish:hover { background: var(--primary-hover); }
 .site-category-nav { overflow-x: auto; scrollbar-width: none; }
 .site-category-nav::-webkit-scrollbar { display: none; }
@@ -662,8 +664,6 @@ h1, h2, h3 { font-family: inherit; }
 @media (min-width: 768px) {
   /* Equal side columns keep the search box centred on the page; on narrow screens the actions keep their width and the search shrinks. */
   .site-header-bar { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(200px, 520px) minmax(max-content, 1fr); }
-  .site-header-search { display: flex; }
-  .site-header-search-mobile { display: none; }
   .site-header-actions { justify-self: end; margin-left: 0; }
 }
 
@@ -760,10 +760,10 @@ h1, h2, h3 { font-family: inherit; }
 }
 
 /* Header account control (layout modelled on mobbin.com): round avatar, popover card, settings modal. */
-.account-trigger { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; }
+.account-trigger { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 999px; }
 .account-trigger:hover .account-avatar, .account-trigger[aria-expanded="true"] .account-avatar { box-shadow: 0 0 0 3px var(--surface-muted); }
 .account-avatar { display: inline-flex; flex: none; align-items: center; justify-content: center; border-radius: 999px; background: var(--brand); color: var(--brand-foreground); font-weight: 650; transition: box-shadow 150ms var(--motion-ease); }
-.account-avatar-sm { width: 34px; height: 34px; font-size: 14px; }
+.account-avatar-sm { width: 42px; height: 42px; font-size: 18px; font-weight: 500; }
 .account-avatar-lg { width: 40px; height: 40px; font-size: 16px; }
 .account-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 50; width: 288px; max-width: calc(100vw - 24px); border: 1px solid var(--border); border-radius: 16px; background: var(--surface-raised); padding: 6px; box-shadow: 0 16px 40px -12px rgb(0 0 0 / .18), 0 2px 6px rgb(0 0 0 / .05); transform-origin: top right; animation: account-menu-in 140ms var(--motion-ease); }
 @keyframes account-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
@@ -781,6 +781,11 @@ h1, h2, h3 { font-family: inherit; }
 .account-menu-legal a { border-radius: 4px; padding: 2px 0; }
 .account-menu-legal a:hover, .account-menu-legal a:focus-visible, .account-menu-legal a[aria-current="page"] { color: var(--foreground); outline: none; text-decoration: underline; text-underline-offset: 3px; }
 .account-menu { max-height: calc(100dvh - 88px); overflow-y: auto; }
+.account-menu-publish { padding: 2px 4px 10px; }
+.account-menu-publish .site-publish { width: 100%; min-height: 44px; font-size: 16px; }
+/* Phone-only / desktop-only items in the header and avatar menu (plain CSS: these classes sit beside unlayered component rules). */
+@media (max-width: 767.98px) { .site-publish-header, .account-menu .only-desktop { display: none; } }
+@media (min-width: 768px) { .account-menu .only-mobile { display: none; } }
 .account-menu-check { width: 16px; height: 16px; margin-left: auto; color: var(--brand); }
 
 .settings-modal { width: min(880px, calc(100vw - 32px)); max-width: none; height: min(620px, calc(100dvh - 32px)); max-height: none; margin: auto; overflow: hidden; border: 0; border-radius: 16px; background: var(--surface-raised); padding: 0; color: var(--foreground); box-shadow: 0 24px 64px -16px rgb(0 0 0 / .3); }
