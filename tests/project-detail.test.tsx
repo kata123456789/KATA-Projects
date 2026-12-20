@@ -5,7 +5,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 import { ProjectDetail } from "../components/projects/ProjectDetail";
 import { ToastProvider } from "../components/ui/ToastProvider";
 import { projectDetailFixture } from "./fixtures/project-detail";
-import { SimilarProjects, SimilarProjectsSkeleton } from "@/components/projects/SimilarProjects";
+import { SimilarProjects } from "@/components/projects/SimilarProjects";
 
 describe("published project detail renderer", () => {
   it("shows approved content and links only from the supplied revision DTO", () => {
@@ -80,9 +80,5 @@ describe("published project detail renderer", () => {
     expect(without).not.toContain("Similar projects");
     expect(without).not.toContain("project-detail-body-with-similar");
     expect(renderToStaticMarkup(<ToastProvider><ProjectDetail project={project} privatePreview similarSlot={rail} /></ToastProvider>)).not.toContain("Similar projects");
-  });
-
-  it("shows a reserved skeleton while the similar rail streams", () => {
-    expect(renderToStaticMarkup(<SimilarProjectsSkeleton />)).toContain('aria-busy="true"');
   });
 });

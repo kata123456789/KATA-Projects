@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
-import { SimilarProjects, SimilarProjectsSkeleton } from "@/components/projects/SimilarProjects";
+import { SimilarProjects } from "@/components/projects/SimilarProjects";
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { getActivePublicCategories, getPublicProjectBySlug, getPublicProjects } from "@/lib/data/public";
 import { parsePublicProjectFilters } from "@/lib/data/public-input";
@@ -49,28 +48,31 @@ export async function ProjectPageContent({ slug }: { slug: string }) {
   const viewerPromise = getCurrentViewer();
   const project = await getPublicProjectBySlug(slug);
   if (!project) return null;
-  const [viewer, savedIds, categories] = await Promise.all([
+  // The similar-projects rail is fetched alongside everything else and rendered in the same pass,
+  // not streamed behind a skeleton: a skeleton swapping into cards under the page's own fade-in
+  // read as the page rendering twice.
+  const [viewer, savedIds, related] = await Promise.all([
     viewerPromise,
     getSavedIdsAmong([project.id]),
-    getActivePublicCategories().catch(() => []),
+    getRelatedProjects(project.id, project.category.slug),
   ]);
-  // The rail only renders when the category has another public project. The (already cached)
-  // category counts tell us that now, so its column is reserved and the layout never shifts.
-  const categoryCount = categories.find(item => item.slug === project.category.slug)?.projectCount ?? 0;
-  const similarSlot = categoryCount > 1
-    ? <Suspense fallback={<SimilarProjectsSkeleton />}><SimilarRail projectId={project.id} category={project.category} signedIn={viewer.signedIn} /></Suspense>
+  const relatedSavedIds = viewer.signedIn && related.length
+    ? await getSavedIdsAmong(related.map(item => item.id)).catch(() => [])
+    : [];
+  const similarSlot = related.length
+    ? <SimilarProjects projects={related} category={project.category} signedIn={viewer.signedIn} savedIds={relatedSavedIds} />
     : undefined;
   return <ProjectDetail project={project} canonicalUrl={canonicalUrl(slug)}
     saveState={{ signedIn: viewer.signedIn, saved: savedIds.includes(project.id) }}
     similarSlot={similarSlot} />;
 }
 
-/** Same-category approved projects only, streamed after the main content. */
-async function SimilarRail({ projectId, category, signedIn }: { projectId: string; category: { slug: string; name: string }; signedIn: boolean }) {
-  const related = await getPublicProjects({ ...parsePublicProjectFilters({}), categories: [category.slug] })
+/** Up to two other approved projects in the same category; none when the category has no others. */
+async function getRelatedProjects(projectId: string, categorySlug: string) {
+  const categories = await getActivePublicCategories().catch(() => []);
+  // The (cached) category counts skip the query when there is nothing else to show.
+  if ((categories.find(item => item.slug === categorySlug)?.projectCount ?? 0) < 2) return [];
+  return getPublicProjects({ ...parsePublicProjectFilters({}), categories: [categorySlug] })
     .then(page => page.items.filter(item => item.id !== projectId).slice(0, 2))
     .catch(() => []);
-  if (!related.length) return null;
-  const savedIds = signedIn ? await getSavedIdsAmong(related.map(item => item.id)).catch(() => []) : [];
-  return <SimilarProjects projects={related} category={category} signedIn={signedIn} savedIds={savedIds} />;
 }
