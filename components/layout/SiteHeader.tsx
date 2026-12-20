@@ -160,7 +160,7 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
       <div className="site-header-search"><HeaderSearch id="site-search" /></div>
       <div className="site-header-actions">
         {viewer.account
-          ? <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          ? <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">
               <HeaderIconLink href="/dashboard/saved" label="Saved projects" current={pathname === "/dashboard/saved"}><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" /></HeaderIconLink>
               <HeaderIconLink href="/discover" label="Discover projects" current={pathname === "/discover"}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" /></HeaderIconLink>
             </nav>
