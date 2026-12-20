@@ -24,15 +24,21 @@ export function NewProjectStart({ loading = false }: { loading?: boolean }) {
       key = crypto.randomUUID();
       sessionStorage.setItem(REQUEST_KEY, key);
     }
+    // On success the button keeps saying "Creating draft…" until the editor replaces this page;
+    // resetting it while the editor loads made the click look as if nothing had happened.
+    let navigating = false;
     try {
       const result = await createProjectDraft(key);
       if (!result.ok) { setError(result.message); return; }
+      navigating = true;
       router.replace(`/dashboard/projects/${result.projectId}/edit`);
     } catch {
       setError("Connection interrupted. Try again; the same draft will be reused.");
     } finally {
-      inFlight.current = false;
-      setCreating(false);
+      if (!navigating) {
+        inFlight.current = false;
+        setCreating(false);
+      }
     }
   }
 
