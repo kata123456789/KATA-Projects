@@ -16,7 +16,7 @@ vi.mock("next/navigation", () => ({
 import { getCurrentViewer } from "@/lib/auth/viewer";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getOwnedProjectStatus, type ProjectStatus } from "@/lib/data/project-status";
-import ProjectStatusPage from "../app/dashboard/projects/[id]/page";
+import ProjectStatusPage from "../app/dashboard/projects/[id]/(overview)/page";
 
 const id = "aaaaaaaa-0000-4000-8000-000000000001";
 const owner = "bbbbbbbb-0000-4000-8000-000000000001";

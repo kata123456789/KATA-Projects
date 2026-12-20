@@ -14,7 +14,7 @@ vi.mock("next/navigation", () => ({
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getCurrentViewer } from "@/lib/auth/viewer";
-import DashboardPage from "../app/dashboard/page";
+import DashboardPage from "../app/dashboard/(home)/page";
 import { ProtectedFallback } from "../lib/auth/protected-fallback";
 import {
   dashboardActions, dashboardStatus, getDashboardProjects, pageDashboardProjects,
