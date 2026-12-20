@@ -840,8 +840,8 @@ h1, h2, h3 { font-family: inherit; }
    Faded to 6% white (as on mobbin.com) so it reads as a ghost of the footer background. */
 .site-footer-wordmark-stage { container-type: inline-size; overflow: hidden; margin-top: clamp(56px, 8vw, 120px); padding: 0 clamp(8px, 1.2vw, 20px); }
 .site-footer-wordmark-letters {
-  display: flex; justify-content: space-between; color: rgb(255 255 255 / .06); font-weight: 800;
-  font-size: 10.6cqw; line-height: .74; letter-spacing: -.055em; white-space: nowrap;
+  display: flex; justify-content: center; gap: .32em; color: rgb(255 255 255 / .06); font-weight: 800;
+  font-size: 9.6cqw; line-height: .74; letter-spacing: -.055em; white-space: nowrap;
   margin-bottom: -.06em; user-select: none;
 }
 .site-footer-wordmark-word { display: inline-flex; }
