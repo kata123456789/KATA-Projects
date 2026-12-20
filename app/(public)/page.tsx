@@ -38,7 +38,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
   const publishHref = viewer.signedIn ? "/dashboard/projects/new" : "/login?next=/dashboard/projects/new";
   return <div className="home-page">
     <section className="home-hero" aria-labelledby="home-heading">
-      <Image src="/design/hero-earth.png" alt="" width={343} height={384} preload className="home-hero-art home-hero-earth" />
+      <Image src="/design/hero-earth-africa.png" alt="" width={343} height={384} preload className="home-hero-art home-hero-earth" />
       <Image src="/design/hero-satellite.png" alt="" width={381} height={481} preload className="home-hero-art home-hero-satellite" />
       <div className="home-hero-copy">
         {/* Each word is its own span so the headline can blur in word by word; spaces stay outside. */}
