@@ -1,23 +1,21 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { PublicProjectPage } from "@/lib/data/public";
-import { parsePublicProjectFilters, type PublicProjectFilters } from "@/lib/data/public-input";
+import type { PublicProjectFilters } from "@/lib/data/public-input";
 
 export function useProjectShowMore(initial: PublicProjectPage, filters: PublicProjectFilters, onSavedIds: (ids: readonly string[]) => void) {
-  const searchParams = useSearchParams();
-  const visiblePage = parsePublicProjectFilters(new URLSearchParams(searchParams.toString())).page;
   const [pages, setPages] = useState(() => new Map([[initial.page, initial.items]]));
   const [total, setTotal] = useState(initial.total);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const activeRequest = useRef<AbortController | null>(null);
   useEffect(() => () => activeRequest.current?.abort(), []);
-  const page = Math.max(initial.page, visiblePage);
+  // Loaded pages live only in component state, not the URL (as on Mobbin): a
+  // reload or a shared link starts from the top of the results again.
+  const page = Math.max(...pages.keys());
   const seen = new Set<string>();
   const items = [...pages.entries()]
-    .filter(([number]) => number <= page)
     .sort(([a], [b]) => a - b)
     .flatMap(([, projects]) => projects)
     .filter(project => {
@@ -52,9 +50,6 @@ export function useProjectShowMore(initial: PublicProjectPage, filters: PublicPr
       setTotal(result.total);
       const visibleIds = new Set(items.map(project => project.id));
       onSavedIds(result.savedIds.filter(id => !visibleIds.has(id)));
-      const url = new URL(window.location.href);
-      url.searchParams.set("page", String(nextPage));
-      window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
     } catch (cause) {
       if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Could not load more projects. Please try again.");
     } finally {

@@ -46,7 +46,7 @@ export function ProjectDetail({ project, canonicalUrl, privatePreview = false, s
   const showSimilar = !privatePreview && Boolean(similarSlot);
 
   return <article className="project-detail">
-    <h1 className="project-detail-title">{project.title}</h1>
+    <h1 className="project-detail-title" id="project-detail-title">{project.title}</h1>
 
     <div className="project-detail-hero">
       <ProjectMediaCarousel images={carouselImages} title={project.title} />
