@@ -74,13 +74,13 @@ async function revisionContext(admin: SupabaseClient, revisionId: string): Promi
     .select("id, project_id, status").eq("id", revisionId).maybeSingle();
   if (revisionError || !revision) throw new MediaAccessError("Media was not found.", 404);
   const { data: project, error: projectError } = await admin.from("projects")
-    .select("id, owner_id, publication_state, published_revision_id")
+    .select("id, owner_id, publication_state, published_revision_id, deleted_at")
     .eq("id", revision.project_id).maybeSingle();
   if (projectError || !project) throw new MediaAccessError("Media was not found.", 404);
   return {
     ownerId: project.owner_id, projectId: project.id, revisionId: revision.id,
     revisionStatus: revision.status, publicationState: project.publication_state,
-    publishedRevisionId: project.published_revision_id,
+    publishedRevisionId: project.published_revision_id, deleted: Boolean(project.deleted_at),
   };
 }
 
@@ -89,11 +89,11 @@ async function mediaWithContext(admin: SupabaseClient, mediaId: string): Promise
   // One round trip: the media row with its revision and owning project embedded (via the
   // revision's project_id FK, not the published-revision pointer), instead of three sequential reads.
   const { data, error } = await admin.from("project_media")
-    .select(`${mediaColumns}, project_revisions!inner(id, project_id, status, projects!project_revisions_project_id_fkey(id, owner_id, publication_state, published_revision_id))`)
+    .select(`${mediaColumns}, project_revisions!inner(id, project_id, status, projects!project_revisions_project_id_fkey(id, owner_id, publication_state, published_revision_id, deleted_at))`)
     .eq("id", mediaId).maybeSingle();
   if (error || !data) throw new MediaAccessError("Media was not found.", 404);
   const { project_revisions: revision, ...media } = data as unknown as MediaRecord & {
-    project_revisions: { id: string; project_id: string; status: MediaContext["revisionStatus"]; projects: { id: string; owner_id: string; publication_state: MediaContext["publicationState"]; published_revision_id: string | null } | null } | null;
+    project_revisions: { id: string; project_id: string; status: MediaContext["revisionStatus"]; projects: { id: string; owner_id: string; publication_state: MediaContext["publicationState"]; published_revision_id: string | null; deleted_at: string | null } | null } | null;
   };
   const project = revision?.projects;
   if (!revision || !project) throw new MediaAccessError("Media was not found.", 404);
@@ -101,6 +101,7 @@ async function mediaWithContext(admin: SupabaseClient, mediaId: string): Promise
     ownerId: project.owner_id, projectId: project.id, revisionId: revision.id,
     revisionStatus: revision.status, publicationState: project.publication_state,
     publishedRevisionId: project.published_revision_id, validationStatus: media.validation_status,
+    deleted: Boolean(project.deleted_at),
   };
   return { media, context };
 }

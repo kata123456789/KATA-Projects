@@ -12,19 +12,22 @@ export type MediaContext = {
   publicationState: "not_published" | "published" | "unpublished";
   publishedRevisionId: string | null;
   validationStatus?: "pending" | "accepted" | "blocked";
+  /** The owner deleted the project. Its retained history is visible to admins only. */
+  deleted?: boolean;
 };
 
 export function canMutateDraftMedia(actor: MediaActor | null, context: MediaContext): boolean {
   return actor?.accountStatus === "active"
     && actor.role === "student"
     && actor.id === context.ownerId
+    && !context.deleted
     && context.revisionStatus === "draft";
 }
 
 export function canReadMedia(actor: MediaActor | null, context: MediaContext): boolean {
   if (context.validationStatus === "blocked") return false;
   if (actor?.accountStatus === "active") {
-    if (actor.role === "student" && actor.id === context.ownerId) return true;
+    if (actor.role === "student" && actor.id === context.ownerId && !context.deleted) return true;
     if (actor.role === "admin" && context.revisionStatus !== "draft") return true;
   }
   return context.publicationState === "published"

@@ -85,19 +85,21 @@ export function dashboardActions(project: DashboardProject): { label: string; hr
   const root = `/dashboard/projects/${project.id}`;
   const publicAction = project.publication_state === "published" && project.published_revision_id
     ? [{ label: "View Public Page", href: `/projects/${project.slug}` }] : [];
+  // The status page holds Withdraw and Delete, so every card links to it.
+  const statusAction = { label: "View Status", href: root };
   if (project.latestStatus === "draft" || !project.latestStatus) return [
-    { label: "Continue Editing", href: `${root}/edit` }, ...publicAction,
+    { label: "Continue Editing", href: `${root}/edit` }, ...publicAction, statusAction,
   ];
   if (project.latestStatus === "pending_review") return [
-    { label: "View Submitted Version", href: `${root}/preview` }, ...publicAction,
+    { label: "View Submitted Version", href: `${root}/preview` }, ...publicAction, statusAction,
   ];
   if (project.latestStatus === "changes_requested" || project.latestStatus === "rejected") return [
     { label: "Read Feedback", href: root },
     { label: "Create Revision", href: `${root}/edit` },
     ...publicAction,
   ];
-  if (publicAction.length) return [...publicAction, { label: "Create Update", href: `${root}/edit` }];
-  return [{ label: "View Status", href: root }];
+  if (publicAction.length) return [...publicAction, { label: "Create Update", href: `${root}/edit` }, statusAction];
+  return [statusAction];
 }
 
 export function pageDashboardProjects(all: DashboardProject[], filter: DashboardFilter, page: number): DashboardData {

@@ -7,6 +7,10 @@ export type ProjectStatus = {
   slug: string;
   publicationState: "not_published" | "published" | "unpublished";
   publishedRevisionNo: number | null;
+  /** Was public once and is not now because the owner withdrew it. */
+  withdrawn: boolean;
+  /** Has a submitted version, so deleting keeps that history privately for administrators. */
+  hasHistory: boolean;
   latest: {
     id: string;
     revisionNo: number;
@@ -25,7 +29,7 @@ export async function getOwnedProjectStatus(projectId: string, ownerId: string):
   if (!isUuid(projectId) || !isUuid(ownerId)) return null;
   const client = await createSupabaseServerClient();
   const { data: project, error: projectError } = await client.from("projects")
-    .select("id,slug,publication_state,published_revision_id")
+    .select("id,slug,publication_state,published_revision_id,first_published_at")
     .eq("id", projectId).eq("owner_id", ownerId).maybeSingle();
   if (projectError || !project) return null;
   const { data: revisions, error: revisionError } = await client.from("project_revisions")
@@ -49,6 +53,8 @@ export async function getOwnedProjectStatus(projectId: string, ownerId: string):
     title: latest.title?.trim() || "Untitled draft", slug: project.slug,
     publicationState: project.publication_state,
     publishedRevisionNo: published?.revision_no ?? null,
+    withdrawn: project.publication_state === "not_published" && project.first_published_at !== null,
+    hasHistory: latest.status !== "draft" || (revisions?.length ?? 0) > 1,
     latest: { id: latest.id, revisionNo: latest.revision_no, status: latest.status,
       submittedAt: latest.submitted_at },
     review: review && reviewRevision ? {

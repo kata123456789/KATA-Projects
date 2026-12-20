@@ -105,13 +105,13 @@ describe("dashboard ownership and rendering", () => {
 describe("project status mapping", () => {
   it("shows every requested state and appropriate actions", () => {
     const cases: { item: DashboardProject; publication: string; revision: string | null; actions: string[] }[] = [
-      { item: project(), publication: "Not published", revision: "Draft", actions: ["Continue Editing"] },
-      { item: project({ latestStatus: "pending_review" }), publication: "Not published", revision: "In Review", actions: ["View Submitted Version"] },
+      { item: project(), publication: "Not published", revision: "Draft", actions: ["Continue Editing", "View Status"] },
+      { item: project({ latestStatus: "pending_review" }), publication: "Not published", revision: "In Review", actions: ["View Submitted Version", "View Status"] },
       { item: project({ latestStatus: "changes_requested" }), publication: "Not published", revision: "Changes Requested", actions: ["Read Feedback", "Create Revision"] },
       { item: project({ latestStatus: "rejected" }), publication: "Not published", revision: "Rejected", actions: ["Read Feedback", "Create Revision"] },
-      { item: project({ publication_state: "published", published_revision_id: publishedId, latestStatus: "approved" }), publication: "Published", revision: null, actions: ["View Public Page", "Create Update"] },
+      { item: project({ publication_state: "published", published_revision_id: publishedId, latestStatus: "approved" }), publication: "Published", revision: null, actions: ["View Public Page", "Create Update", "View Status"] },
       { item: project({ publication_state: "unpublished", latestStatus: "approved" }), publication: "Unpublished", revision: "Revision: Approved", actions: ["View Status"] },
-      { item: project({ publication_state: "published", published_revision_id: publishedId, latestStatus: "pending_review", latestRevisionId: "bbbbbbbb-0000-4000-8000-000000000002" }), publication: "Published", revision: "Update: In Review", actions: ["View Submitted Version", "View Public Page"] },
+      { item: project({ publication_state: "published", published_revision_id: publishedId, latestStatus: "pending_review", latestRevisionId: "bbbbbbbb-0000-4000-8000-000000000002" }), publication: "Published", revision: "Update: In Review", actions: ["View Submitted Version", "View Public Page", "View Status"] },
     ];
     for (const { item, publication, revision, actions } of cases) {
       expect(dashboardStatus(item)).toEqual({ publication, revision });

@@ -159,11 +159,13 @@
 .editor-secondary.editor-check { border: 1px solid var(--border); background: var(--surface-raised); }
 .editor-readiness { margin-top: 20px; }
 .editor-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--border); }
-.editor-primary, .editor-secondary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border-radius: 6px; font-weight: 650; }
+.editor-primary, .editor-secondary, .editor-danger { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border-radius: 6px; font-weight: 650; }
 .editor-primary { background: var(--primary); color: var(--primary-foreground); }
 .editor-primary:hover:not(:disabled) { background: var(--primary-hover); }
 .editor-secondary { background: var(--surface-muted); color: var(--foreground); }
 .editor-secondary:hover:not(:disabled) { background: var(--surface-hover); }
+.editor-danger { border: 1px solid var(--danger-border); background: var(--surface-raised); color: var(--danger); }
+.editor-danger:hover:not(:disabled) { background: var(--danger-surface); }
 .preview-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1294px; margin: 28px auto 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-muted); }
 .preview-banner strong { font-size: 17px; }
 .preview-banner p { margin-top: 4px; color: var(--muted-foreground); font-size: 14px; }
