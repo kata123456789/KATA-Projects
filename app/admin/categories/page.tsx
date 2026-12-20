@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CategoryManager } from "@/components/admin/CategoryManager";
-import { AdminNav } from "@/components/admin/AdminNav";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { getAdminCategories } from "@/lib/data/admin-categories";
 
@@ -20,7 +19,6 @@ export default async function AdminCategoriesPage() {
         <p>Manage the labels and order used for browsing and new submissions.</p></div>
       <Link className="admin-review-action" href="/admin/reviews">Review queue</Link>
     </header>
-    <AdminNav current="categories" />
     <CategoryManager categories={categories} />
   </div>;
 }

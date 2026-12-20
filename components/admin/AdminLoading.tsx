@@ -1,14 +1,11 @@
 import Link from "next/link";
-import { AdminNav } from "./AdminNav";
-
-type Section = Parameters<typeof AdminNav>[0]["current"];
 
 /**
  * Admin route loading state: the page's real heading, intro, action and section tabs, with grey
  * rows where the list will appear, so the loaded page replaces only the rows.
  */
-export function AdminPageLoading({ section, title, intro, action, eyebrow = "Archive administration", wide = false }: {
-  section: Section; title: string; intro?: string; eyebrow?: string; wide?: boolean;
+export function AdminPageLoading({ title, intro, action, eyebrow = "Archive administration", wide = false }: {
+  section?: string; title: string; intro?: string; eyebrow?: string; wide?: boolean;
   action?: { label: string; href: string } | "placeholder";
 }) {
   return <div className={`${wide ? "admin-categories-page" : "admin-reviews-page"} loading-reveal`} aria-busy="true">
@@ -17,7 +14,6 @@ export function AdminPageLoading({ section, title, intro, action, eyebrow = "Arc
       {action === "placeholder" ? <div className="ui-skeleton h-10 w-28 rounded-md" aria-hidden="true" />
         : action && <Link className="admin-review-action" href={action.href}>{action.label}</Link>}
     </header>
-    <AdminNav current={section} />
     <p className="admin-queue-caption" role="status">Loading…</p>
     <AdminLoadingRows />
   </div>;

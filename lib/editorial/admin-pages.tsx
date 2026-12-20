@@ -1,7 +1,6 @@
 import "server-only";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { AdminNav } from "@/components/admin/AdminNav";
 import { EditorialEditor } from "@/components/admin/EditorialEditor";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { adminLoginHref } from "@/lib/auth/return-path";
@@ -30,7 +29,6 @@ export async function AdminEditorialListPage({ kind }: { kind: EditorialKind }) 
       <div><p className="admin-eyebrow">Archive administration</p><h1>{c.title}</h1><p>{c.intro}</p></div>
       <Link className="admin-review-action" href={`${c.base}/new`}>New {c.noun}</Link>
     </header>
-    <AdminNav current={c.section} />
     {posts.length === 0
       ? <section className="admin-queue-empty" role="status"><h2>Nothing here yet</h2><p>Create the first {c.noun}. It stays a draft until you publish it.</p></section>
       : <ul className="admin-editorial-list" aria-label={`${c.title} posts`}>
@@ -62,7 +60,6 @@ export async function AdminEditorialEditPage({ kind, id, created = false }: { ki
       <div><p className="admin-eyebrow">{c.title}</p><h1>{post ? `Edit ${c.noun}` : `New ${c.noun}`}</h1></div>
       <Link className="admin-review-action" href={c.base}>Back to {c.title.toLowerCase()}</Link>
     </header>
-    <AdminNav current={c.section} />
     <EditorialEditor kind={kind} post={post} listHref={c.base} created={created} />
   </div>;
 }

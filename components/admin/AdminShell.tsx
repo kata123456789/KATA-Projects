@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { adminLogOut } from "@/app/actions/admin-auth";
+import { AdminNav } from "./AdminNav";
 
 /**
  * The admin portal's own chrome. It replaces the public site header/footer and
@@ -21,6 +22,7 @@ export function AdminShell({ email, children }: { email: string; children: React
         <form action={adminLogOut}><button type="submit" className="admin-shell-logout">Sign out</button></form>
       </div>
     </header>
+    <AdminNav />
     {children}
   </div>;
 }

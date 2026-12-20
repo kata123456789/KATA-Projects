@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdminNav } from "@/components/admin/AdminNav";
 import { notFound, redirect } from "next/navigation";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { getReviewQueue, parseReviewPage } from "@/lib/data/admin-reviews";
@@ -31,7 +30,6 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
         <p>Review student submissions in the order they were received.</p></div>
       <ReviewQueueRefresh />
     </header>
-    <AdminNav current="reviews" />
     <section className="admin-queue-summary" aria-label="Review queue summary">
       <span>Pending review</span><strong>{queue.total}</strong>
     </section>

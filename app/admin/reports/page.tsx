@@ -5,7 +5,6 @@ import { getAdminAccess } from "@/lib/auth/admin";
 import { getAdminReports, parseAdminPage } from "@/lib/data/admin-moderation";
 import { ReportDecisionActions } from "@/components/admin/ReportDecisionActions";
 import { UnpublishAction } from "@/components/admin/UnpublishAction";
-import { AdminNav } from "@/components/admin/AdminNav";
 
 export const metadata: Metadata = { title: "Content Reports | The Ambition Archive", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -21,7 +20,6 @@ export default async function ReportsPage({ searchParams }: Props) {
     <header className="admin-reviews-heading"><div><p className="admin-eyebrow">Archive administration</p><h1>Content reports</h1>
       <p>Review concerns about public projects. Report details are confidential.</p></div>
       <Link className="admin-review-action" href="/admin/projects">Published projects</Link></header>
-    <AdminNav current="reports" />
     <nav className="admin-nav admin-status-nav" aria-label="Report status">
       {(["open", "resolved", "dismissed"] as const).map(status => <Link key={status} href={`/admin/reports?status=${status}`} aria-current={data.status === status ? "page" : undefined}>{status[0].toUpperCase() + status.slice(1)}</Link>)}
     </nav>

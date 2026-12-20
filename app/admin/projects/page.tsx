@@ -4,7 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { getAdminPublishedProjects, parseAdminPage, parseAdminSearch } from "@/lib/data/admin-moderation";
 import { UnpublishAction } from "@/components/admin/UnpublishAction";
-import { AdminNav } from "@/components/admin/AdminNav";
 
 export const metadata: Metadata = { title: "Published Projects | The Ambition Archive", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -20,7 +19,6 @@ export default async function AdminProjectsPage({ searchParams }: Props) {
     <header className="admin-reviews-heading"><div><p className="admin-eyebrow">Archive administration</p><h1>Published projects</h1>
       <p>Find a public project and remove it from the archive when needed.</p></div>
       <Link className="admin-review-action" href="/admin/reports">Content reports</Link></header>
-    <AdminNav current="projects" />
     <form className="admin-project-search" action="/admin/projects" method="get" role="search">
       <label htmlFor="admin-project-query">Search published project titles</label>
       <div><input id="admin-project-query" name="q" type="search" defaultValue={data.search} maxLength={80} placeholder="Project title" />

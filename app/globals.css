@@ -1498,3 +1498,10 @@ dialog.mobile-menu-dialog[open] { animation: motion-slide-down var(--motion-base
   .home-loading { animation: none; }
   .home-loading .ui-skeleton { background-image: none; animation: none; }
 }
+
+/* Section tabs live in the admin layout; they sit above each page's heading. */
+.admin-nav-wrap { max-width: 1250px; margin: 0 auto; padding: 20px 20px 0; }
+.admin-nav-wrap .admin-nav { margin-top: 0; }
+@media (min-width: 640px) { .admin-nav-wrap { padding-right: 32px; padding-left: 32px; } }
+@media (min-width: 1200px) { .admin-nav-wrap { padding-right: 50px; padding-left: 50px; } }
+.admin-nav-wrap + .admin-reviews-page, .admin-nav-wrap + .admin-categories-page { padding-top: 32px; }
