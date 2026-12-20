@@ -36,15 +36,51 @@ function HeaderSearch({ id }: { id: string }) {
 }
 
 function CategoryNav({ categories, pathname }: { categories: readonly HeaderCategory[]; pathname: string }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  // One row that scrolls sideways; the arrows and fades show only where more categories are hidden.
+  useEffect(() => {
+    const element = scroller.current;
+    if (!element) return;
+    const update = () => {
+      const max = element.scrollWidth - element.clientWidth;
+      setEdges({ start: element.scrollLeft > 2, end: element.scrollLeft < max - 2 });
+    };
+    update();
+    element.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => { element.removeEventListener("scroll", update); observer.disconnect(); };
+  }, [categories.length]);
+
+  // Keep the current category in view when its page opens.
+  useEffect(() => {
+    const current = scroller.current?.querySelector<HTMLElement>("[aria-current='page']");
+    current?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [pathname]);
+
   if (!categories.length) return null;
-  return <nav aria-label="Categories" className="site-category-nav">
-    <ul>
-      {categories.map(category => {
-        const href = `/categories/${encodeURIComponent(category.slug)}`;
-        const active = pathname === href;
-        return <li key={category.slug}><Link href={href} aria-current={active ? "page" : undefined} className="site-category-link">{category.name}<LinkPending /></Link></li>;
-      })}
-    </ul>
+  const scrollBy = (direction: 1 | -1) => {
+    const element = scroller.current;
+    if (!element) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollBy({ left: direction * element.clientWidth * 0.7, behavior: smooth ? "smooth" : "auto" });
+  };
+  return <nav aria-label="Categories" className="site-category-nav" data-fade-start={edges.start || undefined} data-fade-end={edges.end || undefined}>
+    {edges.start && <button type="button" className="site-category-scroll site-category-scroll-start" aria-label="Show previous categories" onClick={() => scrollBy(-1)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>}
+    <div ref={scroller} className="site-category-scroller">
+      <ul>
+        {categories.map(category => {
+          const href = `/categories/${encodeURIComponent(category.slug)}`;
+          const active = pathname === href;
+          return <li key={category.slug}><Link href={href} aria-current={active ? "page" : undefined} className="site-category-link">{category.name}<LinkPending /></Link></li>;
+        })}
+      </ul>
+    </div>
+    {edges.end && <button type="button" className="site-category-scroll site-category-scroll-end" aria-label="Show more categories" onClick={() => scrollBy(1)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>}
   </nav>;
 }
 
