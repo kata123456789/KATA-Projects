@@ -1277,11 +1277,14 @@ h1, h2, h3 { font-family: inherit; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Page crossfade (React <ViewTransition default="page"> around <main>'s content).
-   Old and new share one duration and easing so unchanged pixels stay solid. */
+   A plain in-place crossfade on a standard ease curve: old and new share one duration so
+   unchanged pixels stay solid. The group does not morph, so the outgoing page never slides or
+   stretches toward the incoming one's position or height (e.g. from a scrolled grid to the editor);
+   each loading skeleton already matches the layout of the page it resolves into. */
 ::view-transition { pointer-events: none; }
-::view-transition-group(.page),
+::view-transition-group(.page) { animation: none; }
 ::view-transition-old(.page),
-::view-transition-new(.page) { animation-duration: var(--motion-base); animation-timing-function: var(--motion-ease); }
+::view-transition-new(.page) { animation-duration: var(--motion-base); animation-timing-function: ease; }
 
 /* Skeleton shimmer instead of a flat pulse. */
 @keyframes ui-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
@@ -1292,7 +1295,12 @@ h1, h2, h3 { font-family: inherit; }
   background-repeat: no-repeat;
   animation: ui-shimmer 1.4s ease-in-out infinite;
 }
-.route-loading { animation: motion-fade-in .3s ease both .08s; }
+/* Loading states stay invisible for a short beat, then fade in. A page that arrives within the
+   delay replaces the invisible skeleton directly, so fast navigations show no grey flash; slow
+   ones (mobile data) still get the skeleton. Only the delay, not motion, remains under reduced motion.
+   NewProjectStart's and the admin sign-in's loading states are the real page, so they show at once. */
+:root { --loading-reveal-delay: 180ms; }
+.route-loading, .loading-reveal { animation: motion-fade-in .2s ease var(--loading-reveal-delay) both; }
 .route-loading-detail { display: grid; gap: 32px; margin-top: 32px; }
 @media (min-width: 900px) { .route-loading-detail { grid-template-columns: 55fr 45fr; } }
 .route-loading-article { width: min(100% - 40px, 760px); }
@@ -1401,7 +1409,7 @@ dialog.mobile-menu-dialog[open] { animation: motion-slide-down var(--motion-base
 .home-skeleton-cta-art { justify-self: center; width: min(100%, 300px); aspect-ratio: 376 / 258; border-radius: 8px; }
 /* One soft highlight sweeps across every silhouette in sync (fixed attachment shares the viewport as
    the gradient's frame), and the skeleton fades in after a beat so fast loads don't flash. */
-.home-loading { animation: motion-fade-in .45s ease both .12s; }
+.home-loading { animation: motion-fade-in .3s ease var(--loading-reveal-delay) both; }
 .home-loading .ui-skeleton {
   background-color: var(--surface-muted);
   background-image: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / .5) 50%, transparent 100%);

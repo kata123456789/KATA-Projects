@@ -38,7 +38,7 @@ export function ArticleLoading() {
 
 /** Student workspace (My projects, Saved): title row, filter pills, card grid, matching the loaded page. */
 export function WorkspaceLoading({ label, pills = false }: { label: string; pills?: boolean }) {
-  return <section className="workspace route-loading-workspace" aria-busy="true" aria-label={label}>
+  return <section className="workspace route-loading-workspace loading-reveal" aria-busy="true" aria-label={label}>
     <p role="status" className="sr-only">{label}…</p>
     <div className="workspace-header" aria-hidden="true">
       <div className="w-full"><LoadingSkeleton className="h-9 w-48" /><LoadingSkeleton className="mt-3 h-4 w-64 max-w-full" /></div>
@@ -52,7 +52,7 @@ export function WorkspaceLoading({ label, pills = false }: { label: string; pill
 
 /** Settings: the two-pane panel outline. */
 export function SettingsLoading() {
-  return <section className="settings-page route-loading-workspace" aria-busy="true" aria-label="Loading settings">
+  return <section className="settings-page route-loading-workspace loading-reveal" aria-busy="true" aria-label="Loading settings">
     <p role="status" className="sr-only">Loading settings…</p>
     <div className="settings-panel" aria-hidden="true">
       <div className="settings-panel-sidebar"><LoadingSkeleton className="h-6 w-24" /><LoadingSkeleton className="mt-6 h-9 w-full" /><LoadingSkeleton className="mt-2 h-9 w-full" /></div>

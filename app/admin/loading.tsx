@@ -1,2 +1,2 @@
-import { RouteLoading } from "@/components/layout/RouteLoading";
-export default function Loading() { return <RouteLoading label="Loading administration" />; }
+import { AdminGenericLoading } from "@/components/admin/AdminLoading";
+export default function Loading() { return <AdminGenericLoading />; }

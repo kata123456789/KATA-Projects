@@ -10,10 +10,12 @@ import {
 import { MediaStep } from "./MediaStep";
 
 export type EditorStep = "overview" | "research" | "media" | "review";
-const steps: { id: EditorStep; name: string }[] = [
+/** Shared with EditorLoading so the route skeleton shows the same tabs. */
+export const editorSteps: { id: EditorStep; name: string }[] = [
   { id: "overview", name: "Overview" }, { id: "research", name: "Research" },
   { id: "media", name: "Media" }, { id: "review", name: "Review" },
 ];
+const steps = editorSteps;
 const labels: Record<DraftField, string> = {
   title: "Title", category_id: "Category", project_year: "Completion Year", summary: "Summary",
   problem_statement: "Problem Statement", objectives: "Objectives", methodology: "Methodology",

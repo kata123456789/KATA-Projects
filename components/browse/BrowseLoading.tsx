@@ -1,7 +1,7 @@
 import { ProjectGrid } from "./ProjectGrid";
 
 export function BrowseLoading({ label = "Discover science projects" }: { label?: string }) {
-  return <section className="discover-browse" aria-label={label} aria-busy="true">
+  return <section className="discover-browse loading-reveal" aria-label={label} aria-busy="true">
     <p className="sr-only" role="status">Loading projects…</p>
     <div className="browse-toolbar" aria-hidden="true">
       <div className="browse-heading"><div className="ui-skeleton browse-skeleton-title" /><div className="ui-skeleton browse-skeleton-count" /></div>

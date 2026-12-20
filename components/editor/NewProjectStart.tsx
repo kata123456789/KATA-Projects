@@ -7,7 +7,8 @@ import { createProjectDraft } from "@/app/actions/project-drafts";
 
 const REQUEST_KEY = "zim-new-project-request";
 
-export function NewProjectStart() {
+/** `loading` renders the same page with the panel inert (not dimmed, so nothing shifts when it goes live), as the route's loading state. */
+export function NewProjectStart({ loading = false }: { loading?: boolean }) {
   const router = useRouter();
   const inFlight = useRef(false);
   const [creating, setCreating] = useState(false);
@@ -35,11 +36,11 @@ export function NewProjectStart() {
     }
   }
 
-  return <div className="editor-start">
+  return <div className="editor-start" aria-busy={loading || undefined}>
     <Link className="editor-back-link" href="/dashboard">← My Projects</Link>
     <h1>Publish a Project</h1>
     <p>Document your science fair project for others to learn from. Start with an empty private draft and save as you go.</p>
-    <div className="editor-start-panel">
+    <div className="editor-start-panel" inert={loading}>
       <ol className="editor-start-steps"><li>1 Overview</li><li>2 Research</li><li>3 Media</li><li>4 Review</li></ol>
       {error && <p className="editor-message editor-message-error" role="alert">{error}</p>}
       <button className="editor-primary" onClick={start} disabled={creating}>{creating ? "Creating draft…" : "Create private draft"}</button>
