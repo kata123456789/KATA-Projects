@@ -67,7 +67,8 @@ export function MediaStep({ revisionId, onBusyChange, pdfUploadsEnabled = false 
       if (pendingRef.current?.url) URL.revokeObjectURL(pendingRef.current.url);
     };
   }, [load]);
-  useEffect(() => { onBusyChange(busy || !!mutatingId || loading); }, [busy, mutatingId, loading, onBusyChange]);
+  // Only uploads and saves block step navigation; reading the media list must not.
+  useEffect(() => { onBusyChange(busy || !!mutatingId); }, [busy, mutatingId, onBusyChange]);
 
   function setPendingItem(item: Pending | null) {
     if (pendingRef.current?.url && pendingRef.current.url !== item?.url) URL.revokeObjectURL(pendingRef.current.url);
@@ -184,7 +185,7 @@ export function MediaStep({ revisionId, onBusyChange, pdfUploadsEnabled = false 
     <p className="media-intro">Add photos so readers can understand your experiment or prototype. A cover is recommended, but you can keep the neutral project placeholder.</p>
     {error && <p className="editor-message editor-message-error" role="alert">{error} <button type="button" className="media-inline-action" onClick={() => void load()}>Refresh media</button></p>}
     {notice && <p className="editor-message" role="status">{notice}</p>}
-    {loading && <p role="status">Loading your media…</p>}
+    {loading && <p role="status" className="sr-only">Loading your media…</p>}
 
     <section className="media-section" aria-labelledby="media-cover-title">
       <div className="media-section-heading"><div><h3 id="media-cover-title">Project Cover Image</h3><p>JPEG, PNG or WebP · maximum 5 MB. Counts toward your six images.</p></div></div>
@@ -193,7 +194,7 @@ export function MediaStep({ revisionId, onBusyChange, pdfUploadsEnabled = false 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/api/media/${cover.id}`} alt={cover.alt_text || "Current project cover"} />
         <div><strong>{cover.original_filename}</strong><small>{formatSize(cover.size_bytes)}</small><div className="media-actions"><button type="button" className="editor-secondary" disabled={disabled} onClick={() => coverInput.current?.click()}>Change</button><button type="button" className="media-text-button" disabled={disabled} onClick={() => void remove(cover)}>Remove</button></div></div>
-      </div> : <div className="media-dropzone" onDragOver={event => event.preventDefault()} onDrop={event => drop(event, "cover")}>
+      </div> : loading ? <div className="media-dropzone" aria-hidden><span>Loading your media…</span></div> : <div className="media-dropzone" onDragOver={event => event.preventDefault()} onDrop={event => drop(event, "cover")}>
         <span className="media-plus" aria-hidden>＋</span><strong>Upload a cover image</strong><span>Drag an image here or</span>
         <button type="button" className="editor-secondary" disabled={disabled || images.length >= 6} onClick={() => coverInput.current?.click()}>Choose Image</button>
       </div>}

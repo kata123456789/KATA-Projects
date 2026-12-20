@@ -266,7 +266,9 @@ export function ProjectEditor({ projectId, revisionId, updatedAt, initial, categ
           <input id="tags" value={tagsText} placeholder="e.g. solar power, charging" onChange={event => { setTagsText(event.target.value); setValue("tags", event.target.value.split(",").map(tag => tag.trim()).filter(Boolean)); }} aria-invalid={!!errors.tags} aria-describedby={errors.tags ? "tags-error" : "tags-hint"} />
           <small id="tags-hint">Separate tags with commas.</small>{errors.tags && <p id="tags-error" className="editor-field-error">{errors.tags}</p>}</div>
       </div>}
-      {step === "media" && <MediaStep revisionId={revisionId} onBusyChange={setMediaBusy} pdfUploadsEnabled={pdfUploadsEnabled} />}
+      {/* Media stays mounted (hidden when another step is open) so its list and
+          image downloads happen once per editor visit, not on every tab switch. */}
+      <div hidden={step !== "media"}><MediaStep revisionId={revisionId} onBusyChange={setMediaBusy} pdfUploadsEnabled={pdfUploadsEnabled} /></div>
       {step === "review" && <div className="editor-upcoming"><h3>Review your saved project</h3><p>Open the private preview to see the public layout, choose your author name, confirm originality, and submit for review. Submission does not publish the project.</p>
         <button type="button" className="editor-secondary editor-check" onClick={() => void checkReadiness()} disabled={checkingReadiness}>{checkingReadiness ? "Checking…" : "Check readiness"}</button>
         {Object.keys(visibleReadiness).length ? <div className="editor-readiness"><strong>Complete before submission</strong><ul>{(Object.entries(visibleReadiness) as [DraftField, string][]).map(([field, error]) => <li key={field}><button type="button" onClick={async () => {
