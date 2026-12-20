@@ -35,14 +35,29 @@ function HeaderSearch({ id }: { id: string }) {
   </form>;
 }
 
+/** Every category as a four-column text list (filled top to bottom), shared by the header panel and the homepage. */
+function CategoryColumns({ categories, pathname, label }: { categories: readonly HeaderCategory[]; pathname: string; label: string }) {
+  const rows = Math.max(1, Math.ceil(categories.length / 4));
+  return <nav aria-label={label}>
+    <ul className="category-columns" style={{ "--category-rows": rows } as CSSProperties}>
+      {categories.map(category => {
+        const href = `/categories/${encodeURIComponent(category.slug)}`;
+        return <li key={category.slug}><Link href={href} aria-current={pathname === href ? "page" : undefined} className="site-category-link">{category.name}<LinkPending /></Link></li>;
+      })}
+    </ul>
+    <Link href="/categories" className="site-category-all">All categories <span aria-hidden="true">→</span></Link>
+  </nav>;
+}
+
 /**
  * "Categories" opens a full-width panel listing every category in four columns
  * (filled top to bottom). A disclosure of plain links, not an ARIA menu.
  */
-function CategoryMenu({ categories, pathname }: { categories: readonly HeaderCategory[]; pathname: string }) {
-  // Open for one path only, so navigating anywhere closes the panel.
+function CategoryMenu({ categories, pathname, docked = false }: { categories: readonly HeaderCategory[]; pathname: string; docked?: boolean }) {
+  // Open for one path only, so navigating anywhere closes the panel. While the homepage
+  // list is on screen the button is docked (hidden) and the panel stays closed.
   const [openPath, setOpenPath] = useState<string | null>(null);
-  const open = openPath === pathname;
+  const open = openPath === pathname && !docked;
   const setOpen = (next: boolean | ((value: boolean) => boolean)) =>
     setOpenPath(current => (typeof next === "function" ? next(current === pathname) : next) ? pathname : null);
   const id = useId();
@@ -50,7 +65,6 @@ function CategoryMenu({ categories, pathname }: { categories: readonly HeaderCat
   const trigger = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const active = pathname === "/categories" || pathname.startsWith("/categories/");
-  const rows = Math.max(1, Math.ceil(categories.length / 4));
 
   useEffect(() => {
     if (!open) return;
@@ -68,7 +82,7 @@ function CategoryMenu({ categories, pathname }: { categories: readonly HeaderCat
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     hoverTimer.current = setTimeout(() => setOpen(next), next ? 120 : 220);
   };
-  return <div ref={root} className="site-category-menu" onPointerEnter={event => hover(event, true)} onPointerLeave={event => hover(event, false)}
+  return <div ref={root} className="site-category-menu" data-docked={docked || undefined} inert={docked} onPointerEnter={event => hover(event, true)} onPointerLeave={event => hover(event, false)}
     onKeyDown={event => { if (event.key === "Escape" && open) { event.preventDefault(); setOpen(false); trigger.current?.focus(); } }}>
     <button ref={trigger} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}
       aria-label="Categories" className={`site-nav-link site-category-trigger ${active ? "site-nav-link-active" : ""}`}>
@@ -77,15 +91,7 @@ function CategoryMenu({ categories, pathname }: { categories: readonly HeaderCat
       <svg className="site-category-trigger-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
     </button>
     <div id={id} className="site-category-panel" hidden={!open}>
-      <nav aria-label="Categories" className="site-category-panel-inner">
-        <ul style={{ "--category-rows": rows } as CSSProperties}>
-          {categories.map(category => {
-            const href = `/categories/${encodeURIComponent(category.slug)}`;
-            return <li key={category.slug}><Link href={href} aria-current={pathname === href ? "page" : undefined} className="site-category-link">{category.name}<LinkPending /></Link></li>;
-          })}
-        </ul>
-        <Link href="/categories" className="site-category-all">All categories <span aria-hidden="true">→</span></Link>
-      </nav>
+      <div className="site-category-panel-inner"><CategoryColumns categories={categories} pathname={pathname} label="Categories" /></div>
     </div>
   </div>;
 }
@@ -174,6 +180,20 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
   const initialPath = useRef(pathname);
   const moreActive = infoLinks.some(link => link.href === pathname || pathname.startsWith(`${link.href}/`));
   const publishHref = viewer.signedIn ? "/dashboard/projects/new" : "/login?next=/dashboard/projects/new";
+  // On the homepage the category list sits open under the header; once it scrolls
+  // out of view it folds into the header's Categories button.
+  const home = pathname === "/" && categories.length > 0;
+  const homeList = useRef<HTMLElement>(null);
+  const [homeListVisible, setHomeListVisible] = useState(true);
+
+  useEffect(() => {
+    const element = homeList.current;
+    if (!home || !element) return;
+    const observer = new IntersectionObserver(([entry]) => setHomeListVisible(entry.isIntersecting),
+      { rootMargin: "-72px 0px 0px 0px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [home]);
 
   useEffect(() => {
     if (initialPath.current !== pathname) {
@@ -196,12 +216,12 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
     return () => { desktop.removeEventListener("change", closeAtDesktop); panel?.close(); document.body.style.overflow = previousOverflow; opener?.focus(); };
   }, [mobileOpen]);
 
-  return <header className="site-header">
+  return <><header className={`site-header${home ? " site-header-sticky" : ""}`}>
     <div className="site-header-bar">
       <Logo />
       <div className="site-header-search"><HeaderSearch id="site-search" /></div>
       <div className="site-header-actions">
-        <CategoryMenu categories={categories} pathname={pathname} />
+        <CategoryMenu categories={categories} pathname={pathname} docked={home && homeListVisible} />
         {viewer.account
           ? <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">
               <HeaderIconLink href="/dashboard/saved" label="Saved projects" current={pathname === "/dashboard/saved"}><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" /></HeaderIconLink>
@@ -225,5 +245,9 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
         <div className="mb-2 flex items-center justify-between"><span className="text-sm font-semibold">Menu</span><button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="inline-flex size-11 items-center justify-center rounded-md text-2xl">×</button></div>
         <MobileMenu viewer={viewer} close={() => setMobileOpen(false)} />
       </dialog>}
-  </header>;
+  </header>
+  {home && <section ref={homeList} className="home-category-list">
+    <CategoryColumns categories={categories} pathname={pathname} label="Browse categories" />
+  </section>}
+  </>;
 }
