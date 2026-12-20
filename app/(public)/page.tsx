@@ -66,7 +66,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
           <p>Document your experiment or prototype in four short steps: overview, research, media and review. An administrator checks every submission before it appears in the public archive.</p>
           <Link href={publishHref} className="home-primary-button">Start a project</Link>
         </div>
-        <Image src="/design/cta-gears.png" alt="" width={376} height={258} className="home-cta-art" />
+        <Image src="/design/cta-display-board.png" alt="" width={360} height={293} className="home-cta-art" />
       </section>
 
       {categories.length > 0 && <CategoryCarousel categories={categories} />}

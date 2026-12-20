@@ -916,7 +916,7 @@ h1, h2, h3 { font-family: inherit; }
 .home-cta-copy h2 { font-size: clamp(30px, 3vw, 40px); font-weight: 600; letter-spacing: -.03em; }
 .home-cta-copy p { max-width: 520px; margin-top: 18px; color: var(--muted-foreground); font-size: 16px; line-height: 1.6; }
 .home-cta-copy .home-primary-button { margin-top: 36px; min-height: 48px; }
-.home-cta-art { justify-self: center; width: min(100%, 300px); height: auto; }
+.home-cta-art { justify-self: center; width: min(100%, 360px); height: auto; }
 .home-empty { min-height: 270px; display: flex; align-items: center; justify-content: center; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; padding: 36px 20px; text-align: center; }
 .home-empty h2 { font-size: 20px; font-weight: 600; }
 .home-empty p { max-width: 460px; margin-top: 7px; color: var(--muted-foreground); }
@@ -926,7 +926,7 @@ h1, h2, h3 { font-family: inherit; }
   .home-hero-earth { width: 150px; }
   .home-hero-satellite { top: 10px; width: 140px; }
   .home-cta { grid-template-columns: 1fr; }
-  .home-cta-art { width: 220px; }
+  .home-cta-art { width: 260px; }
 }
 
 /* Project cards. */
