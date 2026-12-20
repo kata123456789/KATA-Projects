@@ -1,4 +1,6 @@
-# Zim Science Projects Archive
+# The Ambition Archive
+
+Student science projects from Zimbabwe. (Internal project name: Zim Science Projects Archive.)
 
 **Public launch gate:** [Owner and legal launch checklist](docs/LAUNCH_CHECKLIST.md). Privacy and Terms are review-required drafts until that checklist is completed.
 

@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const caveat = Caveat({ subsets: ["latin"], weight: ["500"], variable: "--font-script", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Zim Science Projects Archive",
+  title: "The Ambition Archive — Student science projects from Zimbabwe",
   description: "An archive for student science projects in Zimbabwe.",
   icons: { icon: [{ url: "/logo/black_app_logo.svg", type: "image/svg+xml" }] },
 };

@@ -7,7 +7,7 @@ import { isUuid } from "@/lib/validation/project-draft";
 import { getOwnedProjectStatus } from "@/lib/data/project-status";
 import { StartUpdatedRevision } from "@/components/editor/StartUpdatedRevision";
 
-export const metadata: Metadata = { title: "Project Status | Zim Science Projects Archive", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Project Status | The Ambition Archive", robots: { index: false, follow: false } };
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("en-ZW", {
   dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Harare",

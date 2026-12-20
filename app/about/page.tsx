@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About | Zim Science Projects Archive",
+  title: "About | The Ambition Archive",
   description: "A Zimbabwe-first archive for discovering student science fair projects and preserving student research.",
 };
 
@@ -10,7 +10,7 @@ export default function AboutPage() {
   return <article className="info-page">
     <header className="info-intro">
       <p className="info-eyebrow">The archive</p>
-      <h1>About Zim Science Projects Archive</h1>
+      <h1>About The Ambition Archive</h1>
       <p className="info-lead">A place for students to discover past science fair projects from Zimbabwe and preserve their own work for others to learn from.</p>
     </header>
     <section className="info-section" aria-labelledby="about-purpose">

@@ -4,7 +4,7 @@ import { EditorialListPage } from "@/components/editorial/EditorialListPage";
 import { getPublishedEditorial, parseEditorialPage } from "@/lib/data/editorial";
 
 export const metadata: Metadata = {
-  title: "Competing Opportunities | Zim Science Projects Archive",
+  title: "Competing Opportunities | The Ambition Archive",
   description: "Science fairs, competitions and exhibitions students in Zimbabwe can enter.",
 };
 

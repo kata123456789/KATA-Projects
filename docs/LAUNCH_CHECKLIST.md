@@ -33,6 +33,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] Create a **separate production Supabase project**; do not launch on the test archive `amnvfudtqdmuptrixbkq`. Apply every migration in order and confirm the recorded versions match the filenames.
 - [ ] Seed only the real categories. Run the security advisors and confirm `project-media` and `editorial-media` are private.
 - [ ] Bootstrap the first admin account through a privileged, documented process (there is no admin signup), then confirm it can sign in only at `/admin/login`.
+- [ ] **Domain for The Ambition Archive.** Register the chosen domain (WHOIS showed `ambitionarchive.org`, `.com` and `.net` unregistered on 20 December 2026; confirm at a registrar, and check `.co.zw` with a Zimbabwean registrar). Run a WIPO Global Brand Database search for "Ambition Archive" and check social handles before public branding.
 - [ ] Choose the host and domain. Set `APP_URL` (HTTPS), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` per environment.
 - [ ] Configure Supabase Auth: set the Site URL, add `APP_URL/auth/callback**` to the redirect allow list, enable email/password, and choose the Confirm email setting.
 - [ ] Configure reliable SMTP and the Confirm signup and Reset password email templates (`docs/AUTH_SETUP.md`). Test delivery to a real mailbox. Supabase's built-in mailer is heavily rate-limited, so signup confirmation and password reset will fail at real volume without a proper SMTP provider.

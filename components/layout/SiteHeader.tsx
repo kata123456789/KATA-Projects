@@ -21,7 +21,7 @@ const infoLinks = [
 export type HeaderCategory = { slug: string; name: string };
 
 function Logo() {
-  return <Link href="/" aria-label="Zim Science Projects Archive, home" className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm text-foreground">
+  return <Link href="/" aria-label="The Ambition Archive, home" className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm text-foreground">
     <Image src="/logo/black_app_logo.svg" alt="" width={251} height={399} unoptimized loading="eager" className="h-10 w-auto" />
   </Link>;
 }

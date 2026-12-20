@@ -11,7 +11,7 @@ type Props = PageProps<"/categories/[slug]">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = (await getActivePublicCategories()).find(item => item.slug === slug);
-  return { title: category ? `${category.name} projects | Zim Science Projects Archive` : "Category not found | Zim Science Projects Archive" };
+  return { title: category ? `${category.name} projects | The Ambition Archive` : "Category not found | The Ambition Archive" };
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {

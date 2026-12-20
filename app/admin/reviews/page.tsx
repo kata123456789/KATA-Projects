@@ -6,7 +6,7 @@ import { getAdminAccess } from "@/lib/auth/admin";
 import { getReviewQueue, parseReviewPage } from "@/lib/data/admin-reviews";
 import { ReviewQueueRefresh } from "@/components/admin/ReviewQueueRefresh";
 
-export const metadata: Metadata = { title: "Project Reviews | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Project Reviews | The Ambition Archive", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 function dateLabel(value: string) {

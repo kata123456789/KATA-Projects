@@ -6,7 +6,7 @@ import { getAdminReviewDetail } from "@/lib/data/admin-review-detail";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ReviewDecisionPanel } from "@/components/admin/ReviewDecisionPanel";
 
-export const metadata: Metadata = { title: "Review Submission | Zim Science Projects Archive", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Review Submission | The Ambition Archive", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 function dateLabel(value: string | null) {

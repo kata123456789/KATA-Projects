@@ -5,7 +5,7 @@ import { getActivePublicCategories, getPublicProjects, getPublicProjectYears } f
 import { parsePublicProjectFilters } from "@/lib/data/public-input";
 import { getSavedIdsAmong } from "@/lib/data/saved";
 
-export const metadata: Metadata = { title: "Discover projects | Zim Science Projects Archive" };
+export const metadata: Metadata = { title: "Discover projects | The Ambition Archive" };
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function DiscoverPage({ searchParams }: { searchParams: SearchParams }) {

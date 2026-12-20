@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 
-const WORDMARK = "Zim Science Archive";
+const WORDMARK = "The Ambition Archive";
 
 /**
  * Giant footer wordmark. Its letters spring up one after another the first time it scrolls into

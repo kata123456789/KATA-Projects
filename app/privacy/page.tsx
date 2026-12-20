@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy draft | Zim Science Projects Archive",
+  title: "Privacy draft | The Ambition Archive",
   description: "A review-required draft describing current archive data use. Owner and legal review is required before public launch.",
   robots: { index: false, follow: false },
 };

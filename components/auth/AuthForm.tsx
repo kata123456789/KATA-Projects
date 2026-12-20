@@ -34,7 +34,7 @@ export function AuthForm({ mode, next = "/dashboard" }: { mode: Mode; next?: str
   const showConfirm = mode === "signup" || mode === "reset";
 
   return <div className="auth-split">
-    <Link href="/" className="auth-logo" aria-label="Zim Science Projects Archive, home">
+    <Link href="/" className="auth-logo" aria-label="The Ambition Archive, home">
       <Image src="/logo/black_app_logo.svg" alt="" width={251} height={399} unoptimized loading="eager" />
     </Link>
     <div className="auth-shell">

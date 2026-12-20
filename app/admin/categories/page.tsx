@@ -6,7 +6,7 @@ import { AdminNav } from "@/components/admin/AdminNav";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { getAdminCategories } from "@/lib/data/admin-categories";
 
-export const metadata: Metadata = { title: "Manage Categories | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Manage Categories | The Ambition Archive", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminCategoriesPage() {

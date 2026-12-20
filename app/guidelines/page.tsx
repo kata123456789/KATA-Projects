@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Submission guidelines | Zim Science Projects Archive",
+  title: "Submission guidelines | The Ambition Archive",
   description: "What to include in a student science project, how to credit sources, and which media can be submitted for review.",
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { UnavailablePage } from "@/components/layout/UnavailablePage";
 
 export const metadata: Metadata = {
-  title: "Page not found | Zim Science Projects Archive",
+  title: "Page not found | The Ambition Archive",
   robots: { index: false, follow: false },
 };
 

@@ -6,7 +6,7 @@ import { isUuid, type ProjectDraft } from "@/lib/validation/project-draft";
 import { ProjectEditor, type EditorStep } from "@/components/editor/ProjectEditor";
 import { pdfUploadsEnabled } from "@/lib/media/pdf-config";
 
-export const metadata: Metadata = { title: "Edit Project | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Edit Project | The Ambition Archive", robots: { index: false } };
 
 export default async function EditProjectPage({ params, searchParams }: {
   params: Promise<{ id: string }>;

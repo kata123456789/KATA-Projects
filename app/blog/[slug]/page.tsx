@@ -7,7 +7,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedEditorialBySlug("blog_post", (await params).slug).catch(() => null);
-  return post ? { title: `${post.title} | Zim Science Projects Archive`, description: post.summary } : { title: "Post not found | Zim Science Projects Archive", robots: { index: false } };
+  return post ? { title: `${post.title} | The Ambition Archive`, description: post.summary } : { title: "Post not found | The Ambition Archive", robots: { index: false } };
 }
 
 export default async function BlogPostPage({ params }: Props) {

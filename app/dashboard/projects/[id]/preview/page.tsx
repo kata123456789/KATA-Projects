@@ -6,7 +6,7 @@ import { isUuid } from "@/lib/validation/project-draft";
 import { getOwnedProjectPreview } from "@/lib/data/project-preview";
 import { ProjectPreview } from "@/components/editor/ProjectPreview";
 
-export const metadata: Metadata = { title: "Private Project Preview | Zim Science Projects Archive", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Private Project Preview | The Ambition Archive", robots: { index: false, follow: false } };
 
 export default async function PreviewProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

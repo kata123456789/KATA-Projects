@@ -7,7 +7,7 @@ import { ProjectTile } from "@/components/dashboard/ProjectTile";
 import { ProjectDraftIllustration } from "@/components/ui/ProjectDraftIllustration";
 import { StudentAreaShell, WorkspacePills } from "@/components/layout/StudentAreaNav";
 
-export const metadata: Metadata = { title: "My Projects | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "My Projects | The Ambition Archive", robots: { index: false } };
 
 function filterHref(filter: DashboardFilter, page = 1) {
   const params = new URLSearchParams();

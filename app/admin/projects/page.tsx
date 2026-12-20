@@ -6,7 +6,7 @@ import { getAdminPublishedProjects, parseAdminPage, parseAdminSearch } from "@/l
 import { UnpublishAction } from "@/components/admin/UnpublishAction";
 import { AdminNav } from "@/components/admin/AdminNav";
 
-export const metadata: Metadata = { title: "Published Projects | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Published Projects | The Ambition Archive", robots: { index: false } };
 export const dynamic = "force-dynamic";
 type Props = { searchParams: Promise<{ page?: string; q?: string }> };
 export default async function AdminProjectsPage({ searchParams }: Props) {

@@ -4,7 +4,7 @@ import { EditorialListPage } from "@/components/editorial/EditorialListPage";
 import { getPublishedEditorial, parseEditorialPage } from "@/lib/data/editorial";
 
 export const metadata: Metadata = {
-  title: "Blog | Zim Science Projects Archive",
+  title: "Blog | The Ambition Archive",
   description: "Guides on researching, finding project ideas and writing up science projects.",
 };
 

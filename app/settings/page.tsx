@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { AccountSettingsForm } from "@/components/auth/AccountSettingsForm";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Account Settings | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Account Settings | The Ambition Archive", robots: { index: false } };
 
 /** Direct visits get the same settings panel the account menu opens as a modal. */
 export default async function SettingsPage() {

@@ -6,7 +6,7 @@ import { SavedProjects } from "@/components/browse/SavedProjects";
 import { getCurrentStudentId } from "@/lib/auth/viewer";
 import { getSavedPublicProjects, parseSavedPage } from "@/lib/data/saved";
 
-export const metadata: Metadata = { title: "Saved Projects | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Saved Projects | The Ambition Archive", robots: { index: false } };
 
 export default async function SavedPage({ searchParams }: { searchParams: Promise<{ page?: string | string[] }> }) {
   const userId = await getCurrentStudentId();

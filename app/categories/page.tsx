@@ -6,7 +6,7 @@ import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { LinkPending } from "@/components/ui/LinkPending";
 import { RevealChildren } from "@/components/ui/RevealChildren";
 
-export const metadata: Metadata = { title: "Categories | Zim Science Projects Archive" };
+export const metadata: Metadata = { title: "Categories | The Ambition Archive" };
 
 export default async function CategoriesPage() {
   const categories = await getActivePublicCategories();

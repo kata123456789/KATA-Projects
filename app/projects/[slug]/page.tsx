@@ -24,13 +24,13 @@ function canonicalUrl(slug: string): string | undefined {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getPublicProjectBySlug(slug);
-  if (!project) return { title: "Project not found | Zim Science Projects Archive", robots: { index: false, follow: false } };
+  if (!project) return { title: "Project not found | The Ambition Archive", robots: { index: false, follow: false } };
   const url = canonicalUrl(slug);
   const approvedCoverUrl = url && project.cover
     ? new URL(project.cover.url, url).toString()
     : undefined;
   return {
-    title: `${project.title} | Zim Science Projects Archive`,
+    title: `${project.title} | The Ambition Archive`,
     description: project.summary,
     ...(url ? { alternates: { canonical: url } } : {}),
     openGraph: {

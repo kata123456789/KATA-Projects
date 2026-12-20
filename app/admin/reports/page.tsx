@@ -7,7 +7,7 @@ import { ReportDecisionActions } from "@/components/admin/ReportDecisionActions"
 import { UnpublishAction } from "@/components/admin/UnpublishAction";
 import { AdminNav } from "@/components/admin/AdminNav";
 
-export const metadata: Metadata = { title: "Content Reports | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Content Reports | The Ambition Archive", robots: { index: false } };
 export const dynamic = "force-dynamic";
 type Props = { searchParams: Promise<{ page?: string; status?: string }> };
 export default async function ReportsPage({ searchParams }: Props) {

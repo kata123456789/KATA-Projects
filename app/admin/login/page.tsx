@@ -4,7 +4,7 @@ import { AuthForm } from "@/components/auth/AuthForm";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { safeAdminReturnPath } from "@/lib/auth/return-path";
 
-export const metadata: Metadata = { title: "Administrator Sign In | Zim Science Projects Archive", robots: { index: false } };
+export const metadata: Metadata = { title: "Administrator Sign In | The Ambition Archive", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
