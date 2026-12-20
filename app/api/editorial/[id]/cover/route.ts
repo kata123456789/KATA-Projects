@@ -1,5 +1,6 @@
 import { getAdminAccess } from "@/lib/auth/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { editorialCoverTag, publicCacheHeaders } from "@/lib/media/cdn";
 
 export const runtime = "nodejs";
 type Params = { params: Promise<{ id: string }> };
@@ -32,8 +33,10 @@ export async function GET(_request: Request, { params }: Params) {
       "Content-Type": contentType,
       "Content-Security-Policy": "sandbox",
       "X-Content-Type-Options": "nosniff",
-      // Published covers may be cached briefly; drafts never.
-      "Cache-Control": post.is_published ? "public, max-age=300" : "private, no-store",
+      // Published covers are cached by the CDN (purged by tag when the post or its
+      // cover changes); drafts never. The same URL serves a replaced cover, so the
+      // browser keeps it only briefly.
+      ...(post.is_published ? publicCacheHeaders([editorialCoverTag(id)]) : { "Cache-Control": "private, no-store" }),
     },
   });
 }

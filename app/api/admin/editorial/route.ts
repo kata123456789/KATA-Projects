@@ -2,6 +2,7 @@ import { getAdminAccess } from "@/lib/auth/admin";
 import { revalidateEditorial } from "@/lib/editorial/revalidate";
 import { isSameOriginRequest } from "@/lib/media/origin";
 import { parseEditorialInput } from "@/lib/validation/editorial";
+import { editorialCoverTag, purgeCdnTags } from "@/lib/media/cdn";
 
 const headers = { "Cache-Control": "private, no-store" };
 
@@ -40,6 +41,8 @@ export async function POST(request: Request) {
     const { error } = await access.client.from("editorial_posts").update({ ...fields, cover_alt: coverAlt }).eq("id", id);
     if (error) return failure(error.code);
   }
+  // Unpublishing (or any edit) must stop the CDN serving the old cover.
+  if (input.id !== null) await purgeCdnTags([editorialCoverTag(id)]);
   revalidateEditorial(input.kind);
   return Response.json({ ok: true, id }, { headers });
 }

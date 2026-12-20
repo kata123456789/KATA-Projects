@@ -11,8 +11,10 @@ The views in `20261021162452_public_read_queries.sql` join the project to
 `published_revision_id` and require an approved revision belonging to that
 same project. They do not look up the latest revision number. Public media is
 limited to accepted files on that approved pointer. DTO media URLs use the
-existing `/api/media/[id]` controlled response, which rechecks publication on
-each request; they never contain Storage keys or signed Storage paths. Public
+cookie-free `/api/media/public/[id]` route, which serves a file only while the
+anonymous `public_project_media` view lists it and lets Vercel's CDN cache it
+under purgeable tags (see `docs/MEDIA_STORAGE_FOUNDATION.md`); they never contain
+Storage keys or signed Storage paths. Public
 bylines come from the approved revision's `author_byline` snapshot.
 
 `20261022174719_admin_category_management.sql` keeps already published

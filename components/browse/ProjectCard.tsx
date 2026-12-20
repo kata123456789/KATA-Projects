@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { imageDeliveryProps } from "@/lib/media/public-url";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { PublicProjectCard as Project } from "@/lib/data/public";
@@ -55,7 +56,7 @@ export function ProjectCard({ project, save, eagerImage = false, showCategory = 
   return <article className="project-card" data-pending-scope>
     <Link href={href} className="project-card-cover" tabIndex={-1} aria-hidden="true">
       {project.cover && !imageFailed
-        ? <Image src={project.cover.url} alt={project.cover.alt || `Cover photo for ${project.title}`} fill sizes="(min-width: 1200px) 25vw, (min-width: 640px) 50vw, 100vw" unoptimized loading={eagerImage ? "eager" : "lazy"} className="object-cover" onError={() => setImageFailed(true)} />
+        ? <Image src={project.cover.url} alt={project.cover.alt || `Cover photo for ${project.title}`} fill sizes="(min-width: 1200px) 25vw, (min-width: 640px) 50vw, 100vw" {...imageDeliveryProps(project.cover.url)} loading={eagerImage ? "eager" : "lazy"} className="object-cover" onError={() => setImageFailed(true)} />
         : <CoverFallback title={project.title} failed={imageFailed} />}
       <LinkPending />
     </Link>

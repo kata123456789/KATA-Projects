@@ -4,6 +4,7 @@ import { revalidateEditorial } from "@/lib/editorial/revalidate";
 import { isSameOriginRequest } from "@/lib/media/origin";
 import { MediaValidationError, validateMediaFile } from "@/lib/media/validation";
 import { EDITORIAL_LIMITS, isEditorialKind } from "@/lib/validation/editorial";
+import { editorialCoverTag, purgeCdnTags } from "@/lib/media/cdn";
 
 export const runtime = "nodejs";
 const BUCKET = "editorial-media";
@@ -54,6 +55,7 @@ export async function POST(request: Request, { params }: Params) {
   }
   // Best effort: an orphaned old object stays private unless a post points at it.
   if (post.cover_image_key) await bucket.remove([post.cover_image_key]);
+  await purgeCdnTags([editorialCoverTag(post.id)]);
   revalidateEditorial(post.kind);
   return Response.json({ ok: true }, { headers });
 }
@@ -66,6 +68,7 @@ export async function DELETE(request: Request, { params }: Params) {
   const { error } = await access.client.from("editorial_posts").update({ cover_image_key: null, cover_alt: null }).eq("id", post.id);
   if (error) return Response.json({ error: "Image could not be removed. Try again." }, { status: 500, headers });
   await access.client.storage.from(BUCKET).remove([post.cover_image_key]);
+  await purgeCdnTags([editorialCoverTag(post.id)]);
   revalidateEditorial(post.kind);
   return Response.json({ ok: true }, { headers });
 }

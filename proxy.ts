@@ -23,6 +23,8 @@ function loginRedirect(request: NextRequest, loginPath: string) {
 
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  // Belt and braces with the matcher: public media must stay cookie-free.
+  if (path.startsWith("/api/media/public/")) return NextResponse.next();
   if (path === "/admin" || path === "/admin/") return NextResponse.redirect(new URL("/admin/reviews", request.url));
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
@@ -90,5 +92,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  // Public media is excluded so its responses never carry refreshed session cookies
+  // (a Set-Cookie would make them uncacheable) and CDN hits skip the proxy entirely.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/media/public/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };

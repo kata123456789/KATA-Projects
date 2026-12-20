@@ -26,7 +26,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] **Next.js security advisory.** Version 16.4.6 is installed. Re-run `npm run build` and `npm audit`, and confirm the advisory found on 16.4.2 no longer appears. Fix or formally accept the 7 moderate dev-tooling `minimatch` advisories.
 - [ ] Run a full security review: RLS, admin separation, media authorization, editorial Markdown rendering, and checks that no secret appears in the browser bundle or in `NEXT_PUBLIC_` variables.
 - [ ] Rotate the local `SUPABASE_SECRET_KEY`, which was found to be stale on 22 October. Production must use its own secret, held only in the host's secret manager.
-- [ ] Confirm the public media cache trade-off (up to 60 s of stale public media on other instances) is acceptable on the chosen host.
+- [ ] Confirm the public media cache trade-offs are acceptable: after an unpublish, a visitor's browser (or a shared proxy) may keep an image for up to 5 minutes, and if a CDN purge fails, Vercel's CDN keeps it for up to 24 h. Failed purges are logged as "CDN cache purge failed"; watch for that line in the production logs.
 
 ## 3. Production environment
 
@@ -40,7 +40,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 
 ## 4. Scale and operations (needed for many users)
 
-- [ ] **Public images bypass the CDN.** Every public image is served through `/api/media/[id]` with `Cache-Control: private, max-age=300`, so each new visitor's image requests run a server function and download from Supabase Storage. The 60 s in-memory cache (`lib/media/server.ts`) only helps the instance that filled it. Serve approved, published images with public CDN caching (or from public derivative copies) while drafts and review media stay private, and keep unpublish invalidation working.
+- [ ] **Public images on the CDN: verify on a Vercel deployment.** The code was built on 20 December (`/api/media/public/[id]`, resized widths, tag purge). To verify on a deployment: request a cover twice and confirm `x-vercel-cache: HIT` on the second request. Unpublish that project and confirm the same URL returns 404 within seconds (no stale `HIT`). Repeat for a replaced revision and for a published editorial cover. The purge cannot be tested locally.
 - [ ] **Bot and abuse protection.** Add bot protection or a server-checked CAPTCHA to signup, login, password reset and reports, in addition to the `X-Forwarded-For` check in section 2 (`app/api/projects/[slug]/reports/route.ts`).
 - [ ] **Moderation capacity.** Every submission waits for a human admin. Decide how many reviewers are needed, the target review time students are told, and how reviewers learn that the queue is growing.
 - [ ] **Load and plan limits.** Load-test the public pages, search and image delivery against the production Supabase plan's limits on database connections, storage egress and auth email, and choose plans that match expected traffic.

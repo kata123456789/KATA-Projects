@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { publicMediaUrl } from "@/lib/media/public-url";
 import { isValidProjectSlug, PUBLIC_PAGE_SIZE, type PublicProjectFilters } from "./public-input";
 
 export type PublicCategory = {
@@ -79,7 +80,7 @@ function checked<T>(data: T, error: { message: string } | null): T {
 function toMedia(row: MediaRow): PublicMedia {
   return {
     id: row.id,
-    url: `/api/media/${encodeURIComponent(row.id)}`,
+    url: publicMediaUrl(row.id),
     type: row.media_type,
     mimeType: row.mime_type,
     alt: row.alt_text,

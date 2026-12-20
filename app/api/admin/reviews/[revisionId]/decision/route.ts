@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { forgetPublicMediaCache } from "@/lib/media/server";
+import { projectMediaTag, purgeCdnTags } from "@/lib/media/cdn";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { isSameOriginRequest } from "@/lib/media/origin";
 import { isUuid } from "@/lib/validation/project-draft";
@@ -48,8 +49,12 @@ export async function POST(request: Request, { params }: Params) {
   revalidatePath("/admin/reviews");
   revalidatePath(`/admin/reviews/${revisionId}`);
   if (body.decision === "approved") {
-    // The replaced revision's media is no longer public.
+    // The replaced revision's media is no longer public: drop it from both caches.
     forgetPublicMediaCache();
+    const { data: revision } = await access.client.from("project_revisions")
+      .select("project_id").eq("id", revisionId).maybeSingle();
+    if (revision?.project_id) await purgeCdnTags([projectMediaTag(revision.project_id)]);
+    else console.error("CDN cache purge skipped: approved revision's project was not found", { revisionId });
     revalidatePath("/");
     revalidatePath("/discover");
     revalidatePath("/categories");

@@ -1,6 +1,7 @@
 import { getAdminAccess } from "@/lib/auth/admin";
 import { revalidateEditorial } from "@/lib/editorial/revalidate";
 import { isSameOriginRequest } from "@/lib/media/origin";
+import { editorialCoverTag, purgeCdnTags } from "@/lib/media/cdn";
 import { isEditorialKind } from "@/lib/validation/editorial";
 
 const headers = { "Cache-Control": "private, no-store" };
@@ -18,6 +19,7 @@ export async function DELETE(request: Request, { params }: Params) {
   if (error) return Response.json({ error: "Post could not be deleted. Try again." }, { status: 500, headers });
   if (!data) return Response.json({ error: "Post was not found." }, { status: 404, headers });
   if (data.cover_image_key) await access.client.storage.from("editorial-media").remove([data.cover_image_key]);
+  await purgeCdnTags([editorialCoverTag(id)]);
   if (isEditorialKind(data.kind)) revalidateEditorial(data.kind);
   return Response.json({ ok: true }, { headers });
 }

@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { forgetPublicMediaCache } from "@/lib/media/server";
+import { projectMediaTag, purgeCdnTags } from "@/lib/media/cdn";
 import { getAdminAccess } from "@/lib/auth/admin";
 import { isSameOriginRequest } from "@/lib/media/origin";
 import { parseAdminReason, validUuid } from "@/lib/validation/report";
@@ -21,6 +22,7 @@ export async function POST(request: Request, { params }: Params) {
   if (error?.code === "42501") return Response.json({ error: "Administrator access required." }, { status: 403, headers });
   if (error) return Response.json({ error: "Project could not be unpublished." }, { status: 500, headers });
   forgetPublicMediaCache();
+  await purgeCdnTags([projectMediaTag(id)]);
   revalidatePath("/"); revalidatePath("/discover"); revalidatePath("/categories");
   revalidatePath("/categories/[slug]", "page"); revalidatePath("/projects/[slug]", "page");
   revalidatePath("/dashboard/saved"); revalidatePath("/admin/projects"); revalidatePath("/admin/reports");

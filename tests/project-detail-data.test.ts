@@ -55,7 +55,7 @@ describe("public project detail query boundary", () => {
     expect(from.mock.calls.map(call => call[0])).toEqual(["public_project_content", "public_project_media"]);
     expect(media.eq).toHaveBeenCalledWith("revision_id", revisionId);
     expect(result?.sections.problemStatement).toBe("Approved problem");
-    expect(result?.cover?.url).toBe("/api/media/22222222-2222-4222-8222-222222222222");
+    expect(result?.cover?.url).toBe("/api/media/public/22222222-2222-4222-8222-222222222222");
     expect(JSON.stringify(result)).not.toContain("storage_key");
   });
 
@@ -80,6 +80,6 @@ describe("public project detail query boundary", () => {
     const result = await getPublicProjectBySlug("no-cover-fixture");
     expect(result?.cover).toBeNull();
     expect(result?.media).toHaveLength(1);
-    expect(result?.media[0].url).toBe("/api/media/22222222-2222-4222-8222-222222222222");
+    expect(result?.media[0].url).toBe("/api/media/public/22222222-2222-4222-8222-222222222222");
   });
 });

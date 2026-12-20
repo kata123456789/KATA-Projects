@@ -16,6 +16,20 @@ The designated disposable Supabase project had zero users, projects, media recor
 
 References: [Supabase Storage access control](https://supabase.com/docs/guides/storage/security/access-control), [Supabase signed URLs](https://supabase.com/docs/reference/javascript/file-buckets-createsignedurl), [Next.js Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers).
 
+## Public media on the CDN (20 December 2026)
+
+Public pages load approved media from `GET /api/media/public/[id]`, not from `/api/media/[id]`.
+
+- **Visibility:** the route reads the `public_project_media` view with an anonymous, cookie-free Supabase client, which is the same rule the public pages use. Only then does it download the object with the service client. Anything else gets a 404 with `no-store`, so a file approved later is never stuck behind a cached 404.
+- **No cookies:** `proxy.ts` does not run on this path (matcher exclusion plus an early return), so responses never carry a refreshed session `Set-Cookie`, and nothing in the route depends on who is asking. One cached copy is therefore correct for every visitor.
+- **Sizes:** `?w=` accepts only 384, 640, 960, 1280 or 1920. Any other query string gets a 400, so the cache cannot be split. Sharp scales the image down (never up) to WebP at quality 80. With no `w`, the route returns the original bytes, used for "open image" links, share previews and PDFs. PDFs cannot be resized.
+- **Caching:** `Vercel-CDN-Cache-Control: max-age=86400` for the CDN; `Cache-Control: public, max-age=300` for browsers; `Vercel-Cache-Tag: zsa-media-{id},zsa-project-media-{projectId}`.
+- **Invalidation:** after a successful unpublish or approval, `purgeCdnTags` (`lib/media/cdn.ts`) hard-deletes `zsa-project-media-{projectId}` with `dangerouslyDeleteByTag`. A soft invalidate would serve the stale file once more. A failed purge is retried once, then logged; the 24 h CDN max-age caps the exposure. Browsers and any shared proxies may keep a file for up to 5 minutes after it stops being public; purges cannot reach them. Category changes do not purge: deactivating a category does not hide its published projects.
+- **Editorial covers:** `/api/editorial/[id]/cover` uses the same headers for published posts, tagged `zsa-editorial-cover-{postId}`. Every admin edit, cover change or delete of an existing post purges that tag, because the cover URL stays the same when the image is replaced.
+- **Outside Vercel**, the tag headers are ignored and the purge calls do nothing.
+
+The private `/api/media/[id]` route below is unchanged and still serves drafts, the editor, owner previews and admin review.
+
 ## Public media cache (owner decision, 9 December 2026)
 
 `downloadAuthorizedMedia` keeps an in-process cache of **public** media only (approved, currently published revisions): 60-second TTL, 64 MB total, items over 8 MB are skipped, least-recently-used eviction. Drafts, submitted, and review files are never cached. A cache hit skips the authorization read and the storage download (~10 ms instead of ~0.8 s locally). The unpublish, review-approval, and category routes call `forgetPublicMediaCache()` after a successful change, so the instance that handles the change stops serving the old media at once. **Accepted trade-off:** another server instance can keep serving media that has just stopped being public for up to 60 seconds. This matches the existing 60-second signed-URL window and the viewer's own `private, max-age=300` browser cache. Lower `PUBLIC_MEDIA_CACHE_TTL_MS` in `lib/media/server.ts` to shrink the window.

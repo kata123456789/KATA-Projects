@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("@vercel/functions", () => ({ dangerouslyDeleteByTag: vi.fn(async () => undefined) }));
 vi.mock("@/lib/auth/admin", () => ({ getAdminAccess: vi.fn() }));
 vi.mock("@/lib/data/admin-review-detail", () => ({ getAdminReviewDetail: vi.fn() }));
 vi.mock("@/components/projects/ProjectDetail", () => ({ ProjectDetail: ({ project, privatePreview }: { project: { title: string }; privatePreview: boolean }) =>
@@ -19,6 +20,7 @@ import { getAdminReviewDetail } from "@/lib/data/admin-review-detail";
 import { revalidatePath } from "next/cache";
 import ReviewDetailPage from "../app/admin/reviews/[revisionId]/page";
 import { POST } from "../app/api/admin/reviews/[revisionId]/decision/route";
+import { dangerouslyDeleteByTag } from "@vercel/functions";
 
 const revisionId = "11111111-1111-4111-8111-111111111111";
 const accessMock = vi.mocked(getAdminAccess);
@@ -31,7 +33,10 @@ function request(body: unknown) {
 }
 function adminClient(code?: string) {
   const rpc = vi.fn().mockResolvedValue({ error: code ? { code } : null });
-  return { client: { rpc } as never, rpc };
+  const revisionQuery = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn(async () => ({ data: { project_id: "project-1" }, error: null })) };
+  revisionQuery.select.mockReturnValue(revisionQuery); revisionQuery.eq.mockReturnValue(revisionQuery);
+  const from = vi.fn(() => revisionQuery);
+  return { client: { rpc, from } as never, rpc, from };
 }
 const params = { params: Promise.resolve({ revisionId }) };
 
@@ -97,5 +102,7 @@ describe("admin review detail and endpoint", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/discover");
     expect(revalidatePath).toHaveBeenCalledWith("/categories/[slug]", "page");
     expect(revalidatePath).toHaveBeenCalledWith("/admin/reviews");
+    // The replaced revision's images are purged from the CDN by project tag.
+    expect(dangerouslyDeleteByTag).toHaveBeenCalledWith(["zsa-project-media-project-1"]);
   });
 });

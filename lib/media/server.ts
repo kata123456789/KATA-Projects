@@ -33,7 +33,7 @@ function safeMedia(media: MediaRecord): SafeMediaRecord {
   return safe;
 }
 
-function mediaAdminClient(): SupabaseClient {
+export function mediaAdminClient(): SupabaseClient {
   const secret = process.env.SUPABASE_SECRET_KEY;
   if (!secret) throw new Error("Private media storage is not configured.");
   return createClient(getSupabasePublicConfig().url, secret, {
