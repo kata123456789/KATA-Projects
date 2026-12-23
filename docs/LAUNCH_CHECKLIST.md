@@ -13,7 +13,8 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] **TODO(owner/legal):** Review the final terms, including any governing-law and dispute clauses the owner chooses. Do not publish a guessed jurisdiction or address.
 - [ ] Replace the draft Privacy and Terms with the approved text. Remove the draft-only `noindex` from `app/privacy/page.tsx` and `app/terms/page.tsx`, then check every policy, footer and menu link.
 - [ ] **TODO(owner):** Decide whether Newsletter and Contact us ship at launch (approved in principle, not built). If they ship: build them with a subscriber table, an admin inbox, rate limiting and policy coverage. If not: make sure no UI links to them.
-- [ ] **TODO(owner):** Decide on Google sign-in and Help Centre (currently undecided). If they are out of scope, confirm the UI has no dead links to them.
+- [x] **Google sign-in approved (owner decision, 24 December 2026)** for students. Static Help and FAQ is built; a fuller Help Centre is not in scope.
+- [ ] **If Google sign-in ships at launch:** create a production Google OAuth client, enable the Google provider in the production Supabase project, publish the OAuth consent screen (app name The Ambition Archive, privacy and terms links), set `GOOGLE_SIGN_IN_ENABLED=true` in production and redeploy, then test new-account, existing-email linking, cancel and admin-refusal flows (see `docs/AUTH_SETUP.md`). Privacy text must name Google as a sign-in provider.
 
 ## 2. Security and safety blockers
 
@@ -38,6 +39,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] Configure Supabase Auth: set the Site URL, add `APP_URL/auth/callback**` to the redirect allow list, enable email/password, and choose the Confirm email setting.
 - [ ] Configure reliable SMTP and the Confirm signup and Reset password email templates (`docs/AUTH_SETUP.md`). Test delivery to a real mailbox. Supabase's built-in mailer is heavily rate-limited, so signup confirmation and password reset will fail at real volume without a proper SMTP provider.
 - [ ] Set up error monitoring/logging and database backups, and write a restore procedure. As of 9 December the code has no error-tracking, analytics or logging integration.
+- [ ] **Analytics (deferred, owner decision 23 December 2026).** PostHog is not set up yet. When added, start cookieless (no cookies/localStorage, no autocapture, no session replay, no `identify()` on student accounts) and update `/privacy`; consent-based tracking needs legal review first.
 
 ## 4. Scale and operations (needed for many users)
 
@@ -50,6 +52,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 
 - [ ] **Demo batch 1:** six projects from `scripts/demo-projects.json` (`demo-` slugs, "Demo:" titles, covers from `demo pics/`). There is **no removal script yet**; write and run one, then delete their Storage objects.
 - [ ] **Demo batch 2 (added 9 December):** 40 projects. Run `npx supabase db query --linked -f scripts/demo-batch2-remove.sql`, then `node --env-file=.env.local scripts/demo-batch2.mjs --remove-images`.
+- [ ] **Demo content refresh (23 December):** all published demo projects (46 minus the unpublished `demo-smart-composting-system`) now publish an approved revision 2 with realistic *invented* sample text and Unsplash photos (`scripts/demo-refresh.mjs`, `scripts/demo-content/manifest.json`). Unpublish them with the batch-1/batch-2 removal SQL, then run `node --env-file=.env.local scripts/demo-refresh.mjs --remove-images`. The figures in these texts are not real research and the text no longer says so inline; the "Demo:" title and "Archive Demo · Sample project" byline are the only markers.
 - [ ] **Demo opportunities and blog posts:** 36 items. Run `npx supabase db query --linked -f scripts/editorial-demo-remove.sql`, then `node --env-file=.env.local scripts/editorial-demo.mjs --remove-images`. Confirm `/opportunities` and `/blog` show their empty states. If any blog guide is worth keeping, an admin rewrites it as a real post first, without the "Demo:" label.
 - [ ] Delete the disposable test student account(s), the demo accounts `demo.student@zsa-test.invalid` and `demo.admin@zsa-test.invalid` (created 13 December; credentials in ignored `.env.demo-accounts.local`), and any test reports, reviews or bookmarks.
 - [ ] Remove placeholder copy taken from the `Design Screens/` mockups from shipped pages.

@@ -4,6 +4,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeReturnPath } from "@/lib/auth/return-path";
+import { googleSignInEnabled, LOGIN_ERROR_MESSAGES } from "@/lib/auth/google";
+import { admitStudentSession } from "@/lib/auth/student-gate";
 
 export type AuthFormState = { error?: string; success?: string; field?: "email" | "password" | "confirmPassword"; adminPortal?: boolean };
 
@@ -61,17 +63,36 @@ export async function logIn(_previous: AuthFormState, form: FormData): Promise<A
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { error: "Could not log in. Check your details or confirm your email, then try again." };
-  const { data: profile } = await supabase.from("profiles").select("role,account_status").eq("id", data.user.id).maybeSingle();
-  if (profile?.account_status !== "active") {
-    await supabase.auth.signOut();
-    return { error: "This account is unavailable. Contact the archive team if you need help." };
-  }
   // Administrators never hold a student session; they use the separate admin portal.
-  if (profile.role === "admin") {
-    await supabase.auth.signOut({ scope: "local" });
-    return { error: "Administrator accounts sign in through the admin portal.", adminPortal: true };
-  }
+  const refusal = await admitStudentSession(supabase, data.user.id);
+  if (refusal) return { error: LOGIN_ERROR_MESSAGES[refusal], adminPortal: refusal === "admin" || undefined };
   redirect(safeReturnPath(form.get("next")));
+}
+
+/**
+ * Starts Google OAuth (PKCE). The code verifier is stored in the student cookie
+ * jar; /auth/callback exchanges the code and applies the same student gate.
+ */
+export async function signInWithGoogle(form: FormData) {
+  const next = safeReturnPath(form.get("next"));
+  let providerUrl: string | null = null;
+  if (googleSignInEnabled()) {
+    try {
+      const origin = await siteOrigin();
+      const supabase = await createSupabaseServerClient();
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${origin}/auth/callback?flow=oauth&next=${encodeURIComponent(next)}`,
+          queryParams: { prompt: "select_account" },
+        },
+      });
+      if (!error && data.url) providerUrl = data.url;
+    } catch {
+      // Fall through to the generic Google error on /login.
+    }
+  }
+  redirect(providerUrl ?? `/login?error=google&next=${encodeURIComponent(next)}`);
 }
 
 export async function requestPasswordReset(_previous: AuthFormState, form: FormData): Promise<AuthFormState> {

@@ -1193,9 +1193,26 @@ h1, h2, h3 { font-family: inherit; }
 .auth-form input:not([type="hidden"]) { min-height: 52px; border: 1px solid #d9d9d9; border-radius: 4px; background: var(--background); font-size: 17px; }
 .auth-form input:not([type="hidden"]):focus { border-color: var(--foreground); }
 .auth-submit { min-height: 52px; border-radius: 4px; font-size: 17px; }
-.auth-panel { display: none; align-items: center; justify-content: center; background: var(--brand); color: #fff; }
-.auth-panel p { font-family: var(--font-script), "Segoe Script", "Bradley Hand", cursive; font-size: clamp(36px, 3.4vw, 50px); line-height: 1.25; text-align: center; transform: rotate(-2deg); }
-@media (min-width: 900px) { .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); } .auth-panel { display: flex; } }
+.auth-google { display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 12px; border: 1px solid #d9d9d9; border-radius: 4px; background: var(--background); color: var(--foreground); font-size: 17px; font-weight: 500; }
+.auth-google:hover { background: var(--surface-subtle); }
+.auth-google:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.auth-google:disabled { opacity: .7; }
+.auth-divider { display: flex; align-items: center; gap: 14px; margin: 24px 0; color: var(--muted-foreground); font-size: 14px; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #e5e5e5; }
+.auth-divider + .auth-form { margin-top: 0; }
+.auth-panel { position: relative; display: none; overflow: hidden; align-items: center; justify-content: center; margin: 12px; border-radius: 20px; background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--brand) 82%, #fff) 0%, var(--brand) 55%, color-mix(in srgb, var(--brand) 80%, #000) 100%); color: #fff; isolation: isolate; }
+.auth-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent); }
+.auth-panel-script { position: relative; z-index: 1; font-family: var(--font-script), "Segoe Script", "Bradley Hand", cursive; font-size: clamp(36px, 3.4vw, 50px); line-height: 1.25; text-align: center; transform: rotate(-2deg); }
+.auth-panel-art { position: absolute; height: auto; pointer-events: none; filter: drop-shadow(0 24px 40px rgba(0,0,0,.25)); }
+.auth-panel-earth { top: -18px; left: -18px; width: clamp(150px, 17vw, 260px); }
+.auth-panel-satellite { right: -14px; bottom: 14%; width: clamp(110px, 13vw, 200px); transform: rotate(8deg); }
+.auth-panel-caption { position: absolute; right: 0; bottom: 28px; left: 0; color: rgba(255,255,255,.72); font-size: 14px; letter-spacing: .01em; text-align: center; }
+@media (min-width: 900px) { .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); } .auth-panel { display: flex; } }
+@media (prefers-reduced-motion: no-preference) {
+  .auth-panel-earth { animation: motion-float 7s ease-in-out infinite; }
+  .auth-panel-satellite { animation: auth-satellite-float 8s ease-in-out .6s infinite; }
+}
+@keyframes auth-satellite-float { 50% { transform: rotate(5deg) translateY(-10px); } }
 
 /* Admin. */
 .admin-reviews-page h1, .admin-denied h1, .admin-categories-page h1 { font-size: clamp(30px, 3vw, 36px); font-weight: 700; letter-spacing: -.035em; }

@@ -6,7 +6,7 @@ The app uses Supabase email/password Auth with cookie sessions refreshed by Next
 
 In Supabase **Authentication → URL Configuration**, set the Site URL to the app origin and allow `APP_URL/auth/callback**` for both local development and each deployment origin. Enable email/password signups in **Authentication → Providers → Email**. If **Confirm email** is enabled, keep it enabled; the app handles a confirmed session without extra onboarding fields. Configure reliable SMTP for real delivery before release. Admins must be promoted only through a privileged process; the `auth.users` trigger inserts a `profiles` row with default `student`, and RLS prevents self-promotion.
 
-For server-side email links with PKCE, configure the **Confirm signup** template link as:
+Ready-made branded templates for both emails are in `docs/email-templates/`. For server-side email links with PKCE, configure the **Confirm signup** template link as:
 
 ```html
 <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">Confirm email</a>
@@ -35,3 +35,23 @@ Administrators and students use separate sign-in pages, sessions and interfaces:
 - Migration `20261130090000_student_only_writes.sql` makes project, revision, and bookmark writes require an active `student` profile, so an admin token cannot act as a student through the Data API. Run `tests/admin-separation-permissions.sql` against a disposable database after applying it.
 - Administrators reset a forgotten password through the shared `/forgot-password` flow, then sign in again at `/admin/login`.
 - Promotion to admin remains a privileged manual process; there is no admin signup.
+
+## Google sign-in for students (24 December 2026)
+
+Owner-approved. Students can choose **Continue with Google** on `/login` or **Sign up with Google** on `/signup`. Administrators still sign in only with email and password at `/admin/login`; there is no Google button there.
+
+**How it works.** The `signInWithGoogle` server action (`app/actions/auth.ts`) starts Supabase OAuth with PKCE; the code verifier is kept in the student cookie jar. Google returns to Supabase, which redirects to `APP_URL/auth/callback?flow=oauth&next=…`. The callback exchanges the code, then runs `admitStudentSession` (`lib/auth/student-gate.ts`), the same gate the password login uses: inactive accounts are signed out, admin accounts are signed out of the student cookie (local scope) and sent back to `/login` with a link to the admin portal. Cancelled or failed attempts return to `/login` with a generic message. New Google users get a `student` profile from the existing `auth.users` trigger; Google metadata never sets a role. If a Google email matches an existing confirmed email/password account, Supabase links the identity to that account.
+
+A Google-only student has no archive password. Settings asks for the current password, so they use **Forgot password** with the same address to set one. Their display name starts empty, as for email signups.
+
+**Setup (per Supabase project):**
+
+1. In Google Cloud Console → **APIs & Services → OAuth consent screen**, configure an External app named *The Ambition Archive*, with the privacy and terms URLs and scopes `openid`, `email`, `profile`. Publish it before launch (testing mode limits sign-in to listed test users).
+2. **Credentials → Create OAuth client ID → Web application.** Authorized JavaScript origins: each app origin (e.g. `http://localhost:3000`, the production origin). Authorized redirect URI: the Supabase callback shown in step 3, `https://<project-ref>.supabase.co/auth/v1/callback`.
+3. In Supabase → **Authentication → Sign In / Providers → Google**, enable the provider and paste the client ID and secret. The secret lives only in Supabase (and, for the local CLI stack, in an ignored env file as `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`); never in this repository or a `NEXT_PUBLIC_` variable.
+4. Keep `APP_URL/auth/callback**` in **URL Configuration → Redirect URLs** (already required for email links).
+5. Set `GOOGLE_SIGN_IN_ENABLED=true` in the app environment (`.env.local`, Vercel project settings) and restart or redeploy. While it is unset or `false`, the button is hidden and the action refuses to start OAuth.
+
+For the local Supabase CLI stack, export `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, set `enabled = true` under `[auth.external.google]` in `supabase/config.toml`, add `http://127.0.0.1:54321/auth/v1/callback` as a redirect URI on the Google client, and restart Supabase.
+
+**Verify** with a disposable Google account: new signup lands on `/dashboard` as a student; `next` is preserved (e.g. from a Save project prompt); cancelling on Google's screen returns to `/login` with the error; signing in with Google using an admin account's email is refused with the admin-portal link; a suspended account is refused.

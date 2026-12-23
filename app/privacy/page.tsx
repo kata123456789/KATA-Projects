@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { googleSignInEnabled } from "@/lib/auth/google";
 
 export const metadata: Metadata = {
   title: "Privacy draft | The Ambition Archive",
@@ -17,7 +18,7 @@ export default function PrivacyPage() {
     </header>
     <section className="info-section" aria-labelledby="privacy-account">
       <h2 id="privacy-account">Account and project information</h2>
-      <p>Accounts use an email address and password for sign-in. A display name is optional. The archive stores drafts, submitted research, uploaded media, review decisions and saved-project choices to provide those features. A chosen author byline appears with an approved published project; changing a profile name does not rewrite an older approved byline.</p>
+      <p>Accounts use an email address and password for sign-in.{googleSignInEnabled() && " A student can instead sign in with Google; Google then shares the account’s email address, name and profile picture with the archive’s authentication provider, and the archive does not receive the Google password."} A display name is optional. The archive stores drafts, submitted research, uploaded media, review decisions and saved-project choices to provide those features. A chosen author byline appears with an approved published project; changing a profile name does not rewrite an older approved byline.</p>
     </section>
     <section className="info-section" aria-labelledby="privacy-public">
       <h2 id="privacy-public">What becomes public</h2>

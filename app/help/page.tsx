@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { googleSignInEnabled } from "@/lib/auth/google";
 
 export const metadata: Metadata = {
   title: "Help and FAQ | The Ambition Archive",
@@ -13,7 +14,7 @@ type Group = { id: string; title: string; questions: Question[] };
 /** Answers describe the archive as it actually behaves; keep them in step with the editor, review and media rules. */
 const groups: Group[] = [
   { id: "help-publishing", title: "Publishing a project", questions: [
-    { q: "Who can publish a project?", a: <p>Any student with an account can create a project. Sign up with your email address and a password, then choose <strong>Publish</strong> in the header. Read the <Link href="/guidelines">submission guidelines</Link> before you begin.</p> },
+    { q: "Who can publish a project?", a: <p>Any student with an account can create a project. {googleSignInEnabled() ? "Sign up with your Google account, or with your email address and a password," : "Sign up with your email address and a password,"} then choose <strong>Publish</strong> in the header. Read the <Link href="/guidelines">submission guidelines</Link> before you begin.</p> },
     { q: "What do I need before I start?", a: <>
       <p>The editor has four steps: Overview, Research, Media and Review. It helps to have these ready:</p>
       <ul>
@@ -54,7 +55,7 @@ const groups: Group[] = [
   ] },
   { id: "help-account", title: "Your account", questions: [
     { q: "I forgot my password.", a: <p>Use <Link href="/forgot-password">Forgot password</Link> on the login page. We will email you a link to choose a new one.</p> },
-    { q: "How do I change my display name or password?", a: <p>Open <strong>Settings</strong> from your account menu. Changing your display name does not change the byline on versions that were already approved.</p> },
+    { q: "How do I change my display name or password?", a: <p>Open <strong>Settings</strong> from your account menu. Changing your display name does not change the byline on versions that were already approved.{googleSignInEnabled() && " If you signed up with Google you have no archive password yet; use Forgot password with the same email address to set one."}</p> },
   ] },
 ];
 
