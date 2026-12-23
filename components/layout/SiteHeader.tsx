@@ -14,6 +14,7 @@ const infoLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/guidelines", label: "Guidelines" },
+  { href: "/help", label: "Help" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ] as const;

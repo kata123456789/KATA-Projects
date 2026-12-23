@@ -166,6 +166,7 @@ export function AccountMenu({ account }: { account: ViewerAccount }) {
           <MenuLink href="/opportunities" current={isUnder(pathname, "/opportunities")}>Opportunities</MenuLink>
           <MenuLink href="/blog" current={isUnder(pathname, "/blog")}>Blog</MenuLink>
           <MenuLink href="/guidelines" current={pathname === "/guidelines"}>Submission guidelines</MenuLink>
+          <MenuLink href="/help" current={pathname === "/help"}>Help and FAQ</MenuLink>
           <MenuLink href="/about" current={pathname === "/about"}>About</MenuLink>
         </div>
         {/* Not closed on click: unmounting the form would cancel its submission. */}

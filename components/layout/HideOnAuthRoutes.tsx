@@ -22,7 +22,7 @@ export function HideOnAuthRoutes({ children }: { children: ReactNode }) {
  * the categories directory, blog, opportunities) but never the browsing product (Discover, a
  * category's project grid, project pages), the student workspace, auth pages or the admin portal.
  */
-const FOOTER_PAGES = ["/", "/about", "/guidelines", "/privacy", "/terms", "/categories", "/blog", "/opportunities"] as const;
+const FOOTER_PAGES = ["/", "/about", "/guidelines", "/help","/privacy", "/terms", "/categories", "/blog", "/opportunities"] as const;
 const FOOTER_SECTIONS = ["/blog/", "/opportunities/"] as const;
 
 export function showsSiteFooter(pathname: string) {
