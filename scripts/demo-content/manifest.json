@@ -1,0 +1,1176 @@
+[
+ {
+  "slug": "demo-seed-germination-salinity",
+  "title": "Demo: Salt Levels and Bean Seed Germination",
+  "category": "plant-sciences",
+  "year": 2026,
+  "summary": "Sugar-bean seeds were germinated on paper towel moistened with salt solutions from 0 to 8 g/L to find the concentration at which germination and early root growth begin to fail, with relevance to irrigation water in dry areas.",
+  "problem": "Boreholes and shallow wells in parts of Matabeleland and the Lowveld yield water that carries dissolved salts. Farmers and gardeners often water seedbeds with it without knowing whether the salt will stop seeds from establishing. This project asks how much salt a bean seed can tolerate before germination is affected.",
+  "objectives": "1) Measure the percentage of seeds that germinate at five salt concentrations (0, 1, 2, 4 and 8 g/L). 2) Compare mean root length after seven days. 3) Identify the lowest concentration at which a clear reduction appears.",
+  "methodology": "Five sets of three Petri dishes were lined with paper towel and given 10 sugar-bean seeds each (150 seeds in total). Each set was moistened with 10 mL of table-salt solution at one of the five concentrations, topped up with 2 mL daily. Dishes were kept together in a shaded room at 24–27 °C. A seed counted as germinated once the root was at least 2 mm long. Germination was recorded daily and root length measured with a ruler on day 7. The experiment was repeated once, giving two independent runs.",
+  "results": "Germination after seven days averaged 93% at 0 g/L, 90% at 1 g/L, 83% at 2 g/L, 57% at 4 g/L and 17% at 8 g/L. Mean root length fell more sharply: 41 mm, 36 mm, 24 mm, 9 mm and 2 mm respectively. Germination at 4 g/L was also delayed by about two days compared with the control. Results from the two runs agreed within eight percentage points in every group.",
+  "conclusion": "Light salinity (up to 2 g/L) had a small effect on sugar beans, but 4 g/L cut germination by more than a third and 8 g/L almost prevented it. Root growth was the more sensitive measure. Because only one variety and one temperature were tested, the thresholds should be treated as a guide; a conductivity meter and a second variety would make the comparison stronger.",
+  "tags": [
+   "germination",
+   "salinity",
+   "beans"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1712342109846-a8fcb1c883ba",
+    "alt": "A small green seedling emerging from dark soil"
+   }
+  ]
+ },
+ {
+  "slug": "demo-yeast-respiration-temperature",
+  "title": "Demo: Temperature and Yeast Respiration",
+  "category": "chemistry",
+  "year": 2026,
+  "summary": "Gas production by baker's yeast in sugar solution was measured at four water-bath temperatures to find which temperature gives the fastest fermentation and where the yeast begins to be damaged.",
+  "problem": "Bakers and home brewers know that dough rises faster in a warm kitchen, but too much heat kills yeast. This project looks for the temperature range in which yeast produces carbon dioxide fastest.",
+  "objectives": "Measure carbon dioxide produced by yeast at about 20, 30, 40 and 55 °C, calculate a rate for each temperature, and identify the optimum among those tested.",
+  "methodology": "Four identical 500 mL bottles each held 200 mL of warm water, 10 g of sugar and 5 g of dried yeast. Each was sealed with a balloon and placed in a water bath held within 1 °C of its target temperature. The balloon circumference was measured every five minutes for 40 minutes and converted to an approximate volume by treating the balloon as a sphere. Each temperature was run three times with fresh yeast.",
+  "results": "Mean gas volume after 40 minutes was 85 mL at 20 °C, 410 mL at 30 °C, 640 mL at 40 °C and 35 mL at 55 °C. At 40 °C the balloons began inflating within four minutes, while at 20 °C the first visible expansion took about 15 minutes. At 55 °C the bottles produced a little gas in the first ten minutes and then stopped.",
+  "conclusion": "Fermentation rate rose with temperature up to 40 °C, the highest value that still kept the yeast active, and fell sharply at 55 °C, consistent with enzyme damage. Estimating volume from balloon circumference is crude; a gas syringe or an inverted measuring cylinder would give better data. Testing 35 °C and 45 °C would locate the optimum more precisely.",
+  "tags": [
+   "yeast",
+   "respiration",
+   "enzymes"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1737719336912-85a372a9a00d",
+    "alt": "A wooden spoon in a jar of fermenting liquid"
+   },
+   {
+    "unsplash": "photo-1583396216852-1e1d61137170",
+    "alt": "A glass jar of amber liquid showing fermentation sediment"
+   }
+  ]
+ },
+ {
+  "slug": "demo-hand-washing-bacteria",
+  "title": "Demo: Comparing Hand-Washing Methods",
+  "category": "biomedical-sciences",
+  "year": 2026,
+  "summary": "Bacterial growth on nutrient agar plates was compared after volunteers rinsed with water, washed with soap for 20 seconds, or used wood-ash and water, to test how much each method reduces bacteria on fingertips.",
+  "problem": "In homes and schools without running water, people often rinse their hands briefly or use ash instead of soap. It is not obvious how much difference the method makes, which matters for public-health messages in schools.",
+  "objectives": "Compare the number of bacterial colonies grown from fingertips before and after four hand-washing methods, and rank the methods by percentage reduction.",
+  "methodology": "Twelve volunteers aged 15 to 17 pressed the fingertips of one hand onto a sealed agar plate before washing, then washed using one of four methods (no wash, water rinse for 5 seconds, soap and water for 20 seconds, wood ash and water for 20 seconds) and pressed a second plate. Each volunteer tested every method on different days. Plates were incubated at room temperature (about 28 °C) for 48 hours and sealed and discarded unopened afterwards. Colonies were counted from photographs by two people.",
+  "results": "The median reduction in colony count was 4% for no wash, 38% for a water rinse, 82% for soap and water, and 71% for ash and water. Counts before washing varied widely between people, from 14 to 96 colonies per plate. The two counters agreed within 10% on 41 of the 48 plates.",
+  "conclusion": "Twenty seconds of washing with soap removed the most bacteria, but ash and water performed nearly as well, which is useful where soap is scarce. A quick water rinse gave only partial benefit. Plates show only bacteria that grow on agar at room temperature, so the results are comparative and do not measure disease risk.",
+  "tags": [
+   "hygiene",
+   "bacteria",
+   "public health"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1584744646898-40ff0404e767",
+    "alt": "Hands being washed under running water at a sink"
+   }
+  ]
+ },
+ {
+  "slug": "demo-leaf-stomata-survey",
+  "title": "Demo: Stomata Density on Local Tree Leaves",
+  "category": "plant-sciences",
+  "year": 2026,
+  "summary": "Leaf impressions were taken from five common tree species on a school campus and stomata were counted under a microscope to compare density between species and between sun and shade leaves.",
+  "problem": "Stomata control gas exchange and water loss, and their density is thought to reflect how a plant copes with sunlight and dry conditions. Few school projects compare real campus trees, so this survey looks at what the local species show.",
+  "objectives": "Count stomata per square millimetre on five species, and compare leaves from the sunny and shaded sides of the same tree.",
+  "methodology": "Clear nail varnish was painted on the underside of mature leaves, allowed to dry for ten minutes, peeled off with clear tape and mounted on a slide. Five leaves were sampled from each species, and for three species both sun and shade leaves were taken. Stomata were counted in three fields of view per slide at 400x magnification, using a stage micrometer to calibrate the field area (0.2 mm²).",
+  "results": "Mean stomatal density ranged from 118 per mm² in jacaranda to 296 per mm² in gum (eucalyptus). Sun leaves had higher density than shade leaves in all three species tested, by 14% to 31%. Variation between fields on the same leaf was about ±12%.",
+  "conclusion": "Species differed more than sun and shade leaves, but the sun–shade pattern was consistent. Five leaves per species is a small sample and leaf age was only roughly matched, so the species ranking should be confirmed with more trees and a count of the stomatal pore size.",
+  "tags": [
+   "stomata",
+   "microscopy",
+   "trees"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1544038232-d9f8f06921d3",
+    "alt": "Close-up of the veins of a green leaf"
+   },
+   {
+    "unsplash": "photo-1637346162074-af1391419f4f",
+    "alt": "Leaf veins photographed in strong light"
+   },
+   {
+    "unsplash": "photo-1714844437236-de8ef1c7286f",
+    "alt": "Stained plant tissue seen through a microscope"
+   }
+  ]
+ },
+ {
+  "slug": "demo-pond-water-microorganisms",
+  "title": "Demo: Microorganisms in Pond Water Samples",
+  "category": "environmental-science",
+  "year": 2026,
+  "summary": "Water from a shaded edge and an open sunny area of the same pond was examined under a microscope to compare the variety and abundance of algae and protozoa.",
+  "problem": "Ponds look uniform from the bank, but conditions such as light and shelter vary within a few metres. This project explores whether the microscopic community differs between a shaded and a sunny part of one pond.",
+  "objectives": "Identify the main groups of microorganisms in each sample, count individuals per drop, and compare diversity between the two sites.",
+  "methodology": "On one morning, 250 mL samples were collected in clean jars from the shaded edge and the open centre-side of a farm pond. Within three hours, five separate drops from each sample were examined under 100x and 400x magnification. Organisms were grouped (green algae, diatoms, filamentous algae, ciliates, rotifers and others) using an identification chart and counted in a fixed number of fields.",
+  "results": "The sunny sample averaged 46 organisms per drop, mostly green algae and diatoms, with four groups recorded. The shaded sample averaged 21 per drop but contained six groups, including ciliates and a rotifer. Filamentous algae were found only in the sunny sample.",
+  "conclusion": "The sunny site had more organisms overall, while the shaded site had greater variety. A single day and a single pond cannot show a general rule, and identification at school-microscope magnification is limited to broad groups, but the contrast suggests light is one factor shaping pond communities.",
+  "tags": [
+   "microscopy",
+   "ecology",
+   "water"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1639772823907-a716be4bdecc",
+    "alt": "A microscope with several objective lenses ready for use"
+   }
+  ]
+ },
+ {
+  "slug": "demo-natural-ph-indicator",
+  "title": "Demo: Red Cabbage as a Natural pH Indicator",
+  "category": "chemistry",
+  "year": 2026,
+  "summary": "An extract of red cabbage was tested against household acids and bases of known pH to see whether its colour changes can be used to estimate acidity.",
+  "problem": "Commercial indicator paper is not always available in school laboratories. Red cabbage contains anthocyanin pigments that change colour with pH, so it may offer a low-cost alternative.",
+  "objectives": "Prepare a red cabbage extract, record its colour across a range of solutions, and build a colour chart that can be used to estimate the pH of an unknown sample.",
+  "methodology": "Chopped red cabbage (100 g) was steeped in 300 mL of hot water for 15 minutes and filtered. Five drops of extract were added to 10 mL of each test liquid: vinegar, lemon juice, soda water, tap water, baking-soda solution, soapy water and diluted bleach. A pH meter was used to give a reference pH for each liquid. Colours were photographed against a white card in daylight and then matched to the chart by two classmates who had not seen the pH values.",
+  "results": "The extract was red at pH 2–3 (vinegar, lemon), pink-purple at pH 4–5 (soda water), violet at pH 6–7 (tap water), blue-green at pH 8–9 (baking soda) and yellow-green at pH 11–12 (soapy water, diluted bleach). Classmates placed 9 of 12 unknown samples within one pH unit of the meter reading.",
+  "conclusion": "The extract produced a clear and repeatable colour sequence and could rank solutions as acidic, neutral or basic, though it was less precise than a meter around pH 6–8 where colours are similar. The extract also faded after two days, so it should be made fresh.",
+  "tags": [
+   "pH",
+   "indicators",
+   "acids and bases"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1782320400061-fbbf7a6098f4",
+    "alt": "A rack of test tubes filled with brightly coloured solutions"
+   },
+   {
+    "unsplash": "photo-1765737046823-f33d0917a7e1",
+    "alt": "Close-up of a pink ornamental cabbage with water droplets"
+   }
+  ]
+ },
+ {
+  "slug": "demo-vitamin-c-juice-storage",
+  "title": "Demo: Vitamin C in Stored Fruit Juice",
+  "category": "chemistry",
+  "year": 2026,
+  "summary": "Iodine titration was used to track vitamin C loss in freshly squeezed orange juice stored in the fridge, at room temperature and in sunlight over four days.",
+  "problem": "Many households squeeze juice in bulk and keep it for days, but vitamin C breaks down on exposure to air, light and warmth. How much is lost under common storage conditions?",
+  "objectives": "Estimate the vitamin C content of orange juice on days 0, 2 and 4 under three storage conditions and compare the rate of loss.",
+  "methodology": "Freshly squeezed and strained orange juice was divided into three covered glass jars: fridge (about 6 °C), a shaded shelf (about 26 °C) and a sunny windowsill. On days 0, 2 and 4 a 10 mL sample was titrated with a starch-and-iodine solution that had been standardised against a vitamin C tablet of known mass. The volume needed for the first lasting blue-black colour was converted to mg of vitamin C per 100 mL. Each titration was done three times.",
+  "results": "Initial vitamin C was about 41 mg per 100 mL. After four days it had fallen to 36 mg (fridge), 27 mg (shaded shelf) and 19 mg (sunny windowsill), losses of about 12%, 34% and 54%. Repeat titrations agreed within 2 mg per 100 mL.",
+  "conclusion": "Cold storage preserved most of the vitamin C, while warmth and sunlight roughly tripled and quadrupled the loss. The titration cannot distinguish vitamin C from other reducing substances in juice, so the values are estimates, but the ranking of conditions is clear.",
+  "tags": [
+   "vitamin C",
+   "titration",
+   "food chemistry"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1600271886742-f049cd451bba",
+    "alt": "A tall glass of freshly squeezed orange juice with a slice of orange"
+   }
+  ]
+ },
+ {
+  "slug": "demo-rusting-conditions",
+  "title": "Demo: Conditions That Cause Iron Nails to Rust",
+  "category": "chemistry",
+  "year": 2026,
+  "summary": "Iron nails were kept in four different environments to test which combination of air, water and dissolved salt produces the most rust over fourteen days.",
+  "problem": "Rusting costs households and industry large sums every year, especially for roofing, fences and tools. Understanding what speeds it up helps identify practical ways to protect iron.",
+  "objectives": "Determine whether air and water are both needed for rusting, and whether salt speeds the process.",
+  "methodology": "Clean iron nails were placed in four labelled test tubes: (A) dry, with a drying agent and a cotton plug; (B) in boiled water with a layer of oil on top; (C) in tap water open to air; (D) in 3% salt water open to air. Tubes were left at room temperature and checked daily. After 14 days the nails were dried and scored from 0 (no rust) to 5 (heavy rust), and the rust-covered fraction of the surface was estimated from photographs. Three nails were used per condition.",
+  "results": "Nails in tubes A and B showed no visible rust (score 0). Nails in tap water had a mean score of 2.3 with about 30% of the surface covered, and nails in salt water scored 4.3 with about 75% covered. Rust in the salt water tubes first appeared on day 2, compared with day 5 in tap water.",
+  "conclusion": "Rusting needed both oxygen and water, and dissolved salt sped it up considerably, which explains faster corrosion near coasts and on roads treated with salt. A visual score is subjective; measuring the mass change of cleaned nails would give a quantitative comparison.",
+  "tags": [
+   "corrosion",
+   "iron",
+   "oxidation"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1560697024-fd4affa63094",
+    "alt": "Rusted bolts photographed up close"
+   },
+   {
+    "unsplash": "photo-1633171701714-ab128354fec1",
+    "alt": "A rusty nail embedded in old wood"
+   }
+  ]
+ },
+ {
+  "slug": "demo-water-hardness-soap",
+  "title": "Demo: Testing Water Hardness with Soap Lather",
+  "category": "chemistry",
+  "year": 2026,
+  "summary": "A simple soap test was used to compare the hardness of water from six local sources, and the results were checked against a commercial test kit.",
+  "problem": "Hard water wastes soap and leaves scale in kettles and pipes. Many households rely on boreholes or wells whose hardness is unknown, and laboratory testing is rarely available.",
+  "objectives": "Develop a repeatable soap-lather test, rank water samples by hardness and check the ranking against a test kit.",
+  "methodology": "A soap solution was made by dissolving 10 g of pure soap flakes in 1 L of 50% ethanol-water. Six samples (rainwater, municipal tap water, two boreholes, a well and boiled borehole water) were each measured in 20 mL portions into stoppered test tubes. Soap solution was added in 0.5 mL steps with 10 seconds of shaking after each until a lather lasting at least 30 seconds appeared. The volume needed was recorded, and each sample was also measured with a commercial hardness test strip.",
+  "results": "Rainwater needed 1.0 mL of soap solution, tap water 2.5 mL, the wells and boreholes 5.5 mL to 9.0 mL, and boiled borehole water 4.5 mL compared with 8.0 mL before boiling. The test-strip readings ranked the six samples in the same order, from about 20 mg/L to about 380 mg/L as calcium carbonate.",
+  "conclusion": "The soap test correctly ranked the samples and showed that boiling reduced temporary hardness. It needs calibration with solutions of known hardness before it can give numerical values, but it is a practical screening method where kits are unavailable.",
+  "tags": [
+   "water quality",
+   "hardness",
+   "soap"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1796920688440-9d2b3e3f8ba0",
+    "alt": "Clear water and chemical sample bottles laid out on a laboratory dish"
+   }
+  ]
+ },
+ {
+  "slug": "demo-reaction-rate-surface-area",
+  "title": "Demo: Surface Area and Reaction Rate",
+  "category": "chemistry",
+  "year": 2026,
+  "summary": "Effervescent tablets were added whole, broken in quarters or crushed to powder in water to show how surface area changes the speed of a reaction.",
+  "problem": "Reaction rates determine how quickly medicines work, how fast fuels burn and how efficiently industrial processes run. Increasing surface area is a simple way to speed up reactions involving solids, but students rarely see it measured.",
+  "objectives": "Measure the time taken for a tablet to finish reacting in each form and relate the change to the surface area exposed.",
+  "methodology": "Identical effervescent tablets were added to 100 mL of water at 25 °C in a beaker: whole, broken into four pieces, or ground to a powder with a mortar. A stopwatch recorded the time from adding the tablet until bubbling stopped. Water temperature was checked before every run, and each form was tested five times with a fresh tablet and fresh water.",
+  "results": "Mean reaction times were 94 seconds for a whole tablet, 51 seconds for quarters and 12 seconds for powder. Individual runs for the same form varied by less than 8 seconds. Powder reached its fastest rate of bubbling within about two seconds.",
+  "conclusion": "Reducing the tablet to smaller pieces made the reaction roughly eight times faster for powder than for a whole tablet, consistent with more reacting surface being exposed to water. The end point was judged by eye, so a balance recording mass lost as gas would give a better measurement.",
+  "tags": [
+   "reaction rate",
+   "surface area",
+   "effervescence"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1617155093730-a8bf47be792d",
+    "alt": "A gloved hand holding a laboratory beaker of clear liquid"
+   },
+   {
+    "unsplash": "photo-1764504985766-14ea5760a6fa",
+    "alt": "Brightly coloured liquids in glass laboratory flasks"
+   }
+  ]
+ },
+ {
+  "slug": "demo-pendulum-length-period",
+  "title": "Demo: Pendulum Length and Swing Period",
+  "category": "physics",
+  "year": 2026,
+  "summary": "The time for one swing of a simple pendulum was measured at five string lengths to test whether the period depends on length as predicted, and used to estimate the acceleration due to gravity.",
+  "problem": "The simple pendulum is a classic model of periodic motion, and its period should depend on length but not on the mass of the bob. This project checks the relationship with careful timing and uses it to estimate g.",
+  "objectives": "Measure the period for lengths from 20 cm to 100 cm, plot period squared against length, and calculate g from the gradient.",
+  "methodology": "A 50 g brass mass hung from cotton thread clamped to a retort stand. For each length (20, 40, 60, 80 and 100 cm, measured from clamp to centre of mass) the mass was released from an angle of about 10° and the time for 20 complete swings was measured with a phone stopwatch. This was repeated three times and divided by 20 to give the period.",
+  "results": "Mean periods were 0.90 s, 1.27 s, 1.55 s, 1.79 s and 2.00 s for the five lengths. A plot of T² against L was a straight line through the origin with a gradient of 4.04 s²/m. This gives g = 4π² / 4.04 ≈ 9.77 m/s², about 0.5% below the accepted value of 9.81 m/s². Repeated timings differed by no more than 0.03 s.",
+  "conclusion": "The period squared was directly proportional to length, as theory predicts, and the estimate of g was close to the accepted value. Timing 20 swings reduced reaction-time error, but air resistance and the size of the bob were not tested and could be explored further.",
+  "tags": [
+   "pendulum",
+   "periodic motion",
+   "gravity"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1633493702341-4d04841df53b",
+    "alt": "A Newton's cradle with chrome spheres on a wooden base"
+   }
+  ]
+ },
+ {
+  "slug": "demo-solar-water-heater",
+  "title": "Demo: Box Solar Water Heater Comparison",
+  "category": "energy",
+  "year": 2026,
+  "summary": "Three simple solar water heaters were compared on sunny days: a black-painted box with a clear cover, an uninsulated black container and an unpainted control, to show how colour and enclosure affect heating.",
+  "problem": "Many Zimbabwean households spend a significant share of their electricity on heating water, while abundant sunshine goes unused. Simple solar heaters could cut that cost but need to be designed well.",
+  "objectives": "Compare the temperature rise of water in three set-ups over four hours and identify which design features matter most.",
+  "methodology": "Three 1 L containers were each filled with 800 mL of tap water at the same starting temperature. One sat inside a wooden box painted matt black and lined with foil and covered by a sheet of clear plastic; one was a black-painted container in the open; and one was an unpainted clear container in the open. All faced north on a flat surface in direct sun from 10:00 to 14:00 in October. Temperatures were read every 30 minutes, and the test was run on three clear days.",
+  "results": "Starting at about 22 °C, the boxed black container reached a mean of 58 °C after four hours, the open black container 44 °C and the clear container 33 °C. The boxed unit gained heat fastest between 11:00 and 12:30 at about 0.19 °C per minute. On one partly cloudy day the boxed unit only reached 47 °C.",
+  "conclusion": "A black surface and an enclosed, covered box together raised the temperature far more than either alone, because they absorb more sunlight and reduce heat loss to the air. Adding insulation around the container and testing at different times of day would show how to improve it further.",
+  "tags": [
+   "solar energy",
+   "heat transfer",
+   "water heating"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1723407653103-7a9c6b579acf",
+    "alt": "Rows of metal pipes forming a solar collector in an open field"
+   },
+   {
+    "unsplash": "photo-1763114613273-ec505136d03a",
+    "alt": "Solar panels laid flat on a rooftop with houses behind"
+   }
+  ]
+ },
+ {
+  "slug": "demo-lens-focal-length",
+  "title": "Demo: Measuring Focal Length of Lenses",
+  "category": "physics",
+  "year": 2026,
+  "summary": "Two methods, focusing a distant object and using the lens formula with a nearby object, were used to measure the focal length of five magnifying lenses and compare their agreement.",
+  "problem": "The focal length of a lens determines how it forms images, yet many students only read it from a label. Measuring it directly shows how well simple methods work with school equipment.",
+  "objectives": "Measure the focal length of five lenses by two methods, compare the results and estimate how accurate each method is.",
+  "methodology": "Method 1: each lens was held between a window across the street and a white card, moved until a sharp image formed, and the lens-to-card distance was measured. Method 2: a lit candle was placed at measured distances from 25 to 50 cm from the lens and the card moved to find the sharp image; focal length was calculated from 1/f = 1/u + 1/v for each pair. Each measurement was repeated three times.",
+  "results": "For the strongest lens, Method 1 gave 9.8 cm and Method 2 gave 10.1 cm (mean of five pairs). Across the five lenses, the two methods agreed within 0.7 cm, or about 5%. The largest scatter came from judging the sharpest image, which varied by about ±0.5 cm.",
+  "conclusion": "Both methods gave consistent values and the lens formula held for all five lenses. The main uncertainty came from judging sharp focus, so using a smaller aperture or a screen with printed detail would improve precision.",
+  "tags": [
+   "optics",
+   "lenses",
+   "focal length"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1586769852836-bc069f19e1b6",
+    "alt": "A magnifying glass resting on a pale blue surface"
+   }
+  ]
+ },
+ {
+  "slug": "demo-sound-insulation-materials",
+  "title": "Demo: Sound Insulation of Common Materials",
+  "category": "physics",
+  "year": 2026,
+  "summary": "Different household materials were used to line a box containing a speaker, and a phone decibel meter was used to measure how much each reduced the loudness outside.",
+  "problem": "Noise from traffic, neighbours and generators affects sleep and study. Cheap materials are often suggested for soundproofing, but little is known about how well they work.",
+  "objectives": "Compare the reduction in sound level provided by five materials of equal thickness and rank them.",
+  "methodology": "A small Bluetooth speaker playing a steady 1 kHz tone at a fixed volume was placed in a cardboard box. The box was lined in turn with cotton wool, egg trays, foam sponge, newspaper and a layer of cloth, each about 2 cm thick, and a phone decibel meter held 30 cm away recorded the level. Each material was measured five times, with an unlined box as the control. Background noise was recorded before each run.",
+  "results": "The unlined box gave 74 dB. Cotton wool reduced the level to 62 dB, foam sponge to 63 dB, cloth to 67 dB, egg trays to 70 dB and newspaper to 71 dB. Background noise was 38 dB and did not change between runs. Repeat readings varied by about ±1 dB.",
+  "conclusion": "Soft, porous materials such as cotton wool and foam absorbed the most sound, while thin, stiff materials such as egg trays and paper absorbed little. A phone microphone has limited accuracy, so the data are best used for ranking rather than for exact decibel values.",
+  "tags": [
+   "sound",
+   "insulation",
+   "decibels"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1636226570637-3fbda7ca09dc",
+    "alt": "A home recording studio desk with monitors and speakers"
+   },
+   {
+    "unsplash": "photo-1574517947730-55cb23e608c2",
+    "alt": "A large audio mixing console with rows of sliders"
+   }
+  ]
+ },
+ {
+  "slug": "demo-friction-surfaces",
+  "title": "Demo: Friction on Different Surfaces",
+  "category": "physics",
+  "year": 2026,
+  "summary": "A spring balance was used to measure the force needed to pull a wooden block across six surfaces, and the coefficient of friction was calculated for each.",
+  "problem": "Friction affects everything from tyres to shoe soles. The coefficient of friction is easy to measure with simple equipment, yet it is rarely compared across everyday materials.",
+  "objectives": "Find the coefficient of sliding friction between a wooden block and six surfaces, and test whether it changes with the weight of the block.",
+  "methodology": "A 500 g wooden block was pulled at a steady speed with a spring balance across a wooden bench, sandpaper, rubber mat, glass, plastic sheet and a carpet tile. The force reading was taken when the block was moving at constant speed. Masses of 200 g and 400 g were added to the block and the measurements repeated. Each reading was taken five times.",
+  "results": "With the 500 g block, the coefficient of friction was 0.35 on wood, 0.62 on sandpaper, 0.81 on rubber, 0.24 on glass, 0.29 on plastic and 0.55 on carpet. Adding mass increased the force required in proportion, so the coefficients changed by less than 0.04 for each surface.",
+  "conclusion": "Rubber gave the highest friction and glass the lowest, and the friction force was proportional to the weight pressing the surfaces together, as expected. Surface condition (dust, dampness) was not controlled and may account for much of the spread in repeat readings.",
+  "tags": [
+   "friction",
+   "forces",
+   "materials"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1760678236958-0b316deaae24",
+    "alt": "A goat walking up a wooden ramp outdoors"
+   }
+  ]
+ },
+ {
+  "slug": "demo-attendance-qr-app",
+  "title": "Demo: QR Code Class Attendance Prototype",
+  "category": "computer-science",
+  "year": 2026,
+  "summary": "A web prototype generates a QR code that changes every thirty seconds; students scan it with their phones to be marked present, and the teacher receives a live register.",
+  "problem": "Paper registers take class time, are easy to falsify and are difficult to summarise. Many schools have phones but unreliable internet, so a solution has to work with little data.",
+  "objectives": "Build a lightweight attendance system that prevents copied codes, works on low bandwidth and exports a simple register.",
+  "methodology": "The prototype uses a small Python Flask server and SQLite database. The teacher's page shows a QR code containing a token that expires after 30 seconds. A student scans it, signs in with their class number and is recorded as present if the token is valid. A trial with a class of 32 students over five lessons measured the time needed for the register and the number of failed scans.",
+  "results": "Taking the register took a median of 1 minute 20 seconds, compared with 4 minutes 10 seconds for the paper register on the previous week. Over five lessons, 156 of 160 possible scans succeeded on the first attempt (97.5%). Four failed because of low phone battery or camera focus. Each scan used under 5 kB of data.",
+  "conclusion": "The rotating code saved lesson time and reduced shared-code cheating, though a student could still send a photo of the screen to a friend within thirty seconds. Adding location checks or a teacher override would address this, and privacy of student data should be reviewed before real use.",
+  "tags": [
+   "QR codes",
+   "web app",
+   "attendance"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1595079676339-1534801ad6cf",
+    "alt": "A hand holding a smartphone displaying a QR code"
+   },
+   {
+    "unsplash": "photo-1569908420024-c8f709b75700",
+    "alt": "Two people checking a phone and paperwork outdoors"
+   }
+  ]
+ },
+ {
+  "slug": "demo-shona-word-predictor",
+  "title": "Demo: Next-Word Suggestions for Shona Text",
+  "category": "computer-science",
+  "year": 2026,
+  "summary": "A simple n-gram model was trained on openly licensed Shona text to suggest the next word as a user types, and its accuracy was compared with a frequency-only baseline.",
+  "problem": "Most phone keyboards offer word prediction only for major world languages. Shona speakers type often in messaging apps, yet their language is poorly supported.",
+  "objectives": "Train bigram and trigram models on Shona text, and measure how often the correct next word appears among the top three suggestions.",
+  "methodology": "About 180,000 words of openly licensed Shona text (news articles and Bible translations whose licences allow reuse) were cleaned and split into 90% training and 10% test data. Frequency tables for words, bigrams and trigrams were built in Python, with back-off to shorter contexts. For each position in the test set, the model's top three suggestions were compared with the actual next word. A baseline that always suggests the three most common words was also tested.",
+  "results": "The baseline included the correct word 8.1% of the time. The bigram model reached 23.4% and the trigram model with back-off 27.9% top-three accuracy. Accuracy was highest for common grammatical words and lowest for long inflected verbs, where only 9% were predicted.",
+  "conclusion": "Even a small statistical model improved on the baseline by more than three times, showing that practical suggestions are possible with limited data. Shona's agglutinative verbs reduce accuracy, and the text sources are formal in style, so informal chat language would need additional data from willing contributors.",
+  "tags": [
+   "Shona",
+   "language models",
+   "text prediction"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1760349748488-bd2a7ef25ea0",
+    "alt": "Hands typing a message on a smartphone"
+   }
+  ]
+ },
+ {
+  "slug": "demo-sorting-algorithm-visualiser",
+  "title": "Demo: Sorting Algorithm Visualiser",
+  "category": "computer-science",
+  "year": 2026,
+  "summary": "A browser tool animates bubble, insertion, merge and quick sort on arrays of bars while counting comparisons and swaps, to help students see how the algorithms scale.",
+  "problem": "Students often memorise sorting algorithms without understanding why some are far faster on large lists. A visual tool with real counts could make the difference visible.",
+  "objectives": "Build an interactive visualiser in JavaScript and use its counters to compare how four algorithms scale with list size.",
+  "methodology": "The tool was written in HTML, CSS and JavaScript with no external libraries. Arrays of 10, 100 and 1,000 random integers were sorted by each algorithm, and the number of comparisons and swaps was counted; each case was repeated 20 times and averaged. A small group of five classmates used the tool for 15 minutes and completed a short quiz on which algorithm would be faster on large lists.",
+  "results": "For 1,000 elements the average comparisons were about 499,500 for bubble sort, 250,000 for insertion sort, 8,700 for merge sort and 11,000 for quick sort. For 10 elements, all four needed fewer than 50 comparisons. Quiz scores averaged 4.2 out of 5 after using the tool, compared with 2.6 out of 5 on a similar quiz beforehand.",
+  "conclusion": "Counting operations made the growth difference between the quadratic and the n log n algorithms clear. The quiz involved only five students and no control group, so it only suggests that the visualiser helps. Adding step-by-step code highlighting is the next planned improvement.",
+  "tags": [
+   "algorithms",
+   "JavaScript",
+   "visualisation"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1515879218367-8466d910aaa4",
+    "alt": "Python code displayed on a dark computer screen"
+   },
+   {
+    "unsplash": "photo-1555066931-4365d14bab8c",
+    "alt": "A laptop showing a code editor in a dark theme"
+   },
+   {
+    "unsplash": "photo-1619410283995-43d9134e7656",
+    "alt": "Lines of colour-highlighted source code on a monitor"
+   }
+  ]
+ },
+ {
+  "slug": "demo-phishing-awareness-game",
+  "title": "Demo: Phishing Awareness Quiz Game",
+  "category": "computer-science",
+  "year": 2026,
+  "summary": "A short browser game shows invented messages and asks players to decide which are phishing attempts, with feedback on the warning signs, and was trialled with fifty learners.",
+  "problem": "Fraudulent messages claiming to be from banks, mobile-money services or employers are increasingly common, and many young people have never been taught how to recognise them.",
+  "objectives": "Create a 15-question game based on realistic invented examples, and measure whether players improve at spotting phishing messages after playing.",
+  "methodology": "The game was written in JavaScript. Fifteen messages (nine fraudulent, six genuine) were created using common patterns such as urgent threats, mismatched links and requests for PINs. Fifty learners aged 14 to 17 completed a five-question pre-test, played the game and then completed a different five-question post-test. No real data or real brand messages were used.",
+  "results": "The average pre-test score was 2.8 out of 5, and the average post-test score was 4.1 out of 5. The most commonly missed example before playing was a message with a look-alike web address, identified correctly by 34% of players before and 78% after. Average play time was 6 minutes.",
+  "conclusion": "Short, game-based practice appeared to improve recognition of common warning signs. Because the post-test followed immediately, the study cannot show whether the effect lasts; a follow-up test after several weeks would be needed.",
+  "tags": [
+   "cybersecurity",
+   "phishing",
+   "education"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1614064641938-3bbee52942c7",
+    "alt": "A red padlock resting on a laptop keyboard with green light"
+   }
+  ]
+ },
+ {
+  "slug": "demo-offline-library-catalogue",
+  "title": "Demo: Offline School Library Catalogue",
+  "category": "computer-science",
+  "year": 2026,
+  "summary": "A database application running on a single school computer records books, borrowers and loans without internet, and was compared with the library's paper cards for speed and accuracy.",
+  "problem": "The school library lends hundreds of books using handwritten cards, which are slow to search and often lost. Internet connections are unreliable, so cloud tools cannot be depended upon.",
+  "objectives": "Build a catalogue that works offline, can search by title, author and subject, tracks loans and overdue items, and can be used by library monitors with minimal training.",
+  "methodology": "The application used Python with an SQLite database and a simple desktop interface. About 620 books were entered from the shelves over two weeks by students. Four library monitors were trained for 20 minutes. Over one week, the time to find a requested book and to record a loan was compared between the old card system and the new application, using 40 requests in each case.",
+  "results": "Finding a book took a median of 14 seconds using the application and 96 seconds using the card index. Recording a loan took 22 seconds compared with 55 seconds. Three data entry mistakes were found in the 620 entries, and the overdue report listed 17 books that the card system had not flagged.",
+  "conclusion": "The offline catalogue was much faster for searching and loans and exposed overdue books. Reliability depends on backups, since the data live on one computer, so a weekly copy to a USB drive was set up as a safeguard.",
+  "tags": [
+   "database",
+   "school library",
+   "offline"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1680178776508-41a276595b0f",
+    "alt": "Children gathered among shelves in a library"
+   },
+   {
+    "unsplash": "photo-1580063665762-762002ea39d7",
+    "alt": "A long aisle of bookshelves with a window at the end"
+   }
+  ]
+ },
+ {
+  "slug": "demo-drip-irrigation-controller",
+  "title": "Demo: Soil-Moisture Drip Irrigation Controller",
+  "category": "engineering",
+  "year": 2026,
+  "summary": "A microcontroller-based controller opens a small valve only when soil moisture falls below a set level; water use was compared with a timer-based system on two vegetable beds.",
+  "problem": "Gardeners often water on a fixed schedule, wasting water in cool or wet weather and under-watering in heat. Water is scarce in many communities, so a low-cost sensor-based controller could save a significant amount.",
+  "objectives": "Build a soil-moisture controller using low-cost parts and compare its water use and plant growth with timer watering.",
+  "methodology": "A capacitive soil-moisture sensor, a 12 V solenoid valve and a relay were connected to a microcontroller. When the sensor reading fell below 35% volumetric moisture, the valve opened for 60 seconds. Two identical 2 m² beds of spinach were watered for six weeks, one with the controller and one by a timer that opened the valve for 5 minutes daily. Water used was measured with a household meter, and plants were weighed at harvest.",
+  "results": "The controller bed used 142 litres over six weeks compared with 258 litres for the timer bed, a saving of 45%. Mean fresh mass per plant was 31 g with the controller and 29 g with the timer. The controller did not water on 16 of 42 days, mostly after rain.",
+  "conclusion": "The sensor-based controller saved nearly half the water without reducing yield in this small trial. Only one crop and one soil type were tested, and the sensor needed recalibration after three weeks, so field trials in different soils would be needed.",
+  "tags": [
+   "irrigation",
+   "microcontroller",
+   "water saving"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1738598665806-7ecc32c3594c",
+    "alt": "A black drip pipe running beside young vegetable plants"
+   }
+  ]
+ },
+ {
+  "slug": "demo-bridge-truss-designs",
+  "title": "Demo: Comparing Bridge Truss Designs",
+  "category": "engineering",
+  "year": 2026,
+  "summary": "Model bridges with three truss patterns were built from the same quantity of lolly sticks and loaded with sand until they failed, to compare strength-to-weight ratios.",
+  "problem": "Truss patterns distribute loads differently, and engineers choose them to balance strength, cost and material. A simple model test can show why designs such as Warren and Pratt trusses are so widely used.",
+  "objectives": "Build three truss designs using the same mass of material and compare the load each can carry before failing.",
+  "methodology": "Three designs (Warren, Pratt and a simple beam with no diagonals) were built from 120 lolly sticks each using the same glue and a span of 40 cm. Each bridge rested on two tables and a bucket hung from its centre. Sand was added in 100 g steps every 10 seconds until a member broke or the deck sagged by 3 cm. Three copies of each design were built and tested, and the bridges were weighed before testing.",
+  "results": "The average failure load was 3.1 kg for the Warren truss, 2.7 kg for the Pratt truss and 0.9 kg for the plain beam. Bridge masses were 184 g, 187 g and 181 g respectively. This gave strength-to-weight ratios of about 17, 14 and 5. Failures in the trusses occurred at glued joints, not in the sticks.",
+  "conclusion": "Triangulated designs carried about three times the load of the plain beam for the same material. The Warren truss performed slightly better than the Pratt in this test, but glue quality varied and probably affected the results more than the geometry.",
+  "tags": [
+   "bridges",
+   "structures",
+   "load testing"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1656419384918-64975497af41",
+    "alt": "Steel lattice truss structure seen at close range"
+   },
+   {
+    "unsplash": "photo-1635793806110-51e6dced1aca",
+    "alt": "A steel truss bridge crossing a river beside a town"
+   }
+  ]
+ },
+ {
+  "slug": "demo-pedal-powered-charger",
+  "title": "Demo: Pedal-Powered Phone Charger",
+  "category": "energy",
+  "year": 2026,
+  "summary": "A DC motor used as a generator was pressed against a bicycle tyre to charge a power bank, and the output was measured at different pedalling speeds.",
+  "problem": "Many rural homes and schools have no mains electricity and rely on paying for phone charging. A human-powered charger could provide emergency power at low cost.",
+  "objectives": "Build a bicycle-driven generator with a regulator, measure its output at several speeds and estimate how long it takes to charge a phone.",
+  "methodology": "A 12 V permanent-magnet DC motor was mounted on an adjustable bracket against the rear tyre of a bicycle held on a stand. Its output passed through a bridge rectifier, a 5 V regulator module and into a power bank. Voltage and current were measured with a multimeter at three pedalling speeds (slow, moderate and fast, judged by rear-wheel revolutions per minute). The time to add 10% charge to a 10,000 mAh power bank was timed.",
+  "results": "At slow, moderate and fast pedalling, the average output was 1.1 W, 2.6 W and 4.2 W. At moderate speed, adding 10% to the power bank took about 38 minutes. The tyre showed visible wear after ten hours of testing, and the rider reported tiredness after about 15 minutes at the fast setting.",
+  "conclusion": "The charger worked, but the output was low enough that a full phone charge would take over an hour of steady effort. Using a flywheel or a lower-ratio drive may increase efficiency, and the tyre contact should be replaced with a friction roller to reduce wear.",
+  "tags": [
+   "human power",
+   "generator",
+   "off-grid"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1469535327624-436c26d1cf1c",
+    "alt": "A bicycle drivetrain and pedal seen close up among green leaves"
+   }
+  ]
+ },
+ {
+  "slug": "demo-water-filter-layers",
+  "title": "Demo: Layered Sand and Charcoal Water Filter",
+  "category": "engineering",
+  "year": 2026,
+  "summary": "Plastic bottles were filled with gravel, sand and charcoal in different orders to find the arrangement that best removes turbidity from muddy water.",
+  "problem": "People who collect water from rivers and ponds often face muddy water that is unsafe to drink. Simple filters are widely recommended, but advice on the best layer order differs.",
+  "objectives": "Compare three arrangements of the same materials for their effect on turbidity, flow rate and colour.",
+  "methodology": "Three cut 2 L bottles were filled with equal volumes (about 5 cm each) of gravel, coarse sand, fine sand and crushed charcoal in three orders (coarse to fine; fine to coarse; mixed). A 500 mL sample of muddy river water was poured through each and the first 250 mL was collected. Turbidity was estimated with a homemade tube (a clear tube over a black-and-white cross, with water depth noted when the cross disappeared). Each filter was tested three times, with filtered water retained for visual comparison.",
+  "results": "The raw water gave a turbidity tube reading of 6 cm (very turbid). The coarse-to-fine filter produced water with a reading of 56 cm, the mixed filter 31 cm and the fine-to-coarse filter 22 cm. Flow rates were 95, 70 and 31 mL per minute respectively. All filtered samples were clearer but not free of microbes.",
+  "conclusion": "Placing coarse material at the top and fine material at the bottom removed the most suspended solids and flowed fastest. The tests do not show whether the water is safe to drink, so filtered water still needs boiling or chlorination.",
+  "tags": [
+   "water filtration",
+   "sand",
+   "charcoal"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1669139470813-827cbcf54b20",
+    "alt": "A hand holding a glass of water under a running tap"
+   },
+   {
+    "unsplash": "photo-1618683133131-3c8907882c7c",
+    "alt": "A clear glass of water standing on a stone surface"
+   },
+   {
+    "unsplash": "photo-1541683236156-d5f6b1d135de",
+    "alt": "Fine sand rippled in close-up"
+   }
+  ]
+ },
+ {
+  "slug": "demo-wind-turbine-blades",
+  "title": "Demo: Wind Turbine Blade Shape Test",
+  "category": "energy",
+  "year": 2026,
+  "summary": "Model turbine blades of three shapes and blade counts were tested in front of a fan to compare the electrical output of a small motor.",
+  "problem": "Wind energy could supplement solar power in parts of Zimbabwe with steady winds, but blade design strongly affects output. Small-scale model testing offers a way to explore this inexpensively.",
+  "objectives": "Compare the voltage generated by flat, curved and twisted three-blade designs and by a curved design with five blades.",
+  "methodology": "Blades were cut from plastic bottles. Each blade set was fixed to a hub on a small DC motor and placed 60 cm from a desk fan on its highest setting. The open-circuit voltage was recorded with a multimeter every 10 seconds for 2 minutes and averaged. Wind speed at the rotor position was checked with a handheld anemometer at about 3.5 m/s. Every blade set was tested three times.",
+  "results": "The mean voltage was 0.9 V for flat blades, 1.6 V for curved blades and 2.1 V for twisted blades with three blades. The five-blade twisted design produced 1.8 V. Wind speed varied by about ±0.4 m/s between runs.",
+  "conclusion": "Twisted blades produced the highest voltage, and adding blades beyond three did not help, probably because of increased drag and turbulence. The test used a fan rather than natural wind, and voltage is only a rough indication of power, so a load resistor test would be a better measure.",
+  "tags": [
+   "wind energy",
+   "turbines",
+   "blade design"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1656158826491-373ad39583f5",
+    "alt": "A single wind turbine against a clear blue sky"
+   }
+  ]
+ },
+ {
+  "slug": "demo-compost-vs-fertiliser-maize",
+  "title": "Demo: Compost and Fertiliser on Maize Seedlings",
+  "category": "agricultural-science",
+  "year": 2026,
+  "summary": "Maize seedlings were grown in pots of unamended soil, soil with compost and soil with inorganic fertiliser to compare early growth over five weeks.",
+  "problem": "Many smallholder farmers cannot afford enough inorganic fertiliser, and compost is often suggested as an alternative. Early growth data from a controlled pot trial can show how the two compare.",
+  "objectives": "Compare plant height, leaf count and dry mass of maize seedlings across three soil treatments.",
+  "methodology": "Fifteen 5 L pots were filled with the same sandy loam. Five were left plain, five received 500 g of well-rotted compost mixed through the soil, and five received compound fertiliser equivalent to 200 kg per hectare. Two maize seeds were planted per pot and thinned to one. Pots were arranged in a randomised layout, watered equally every second day and measured weekly. At week 5 plants were cut, oven-dried at about 70 °C and weighed.",
+  "results": "At five weeks, mean height was 38 cm for the plain soil, 57 cm with compost and 64 cm with fertiliser. Mean dry mass per plant was 2.1 g, 4.6 g and 5.9 g. Leaf count averaged 5.2, 6.8 and 7.1. Variation between pots in the same treatment was about ±8%. The compost pots held moisture longer between waterings.",
+  "conclusion": "Both amendments improved growth, with fertiliser giving a slightly larger effect early on and compost close behind. Pot trials last only a few weeks and cannot show grain yield or long-term soil effects, so field trials over a full season are needed.",
+  "tags": [
+   "maize",
+   "compost",
+   "fertiliser"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1723645013435-c3c8948faf59",
+    "alt": "A field of young green maize plants"
+   },
+   {
+    "unsplash": "photo-1649251037465-72c9d378acb6",
+    "alt": "A ripe maize cob inside its husk growing on the stalk"
+   }
+  ]
+ },
+ {
+  "slug": "demo-mulch-soil-moisture",
+  "title": "Demo: Mulch Types and Soil Moisture",
+  "category": "agricultural-science",
+  "year": 2026,
+  "summary": "Four garden plots covered with different mulches or left bare were compared for how long the soil stayed moist after watering during the dry season.",
+  "problem": "Mulching is widely recommended for conserving soil moisture, but gardeners must choose among materials that vary in cost and availability.",
+  "objectives": "Measure soil moisture over two weeks in plots mulched with dry grass, maize stover, black plastic or nothing.",
+  "methodology": "Four 1 m² plots on the same bed were watered with 10 L each, then covered with a 5 cm layer of dry grass, a 5 cm layer of chopped maize stover, black plastic sheeting or left bare. Soil samples were taken from 5 cm depth every second day, weighed, oven-dried and reweighed to calculate moisture content. The test was carried out in September with no rain during the period.",
+  "results": "After 12 days, moisture content was 17% under black plastic, 14% under grass, 13% under stover and 6% in the bare plot, compared with roughly 22% in all plots on day 1. Soil temperature at midday was about 6 °C cooler under grass than in the bare plot and about 4 °C warmer under plastic.",
+  "conclusion": "All mulches slowed drying, with plastic and grass performing best. Organic mulch also cooled the soil and is cheaper, but may harbour pests, while plastic can overheat roots in summer. More replicates and a rain period would be needed for firm recommendations.",
+  "tags": [
+   "mulch",
+   "soil moisture",
+   "water conservation"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1768783028632-9b1ed438771b",
+    "alt": "Wood chips and chopped plant material forming a mulch layer"
+   }
+  ]
+ },
+ {
+  "slug": "demo-natural-aphid-repellent",
+  "title": "Demo: Garlic and Chilli Spray Against Aphids",
+  "category": "agricultural-science",
+  "year": 2026,
+  "summary": "A homemade spray made from garlic, chilli and soap was tested on aphid-infested rape plants and compared with plain water and a commercial insecticide.",
+  "problem": "Aphids damage vegetable crops and many farmers cannot afford or safely handle synthetic pesticides. Plant-based sprays are widely used but rarely tested systematically.",
+  "objectives": "Compare aphid numbers after treatment with a garlic-chilli spray, plain water with soap and a commercial product.",
+  "methodology": "Garlic (50 g) and chilli (25 g) were blended with 1 L of water, left overnight, strained and diluted 1:5 with a small amount of liquid soap added. Twelve rape plants in pots with similar aphid infestations were assigned to four treatments (three plants each): garlic-chilli spray, soapy water only, commercial insecticide at label rate and untreated. Aphids on three marked leaves per plant were counted before spraying and after 1, 3 and 7 days.",
+  "results": "After three days, aphid counts had dropped by 71% with the garlic-chilli spray, 38% with soapy water, 94% with the commercial product and had increased by 26% on the untreated plants. After seven days the garlic-chilli reduction was 58% as aphids returned. No leaf burn was observed on any plant.",
+  "conclusion": "The garlic-chilli spray reduced aphids substantially, though less than the commercial insecticide and with a shorter effect, so it would need to be reapplied weekly. Soap alone had a noticeable effect, so part of the benefit may be due to the soap. Beneficial insects were not tracked and should be considered.",
+  "tags": [
+   "aphids",
+   "pest control",
+   "organic farming"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1522325636832-5dbc1440f793",
+    "alt": "A green aphid on the surface of a leaf in close-up"
+   },
+   {
+    "unsplash": "photo-1765019869458-93fd09516cd2",
+    "alt": "Ants tending aphids on a flower bud"
+   },
+   {
+    "unsplash": "photo-1778071547313-574c44882c91",
+    "alt": "Ants and aphids on a plant stem"
+   }
+  ]
+ },
+ {
+  "slug": "demo-seed-storage-weevils",
+  "title": "Demo: Traditional Seed Storage and Weevil Damage",
+  "category": "agricultural-science",
+  "year": 2026,
+  "summary": "Maize grain was stored for six weeks with wood ash, dried neem leaves or no additive, and the number of weevils and damaged kernels was compared.",
+  "problem": "Stored grain losses to weevils can be severe in warm conditions. Many households rely on traditional methods such as ash and neem leaves but have little evidence of how well they work.",
+  "objectives": "Compare insect numbers and grain damage in three storage treatments over six weeks.",
+  "methodology": "Three 1 kg samples of maize were placed in lidded glass jars with 20 adult maize weevils each, in three treatments: mixed with 100 g of sieved wood ash, mixed with 50 g of dried crushed neem leaves, and with no additive. Each treatment was set up in triplicate, giving nine jars stored at room temperature (about 27 °C). After six weeks the live weevils were counted and a random 200-kernel sample from each jar was checked for exit holes.",
+  "results": "Mean live weevils per jar were 214 in the control, 58 with neem leaves and 21 with wood ash. Damaged kernels in the 200-kernel samples averaged 46% in the control, 17% with neem and 8% with ash. Maize with ash was noticeably dusty and had to be washed before use.",
+  "conclusion": "Both traditional treatments reduced weevil populations, and ash was the most effective. Ash is practical for seed grain but affects handling, while neem is useful for stored food in small quantities. Germination of stored seed was not tested but should be checked before recommending either method for seed.",
+  "tags": [
+   "post-harvest",
+   "weevils",
+   "grain storage"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1651667343153-6dc318e27e41",
+    "alt": "A pile of maize kernels and a cob"
+   }
+  ]
+ },
+ {
+  "slug": "demo-hydroponic-lettuce",
+  "title": "Demo: Low-Cost Hydroponic Lettuce",
+  "category": "agricultural-science",
+  "year": 2026,
+  "summary": "Lettuce was grown in a bucket-based hydroponic system and compared with soil-grown lettuce for yield and water use over six weeks.",
+  "problem": "Urban households have little space and often poor soil, but hydroponics is usually considered expensive. A system built from buckets and scrap materials might make it accessible.",
+  "objectives": "Build a low-cost nutrient-film system, compare lettuce growth with soil, and measure water use.",
+  "methodology": "Lettuce seedlings were placed in net cups held in the lids of 20 L buckets, with roots dipping into a nutrient solution (a commercial hydroponic mix at half strength), aerated with an aquarium pump. Six plants were grown this way and six in soil in pots of equal size. Both groups received the same light and temperature. Water added to each system was recorded, and plants were weighed at harvest after six weeks.",
+  "results": "Mean fresh mass per plant was 118 g for hydroponic lettuce and 84 g for soil. The hydroponic plants reached harvest size five days earlier. The hydroponic buckets used about 1.9 L of water per plant over the period compared with 4.6 L for soil pots. The system cost about US$14 using recycled buckets.",
+  "conclusion": "The bucket system produced larger lettuce with less than half the water, but it depended on electricity for the pump and a reliable nutrient supply. Nutrient pH and temperature were not monitored closely and should be tracked in future trials.",
+  "tags": [
+   "hydroponics",
+   "lettuce",
+   "urban farming"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1723110569402-6eec857daa4d",
+    "alt": "Dense green lettuce leaves seen from above"
+   },
+   {
+    "unsplash": "photo-1693667660375-653320dbebb4",
+    "alt": "Fresh lettuce heads piled together"
+   }
+  ]
+ },
+ {
+  "slug": "demo-air-quality-roadside",
+  "title": "Demo: Roadside Dust Collection Survey",
+  "category": "environmental-science",
+  "year": 2026,
+  "summary": "Sticky collection cards placed at four distances from a busy road were photographed after 24 hours to compare settled dust and particles.",
+  "problem": "Dust and exhaust particles from traffic can affect respiratory health, especially for people living or trading beside busy roads. Simple measurements can show how quickly the problem decreases with distance.",
+  "objectives": "Compare the settled particle coverage at 2, 10, 25 and 50 m from the road, and relate it to traffic counts.",
+  "methodology": "White cards coated with petroleum jelly were mounted 1.2 m above the ground at 2, 10, 25 and 50 m from a busy road, five cards per distance, for 24 hours on a dry weekday. Cards were photographed over a 1 cm grid and the percentage of squares with visible particles was counted. Vehicles passing in 15-minute periods were counted three times during the day.",
+  "results": "Mean particle coverage was 62% at 2 m, 41% at 10 m, 23% at 25 m and 11% at 50 m. Traffic averaged about 520 vehicles per hour at peak and 180 vehicles per hour at midday. Cards at 50 m were similar in coverage to a control card placed in a quiet residential yard (9%).",
+  "conclusion": "Coverage fell steadily with distance, and by 50 m it approached the background level. Sticky cards cannot separate traffic dust from soil dust or measure the very fine particles most harmful to health, so the results show a pattern rather than a health risk.",
+  "tags": [
+   "air quality",
+   "dust",
+   "traffic"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1765867197306-c8b338ebe1ae",
+    "alt": "A hazy city skyline in orange smog at dusk"
+   }
+  ]
+ },
+ {
+  "slug": "demo-plastic-in-river-banks",
+  "title": "Demo: Plastic Litter Along River Banks",
+  "category": "environmental-science",
+  "year": 2026,
+  "summary": "Plastic items were counted and classified along six river bank sections above and below a road bridge to see where litter collects.",
+  "problem": "Plastic bags and bottles accumulate in streams, harming wildlife and blocking drainage. Knowing what types are most common and where they collect helps target clean-ups and policy.",
+  "objectives": "Compare the quantity and type of plastic litter upstream and downstream of a bridge and identify the most common items.",
+  "methodology": "Three 10 m sections on each side of the bridge were marked, with a 20 m gap on either side of it. Volunteers wearing gloves collected all visible plastic items on both banks during one morning, sorted them into categories (bottles, bags and film, food packaging, other) and counted and weighed them. All collected material was bagged for proper disposal.",
+  "results": "A total of 612 items weighing 14.3 kg were collected. Downstream sections held 71% of the items, with 389 pieces compared with 223 upstream. Plastic bags and film made up 38% of items by count, bottles 27% and food packaging 24%. The highest density was 31 items per metre in the section immediately below a storm drain outlet.",
+  "conclusion": "Litter was concentrated downstream and near the drain, suggesting that much of it originates from the road and drainage rather than the river itself. A single survey cannot show seasonal changes, but repeating it after rain would reveal how much litter is moved by runoff.",
+  "tags": [
+   "plastic",
+   "pollution",
+   "rivers"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1759240193068-347e29be6b89",
+    "alt": "Plastic waste scattered along a rocky shoreline"
+   },
+   {
+    "unsplash": "photo-1759868414347-e3b4f79f4bba",
+    "alt": "A plastic bottle floating among leaves on pond water"
+   }
+  ]
+ },
+ {
+  "slug": "demo-tree-shade-temperature",
+  "title": "Demo: Tree Shade and Ground Temperature",
+  "category": "environmental-science",
+  "year": 2026,
+  "summary": "Air and ground temperatures were recorded at paired shaded and open locations on a school field to quantify the cooling effect of tree canopies.",
+  "problem": "Trees are often said to cool their surroundings, but the size of the effect at ground level matters for planting plans in schools and towns where heat is a growing concern.",
+  "objectives": "Measure the temperature difference between shaded and unshaded points through the day and compare ground and air readings.",
+  "methodology": "Five pairs of locations were chosen on the school grounds, each with one point under a mature tree and one in the open within 10 m. Thermometers measured air temperature at 1 m height and ground surface temperature, shielded from direct sun. Readings were taken at 09:00, 12:00 and 15:00 on three clear days in October, and canopy cover was estimated from photographs.",
+  "results": "At midday, the average air temperature was 29.4 °C in the shade and 33.1 °C in the open, a difference of 3.7 °C. Ground surface temperature differed by 14 °C on average (31 °C versus 45 °C). At 09:00 the difference in air temperature was only 0.9 °C. Trees with denser canopy showed bigger differences.",
+  "conclusion": "Shade lowered ground temperatures dramatically and air temperatures modestly, with the greatest effect at midday. The measurements covered only a few days and sites, and the thermometers may have been affected by nearby surfaces, but they provide supporting evidence for planting shade trees.",
+  "tags": [
+   "microclimate",
+   "trees",
+   "temperature"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1591592361495-a9d63791ff45",
+    "alt": "Tree branches against a bright sky seen from below"
+   }
+  ]
+ },
+ {
+  "slug": "demo-rainwater-harvesting-model",
+  "title": "Demo: School Rainwater Harvesting Estimate",
+  "category": "environmental-science",
+  "year": 2026,
+  "summary": "Roof area and monthly rainfall data were used to estimate how much water a school could collect and compare it with demand, with a small model tank used to test the collection efficiency.",
+  "problem": "Many schools run short of water in the dry season. Rainwater from roofs could reduce shortages, but it is unclear how much could realistically be collected and stored.",
+  "objectives": "Estimate annual rainwater collection from the school roofs, compare it with daily demand and test the efficiency of a gutter and tank model.",
+  "methodology": "Roof dimensions of three buildings were measured with a tape and converted to plan area (about 410 m²). Published monthly rainfall averages for the area were multiplied by roof area and a runoff coefficient. Water use was estimated by counting toilet flushes and taps over two days. A model roof (1 m²) with a gutter and a container was tested under a hose to measure the fraction of water collected.",
+  "results": "The estimated annual collection was about 305,000 L using a coefficient of 0.8, but 85% of it falls between November and March. Estimated demand was about 4,800 L per school day, or 960,000 L per year. The model collected an average of 79% of the water applied, with losses due to splashing and the first-flush diverter.",
+  "conclusion": "Rainwater could meet about a third of the school's annual demand, mostly in the wet season, and would need about 100,000 L of storage to carry water into the dry months. The estimates rely on average rainfall and a model coefficient, so measured roof runoff would improve them.",
+  "tags": [
+   "rainwater",
+   "water supply",
+   "schools"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1787672358293-7d58b1fc2d6c",
+    "alt": "Three large green water tanks standing behind a brick building"
+   },
+   {
+    "unsplash": "photo-1659281608769-9af567d23294",
+    "alt": "A tall grey rainwater tank beside garden plants"
+   },
+   {
+    "unsplash": "photo-1792765635480-55051aabacaa",
+    "alt": "A weathered wooden barrel used to collect water"
+   }
+  ]
+ },
+ {
+  "slug": "demo-bird-diversity-habitats",
+  "title": "Demo: Bird Diversity in Different Habitats",
+  "category": "animal-sciences",
+  "year": 2026,
+  "summary": "Birds were counted at fixed points in woodland, farmland and a built-up area to compare species richness and abundance.",
+  "problem": "Birds respond quickly to changes in habitat, so counting them gives a quick picture of environmental quality. Few schools have local records.",
+  "objectives": "Compare the number of species and individuals in three habitats using a standard point count.",
+  "methodology": "Three habitats were chosen: a woodland patch, mixed farmland and a built-up residential area. At three points per habitat, observers stood for 10 minutes starting at 06:30 and recorded every bird seen or heard using a field guide and binoculars. Counts were repeated on four mornings. Species richness and total count were compared, and the Shannon diversity index was calculated for each habitat.",
+  "results": "Woodland recorded 27 species and 214 individuals, farmland 19 species and 168 individuals, and the built-up area 11 species and 143 individuals. The Shannon index was 2.9, 2.5 and 1.8 respectively. A few species such as the common bulbul occurred in all habitats, while hornbill and barbet species appeared only in woodland.",
+  "conclusion": "Bird diversity decreased from woodland to farmland to built-up areas, supporting the value of retaining natural vegetation. Observer skill and time of day affect counts, and four mornings is a short sample, so additional seasons would improve the evidence.",
+  "tags": [
+   "birds",
+   "biodiversity",
+   "habitats"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1559780529-cd8d39cd23c1",
+    "alt": "A person watching through large binoculars"
+   }
+  ]
+ },
+ {
+  "slug": "demo-traffic-flow-modelling",
+  "title": "Demo: Modelling Traffic at a School Gate",
+  "category": "mathematics",
+  "year": 2026,
+  "summary": "Vehicle arrivals at a school gate were counted for five mornings and compared with a Poisson model to explain queue lengths and suggest a better drop-off plan.",
+  "problem": "Every morning, congestion at the school gate delays learners and blocks the road. A mathematical model could show whether the problem is the number of vehicles or the way they are managed.",
+  "objectives": "Test whether arrivals fit a Poisson distribution and use a simple queueing model to estimate waiting times.",
+  "methodology": "Vehicles arriving at the gate were counted in one-minute intervals from 06:45 to 07:45 on five school days. The mean arrival rate was calculated and the observed frequency distribution compared with Poisson expectations using a chi-squared test. A single-server queue model with a service time of 18 seconds per vehicle was used to estimate queue length and waiting time during the peak 15 minutes.",
+  "results": "The average arrival rate was 3.1 vehicles per minute overall and 4.6 per minute between 07:15 and 07:30. The Poisson model fitted the whole hour well (χ² = 6.8, 5 degrees of freedom, p > 0.2). With a service rate of 3.3 per minute, the model predicted a mean queue of about 12 vehicles at peak, close to the observed average of 11.",
+  "conclusion": "Arrivals looked random, and the gate behaved like a queue operating near its capacity, so small reductions in service time would shorten waiting disproportionately. Staggering arrival times or opening a second gate would reduce delays, though real traffic includes pedestrians and buses not covered by the model.",
+  "tags": [
+   "probability",
+   "queueing",
+   "traffic"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1586805372042-327a923a697a",
+    "alt": "Dense traffic with buses and cars on a multi-lane road at dusk"
+   },
+   {
+    "unsplash": "photo-1521884189581-a6ede70026ea",
+    "alt": "A crowded street scene with cars and pedestrians"
+   }
+  ]
+ },
+ {
+  "slug": "demo-golden-ratio-nature",
+  "title": "Demo: Searching for the Golden Ratio in Plants",
+  "category": "mathematics",
+  "year": 2026,
+  "summary": "Spiral counts on pine cones, sunflower heads and pineapples were compared with Fibonacci numbers, and ratios of successive terms were compared with the golden ratio.",
+  "problem": "Claims about the golden ratio in nature are often repeated without measurement. Counting real spirals offers a way to test the idea.",
+  "objectives": "Count spirals in different plants, check whether they are consecutive Fibonacci numbers and calculate how close the ratios are to 1.618.",
+  "methodology": "Clockwise and anticlockwise spirals were counted on 20 pine cones, 8 sunflower heads and 6 pineapples. Counts were made by two students independently and compared. For each sample, the larger count divided by the smaller count was calculated. The Fibonacci sequence's successive ratios were also calculated for comparison.",
+  "results": "In 29 of 34 samples, the two counts were consecutive Fibonacci numbers (for example 8 and 13 for pine cones, 34 and 55 for sunflowers). The mean ratio of the larger to smaller count was 1.62 for sunflowers, 1.60 for pine cones and 1.58 for pineapples. The five exceptions included damaged or irregular specimens. The two counters agreed in 31 of 34 cases.",
+  "conclusion": "Most samples followed Fibonacci spiral counts and had ratios close to the golden ratio, which is consistent with the packing patterns of seeds. The sample was small and spirals were counted by eye, so the study supports the pattern but does not prove why it occurs.",
+  "tags": [
+   "Fibonacci",
+   "golden ratio",
+   "patterns"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1767725467112-e0e9140c9c1e",
+    "alt": "A white nautilus-style shell spiral on a pale background"
+   }
+  ]
+ },
+ {
+  "slug": "demo-exam-revision-survey",
+  "title": "Demo: Revision Habits Survey Analysis",
+  "category": "mathematics",
+  "year": 2026,
+  "summary": "An anonymous questionnaire of 120 senior learners was analysed to find whether weekly study hours and revision methods are associated with test marks.",
+  "problem": "Learners are often told to study more, but different methods may work better. Real data from a school can show which habits are associated with higher results.",
+  "objectives": "Describe the study habits of senior learners and test whether study hours and methods are related to term test marks.",
+  "methodology": "A questionnaire was completed by 120 learners in Forms 3 and 4. It asked for weekly study hours, main revision methods (rereading, past papers, group study), and permission to record the last term test average. Responses were entered in a spreadsheet. Means, scatter plots and correlation coefficients were calculated, and mean marks were compared by method.",
+  "results": "Mean weekly study time was 8.4 hours (range 1 to 24). The correlation between study hours and test mark was r = 0.31. Learners who mainly used past papers had a mean mark of 63%, compared with 57% for group study and 52% for rereading. Study hours above 15 per week showed little additional benefit.",
+  "conclusion": "More study was weakly associated with higher marks, and using past papers was associated with higher marks than rereading. The survey is observational, so it cannot show that methods cause better results, and learners who already do well may choose different methods.",
+  "tags": [
+   "statistics",
+   "survey",
+   "correlation"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1550592704-6c76defa9985",
+    "alt": "A student writing in an open notebook with a red pen"
+   },
+   {
+    "unsplash": "photo-1514369118554-e20d93546b30",
+    "alt": "A young woman studying at a table with an open book"
+   },
+   {
+    "unsplash": "photo-1627423896085-e3e694d88e40",
+    "alt": "Primary school pupils raising their hands in a classroom"
+   }
+  ]
+ },
+ {
+  "slug": "demo-optimal-garden-fencing",
+  "title": "Demo: Optimising a Garden Fence Layout",
+  "category": "mathematics",
+  "year": 2026,
+  "summary": "Calculus and a spreadsheet were used to find the rectangle of greatest area that can be enclosed with a fixed length of fencing, with and without an existing wall as one side.",
+  "problem": "A gardener has 40 m of fencing and wants the largest vegetable plot. The shape that gives the most area is not obvious, especially when part of the boundary already exists.",
+  "objectives": "Find the dimensions giving the maximum area for a rectangular plot using algebra and calculus, and check the result by calculation and with a scale model.",
+  "methodology": "For a fully fenced rectangle with perimeter 40 m, area A = x(20 − x) was differentiated to find the maximum. For a plot using a wall as one side, A = x(40 − 2x). Areas for many values of x were calculated in a spreadsheet and plotted. A scale model with 40 cm of string and graph paper was used to compare areas of rectangles, a circle and a semicircle.",
+  "results": "The maximum area for a rectangle with four fenced sides was 100 m² when the plot was a 10 m square. Using the wall as one side, the best plot was 10 m by 20 m (200 m²), twice the area. A circle with 40 m perimeter would enclose about 127 m², 27% more than the square. The graph paper model matched the calculations to within 3%.",
+  "conclusion": "Calculus and the spreadsheet agreed, and the wall doubled the available area. The circular shape is mathematically best but harder to build; a practical garden would also need paths and gates, which add constraints not modelled here.",
+  "tags": [
+   "optimisation",
+   "calculus",
+   "geometry"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1769831190663-95fe8454d8c9",
+    "alt": "A tall wooden fence beside a garden at sunset"
+   }
+  ]
+ },
+ {
+  "slug": "demo-dice-probability-experiment",
+  "title": "Demo: Testing Fairness of Homemade Dice",
+  "category": "mathematics",
+  "year": 2026,
+  "summary": "Dice carved from wood and moulded from clay were each rolled 300 times, and chi-squared tests were used to decide whether they were fair.",
+  "problem": "Games of chance rely on dice being fair. Handmade dice are rarely perfect, but how unfair can they be before the difference is noticeable?",
+  "objectives": "Test whether four handmade dice and one shop-bought die produce equally likely outcomes.",
+  "methodology": "Two dice were carved from wood and two were moulded from clay, with dots painted on. A commercial die was used as a control. Each was rolled 300 times in a tray with a raised edge and the results tallied. Expected frequency for each face was 50. A chi-squared test with 5 degrees of freedom was applied for each die, using a significance level of 5% (critical value 11.07).",
+  "results": "The shop-bought die gave χ² = 3.9 and passed. Wood die 1 gave χ² = 7.5 (pass), wood die 2 gave χ² = 14.2 (fail), clay die 1 gave χ² = 22.6 (fail) and clay die 2 gave χ² = 9.8 (pass). The failing clay die rolled a six 74 times and a one only 33 times.",
+  "conclusion": "Two of the four handmade dice were not fair at the 5% level, with the clay die showing a bias toward the heavier-faced six. A sample of 300 rolls can detect strong bias but may miss smaller ones, so more rolls would be needed for firmer conclusions.",
+  "tags": [
+   "probability",
+   "chi-squared",
+   "experiment"
+  ],
+  "images": [
+   {
+    "unsplash": "photo-1776389554587-4594c9f5aacd",
+    "alt": "Three white dice stacked in a tower against a dark background"
+   },
+   {
+    "unsplash": "photo-1646354380497-92a78ba8dcd8",
+    "alt": "Three white dice with blue pips mid-air"
+   }
+  ]
+ },
+ {
+  "slug": "demo-ai-waste-sorter",
+  "title": "Demo: Camera-Guided Waste Sorter",
+  "category": "engineering",
+  "year": 2026,
+  "summary": "A bench-scale sorting prototype uses a camera above a conveyor and servo-driven gates to direct paper, plastic and metal items into separate bins, and its classification accuracy was tested on 120 sample items.",
+  "problem": "Mixed recyclable waste takes time to separate by hand, and in many towns recyclables end up in landfill. A low-cost sorter could help small collectors and schools separate materials before sale.",
+  "objectives": "Build a conveyor with a camera and gates, train a classifier on three material classes and measure how often items reach the correct bin.",
+  "methodology": "The model uses a 60 cm belt driven by a geared motor, a USB camera above it, a small computer running an image classifier, and three servo gates ahead of labelled bins. The classifier was trained on about 900 photographs of clean paper, plastic and metal items taken on the belt under the same lighting. Forty items of each material, not used in training, were passed through one at a time and the bin that received each was recorded.",
+  "results": "Of 120 items, 104 (87%) went into the correct bin. Accuracy was 93% for metal, 88% for plastic and 80% for paper. Most errors were crumpled paper identified as plastic and shiny snack wrappers identified as metal. Average processing time was 1.4 seconds per item, and the belt was run at 6 cm per second.",
+  "conclusion": "The prototype sorted most clean items correctly, showing the idea is feasible at small scale. Real waste is dirty and mixed, so accuracy would be lower; more training images and a controlled lighting enclosure would improve the result.",
+  "tags": [
+   "recycling",
+   "computer vision",
+   "prototype"
+  ],
+  "images": [
+   {
+    "local": "pro1.png",
+    "alt": "Prototype waste sorter with a conveyor, camera and separate paper, plastic and metal bins"
+   }
+  ]
+ },
+ {
+  "slug": "demo-smart-composting-system",
+  "title": "Demo: Sensor-Guided Composting System",
+  "category": "environmental-science",
+  "year": 2026,
+  "summary": "A composting model with temperature and moisture sensors and a motorised mixer was run for four weeks and compared with an unmonitored heap of the same kitchen and garden waste.",
+  "problem": "Compost needs the right balance of moisture, air and heat to break down quickly, and gardeners rarely monitor it. Sensors and automatic mixing might speed up the process and reduce odours.",
+  "objectives": "Monitor temperature and moisture in a small composter, test whether timed mixing speeds decomposition, and compare with a heap left alone.",
+  "methodology": "The model has an input hopper, a chamber with a rotating paddle driven by a small motor, a temperature probe and a moisture probe connected to a display. A 20 kg mixture of vegetable waste, dry leaves and grass cuttings was loaded, and the motor was programmed to mix for 2 minutes every 6 hours. An identical 20 kg heap was kept in a box without mixing. Temperature was logged hourly, and moisture was adjusted to 50–60% by adding water. Mass was measured weekly.",
+  "results": "The mixed chamber reached 52 °C by day 5 and stayed above 45 °C for 10 days; the unmixed heap peaked at 41 °C. After four weeks, mass in the chamber had fallen by 46% compared with 31% for the heap, and the compost from the chamber was darker and crumbly. The display showed readings of about 30 °C and 55% moisture in week 4.",
+  "conclusion": "Regular mixing and moisture control produced higher temperatures and faster mass loss. The test used one batch of each, and compost quality was judged by appearance only, so germination tests and repeat batches would be needed to confirm the benefit.",
+  "tags": [
+   "compost",
+   "sensors",
+   "organic waste"
+  ],
+  "images": [
+   {
+    "local": "pro2.png",
+    "alt": "Composting model with an organic-waste hopper, sensor display, mixing motor and compost tray"
+   },
+   {
+    "unsplash": "photo-1794418095896-72c0933fd54c",
+    "alt": "Chopped wood chips and dry plant material used as compost bulking material"
+   }
+  ]
+ },
+ {
+  "slug": "demo-solar-floating-litter-collector",
+  "title": "Demo: Solar-Assisted Floating Litter Collector",
+  "category": "environmental-science",
+  "year": 2026,
+  "summary": "A floating model with bottle pontoons, a mesh basket and a small solar panel was tested in a water tank to see how much floating litter it could gather in ten minutes.",
+  "problem": "Plastic litter collects on the surface of dams and rivers where it is hard to reach. A small, low-cost collector could help communities and schools clear it.",
+  "objectives": "Build a floating collector powered by solar energy, and measure the amount of test litter it collects in a fixed time.",
+  "methodology": "Two rows of empty 500 mL bottles formed pontoons beside a central mesh basket. A 6 V solar panel powered a small motor and paddle at the rear. The model was tested in a 2 m by 1 m water tank with 40 pieces of floating litter (bottle caps, foam pieces and small plastic cuttings) scattered across it. The number collected in 10 minutes was counted under a bright sun and under cloud, with five runs each.",
+  "results": "In full sun, the collector gathered an average of 29 of 40 items (73%). Under cloud, it gathered 14 (35%) because the motor ran slowly. The collector floated level with up to about 600 g of litter in the basket. Light items such as foam escaped under the mesh on 6 of 10 runs.",
+  "conclusion": "The prototype collected most litter in sun but was heavily affected by weather, so a small battery would stabilise performance. A tank is calmer than a real water body, so tests with waves and current would be necessary before field use.",
+  "tags": [
+   "water",
+   "litter",
+   "solar"
+  ],
+  "images": [
+   {
+    "local": "pro3.png",
+    "alt": "Floating litter-collection prototype with bottle pontoons, a mesh basket and a small solar panel in a water tank"
+   }
+  ]
+ },
+ {
+  "slug": "demo-solar-rover-model",
+  "title": "Demo: Solar Rover Model",
+  "category": "energy",
+  "year": 2026,
+  "summary": "A four-wheel rover powered by small solar panels was tested on flat, sandy and sloped surfaces to measure speed and the minimum light needed to move.",
+  "problem": "Solar-powered vehicles are used for exploration and agriculture, but they work only when enough light reaches the panels. A model rover can show how surface and light level affect movement.",
+  "objectives": "Build a rover with four driven wheels and two solar panels, and measure its speed on three surfaces and its operating limit in dim light.",
+  "methodology": "The chassis was cut from plywood with four geared DC motors and wheels from toy parts. Two 6 V solar panels were connected in parallel to the motors through a switch. The rover was timed over a 2 m course on a tiled floor, a tray of dry sand and a 10° board, under a 500 W lamp and outdoors at midday. A light meter on a phone measured illuminance for the dim-light test. Each trial was repeated five times.",
+  "results": "Outdoors at midday, speed was 14 cm/s on tile, 6 cm/s on sand and 8 cm/s on the slope. Under the lamp, speeds were about 60% of outdoor values. The rover stopped when the light fell to roughly 12,000 lux, about the level of overcast daylight. The model weighed 1.4 kg.",
+  "conclusion": "The rover moved reliably in strong light but depended entirely on it, and sand and slope slowed it considerably. Adding a battery, bigger panels or lighter materials would extend its range, and tests would be needed outdoors on natural terrain.",
+  "tags": [
+   "robotics",
+   "solar",
+   "rover"
+  ],
+  "images": [
+   {
+    "local": "pro4.png",
+    "alt": "Four-wheel rover model with small solar panels, a dish antenna and instrument-like attachments"
+   },
+   {
+    "unsplash": "photo-1624397640148-949b1732bb0a",
+    "alt": "A worker installing a black solar panel on a rooftop"
+   }
+  ]
+ },
+ {
+  "slug": "demo-prosthetic-hand-prototype",
+  "title": "Demo: Motor-Driven Hand Prototype",
+  "category": "engineering",
+  "year": 2026,
+  "summary": "A plastic-segment mechanical hand with finger linkages driven by small motors was tested for grip on five everyday objects and for repeatability over 100 cycles.",
+  "problem": "Prosthetic hands are very expensive, putting them out of reach for many people. Understanding how a simple motor-driven hand works offers a starting point for low-cost designs.",
+  "objectives": "Build a hand with movable fingers driven by motors and a wired controller, and measure its ability to grip typical objects.",
+  "methodology": "Fingers were made from segmented plastic parts joined with pins and moved by nylon cords pulled by small geared motors, with a thumb that rotates by a separate motor. A microcontroller board connected to push buttons controlled open and close motions, and limit switches stopped the motors. The hand was tested on five objects (a pen, tennis ball, cup, small bottle and a 200 g mass) with 10 attempts each, and then run through 100 open-close cycles.",
+  "results": "The hand successfully held the tennis ball, cup and bottle in 10 of 10 attempts, the 200 g mass in 8 of 10 and the pen in 4 of 10. The grip could lift at most about 450 g. After 100 cycles, one cord had stretched and needed re-tensioning, and one motor was noticeably warm.",
+  "conclusion": "The prototype worked for larger objects but not for fine tasks, and the cord drive needed maintenance. It demonstrates principles of tendon-driven mechanisms, but any real prosthesis would need specialist design, safety testing and fitting by a professional.",
+  "tags": [
+   "robotics",
+   "mechanics",
+   "actuation"
+  ],
+  "images": [
+   {
+    "local": "pro5.png",
+    "alt": "Mechanical hand and forearm prototype with finger linkages, motors, controller board and battery packs"
+   }
+  ]
+ },
+ {
+  "slug": "demo-automated-drink-dispenser",
+  "title": "Demo: Programmed Drink Dispenser",
+  "category": "computer-science",
+  "year": 2026,
+  "summary": "A microcontroller-driven dispenser pumps a chosen drink into a cup in a set volume, and its accuracy and repeatability were measured over 60 dispenses.",
+  "problem": "Serving drinks manually at school events is slow and inconsistent. A programmed dispenser could pour accurate quantities and reduce spills, offering a good project for learning control systems.",
+  "objectives": "Program a dispenser with a menu and a rotary control, calibrate the pump and measure how close the delivered volume is to the target.",
+  "methodology": "A wooden enclosure holds two small peristaltic pumps, a display and a rotary knob connected to a microcontroller. The user selects a drink and quantity (100 ml, 200 ml), and the pump runs for a calibrated time. Pump time per millilitre was found by dispensing into a measuring cylinder over ten runs. Then 30 dispenses of 100 ml and 30 of 200 ml were weighed using water, assuming 1 g per ml.",
+  "results": "The average volume for the 100 ml setting was 98.6 ml (range 94 to 103) and for the 200 ml setting 197.9 ml (range 190 to 206). Variation grew when the reservoir was less than a quarter full. The dispenser took 11 seconds for 200 ml. The first calibration was off by 6% and had to be adjusted.",
+  "conclusion": "The dispenser was accurate to within about 3% under normal conditions. Reservoir level affected the flow, which could be fixed with a flow sensor. The test used water only; sugary drinks may behave differently, and food-grade tubing and cleaning routines would be necessary for real use.",
+  "tags": [
+   "automation",
+   "microcontroller",
+   "dispensing"
+  ],
+  "images": [
+   {
+    "local": "pro6.png",
+    "alt": "Wooden automated drink dispenser prototype with a screen, control knob and cup beneath a nozzle"
+   },
+   {
+    "unsplash": "photo-1758685734153-132c8620c1bd",
+    "alt": "Students in lab coats carrying out a test-tube experiment"
+   }
+  ]
+ }
+]
