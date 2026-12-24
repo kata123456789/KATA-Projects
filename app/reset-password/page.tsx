@@ -12,5 +12,5 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
 }
 
 function Expired() {
-  return <div className="mx-auto max-w-[440px] px-5 py-24"><h1 className="text-3xl font-semibold">Reset link unavailable</h1><p className="mt-3 text-muted-foreground">This link has expired or is invalid. Request a new password reset email.</p><Link href="/forgot-password" className="mt-7 inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-primary-foreground">Request a new link</Link></div>;
+  return <div className="mx-auto max-w-[440px] px-5 py-24"><h1 className="text-3xl font-normal">Reset link unavailable</h1><p className="mt-3 text-muted-foreground">This link has expired or is invalid. Request a new password reset email.</p><Link href="/forgot-password" className="mt-7 inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-primary-foreground">Request a new link</Link></div>;
 }

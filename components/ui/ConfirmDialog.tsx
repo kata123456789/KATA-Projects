@@ -38,7 +38,7 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onOpenCh
   }
 
   return <dialog ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onKeyDown={trapDialogFocus} onCancel={event => { event.preventDefault(); if (!pending) onOpenChange(false); }} className="fixed inset-0 m-auto w-[min(calc(100%-2rem),28rem)] rounded-lg border border-border bg-background p-6 text-foreground backdrop:bg-black/40">
-    <h2 id={`${id}-title`} className="text-lg font-semibold">{title}</h2>
+    <h2 id={`${id}-title`} className="text-lg font-medium">{title}</h2>
     <p id={`${id}-description`} className="mt-2 text-sm text-muted-foreground">{description}</p>
     {error && <p role="alert" className="mt-3 text-sm text-danger">The action could not be completed. Please try again.</p>}
     <div className="mt-6 flex flex-wrap justify-end gap-2">
