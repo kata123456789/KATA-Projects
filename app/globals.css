@@ -922,7 +922,7 @@ h1, h2, h3 { font-family: inherit; }
 .home-hero-earth { top: 0; left: 0; width: clamp(130px, 22vw, 343px); }
 .home-hero-satellite { top: 20px; right: 0; width: clamp(130px, 22vw, 330px); mix-blend-mode: multiply; }
 .home-hero-copy { position: relative; z-index: 1; max-width: 560px; text-align: center; }
-.home-hero-copy h1 { font-size: clamp(40px, 4.8vw, 66px); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; }
+.home-hero-copy h1 { font-size: clamp(40px, 4.8vw, 66px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
 .home-hero-copy p { margin: 22px auto 0; max-width: 500px; color: var(--muted-foreground); font-size: 16px; line-height: 1.5; }
 .home-hero-copy .home-primary-button { margin-top: 26px; }
 .home-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(64px, 7vw, 96px); max-width: 1400px; margin: 0 auto; padding: 24px var(--page-gutter) 40px; }
