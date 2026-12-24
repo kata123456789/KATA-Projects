@@ -4,9 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CategoryCarousel } from "@/components/home/CategoryCarousel";
 import { EditorialRow } from "@/components/home/EditorialRow";
-import { HowItWorks } from "@/components/home/HowItWorks";
 import { InspiredCarousel } from "@/components/home/InspiredCarousel";
-import { NewsletterSignup } from "@/components/home/NewsletterSignup";
 import { ArchiveEmptyVisual } from "@/components/ui/ArchiveEmptyVisual";
 import { RevealChildren } from "@/components/ui/RevealChildren";
 import { getCurrentViewer } from "@/lib/auth/viewer";
@@ -14,7 +12,6 @@ import { getLatestEditorial } from "@/lib/data/editorial";
 import { getActivePublicCategories, getPublicProjects } from "@/lib/data/public";
 import { parsePublicProjectFilters } from "@/lib/data/public-input";
 import { getSavedIdsAmong } from "@/lib/data/saved";
-import { newsletterEnabled } from "@/lib/newsletter";
 
 const HERO_TITLE = "Unlock your potential within you";
 
@@ -63,12 +60,10 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
           <Link href={publishHref}>Publish a project</Link>
         </section>}
 
-      <HowItWorks publishHref={publishHref} />
-
       <section className="home-cta" aria-labelledby="home-cta-title">
         <div className="home-cta-copy">
           <h2 id="home-cta-title">Ready to get started?</h2>
-          <p>Share the experiment or prototype you are proud of, so the next student can learn from it. Start a draft now and finish it when you are ready.</p>
+          <p>Document your experiment or prototype in four short steps: overview, research, media and review. An administrator checks every submission before it appears in the public archive.</p>
           <Link href={publishHref} className="home-primary-button">Start a project</Link>
         </div>
         <Image src="/design/cta-trifold-board.png" alt="" width={360} height={313} className="home-cta-art" />
@@ -79,8 +74,6 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
       <EditorialRow label="Competing opportunities" title="Competing opportunities" href="/opportunities" linkLabel="More fairs" cards={opportunities} compact />
 
       <EditorialRow label="Blog posts" title="From the blog" href="/blog" linkLabel="Read the blog" cards={posts} />
-
-      {newsletterEnabled() && <NewsletterSignup />}
     </RevealChildren>
   </div>;
 }
