@@ -921,9 +921,10 @@ h1, h2, h3 { font-family: inherit; }
 .home-hero-art { position: absolute; z-index: 0; height: auto; pointer-events: none; user-select: none; }
 .home-hero-earth { top: 0; left: 0; width: clamp(130px, 22vw, 343px); }
 .home-hero-satellite { top: 20px; right: 0; width: clamp(130px, 22vw, 330px); mix-blend-mode: multiply; }
-.home-hero-copy { position: relative; z-index: 1; max-width: 560px; text-align: center; }
-.home-hero-copy h1 { font-size: clamp(40px, 4.8vw, 66px); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; }
-.home-hero-copy p { margin: 22px auto 0; max-width: 500px; color: var(--muted-foreground); font-size: 16px; line-height: 1.5; }
+.home-hero-copy { position: relative; z-index: 1; max-width: 720px; text-align: center; }
+/* Matches the Kickstarter creators hero: Inter 800 at 80px, 0.9 line height, -1.3px tracking, #282828. */
+.home-hero-copy h1 { color: var(--foreground); font-size: clamp(44px, 5.4vw, 80px); font-weight: 800; letter-spacing: -.01625em; line-height: .9; text-wrap: balance; }
+.home-hero-copy p { margin: 16px auto 0; max-width: 600px; color: var(--foreground); font-size: clamp(17px, 1.4vw, 20px); font-weight: 400; line-height: 1.4; }
 .home-hero-copy .home-primary-button { margin-top: 26px; }
 .home-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(64px, 7vw, 96px); max-width: 1400px; margin: 0 auto; padding: 24px var(--page-gutter) 40px; }
 .home-sections > * { min-width: 0; }
