@@ -7,6 +7,7 @@ import { safeReturnPath } from "@/lib/auth/return-path";
 import { googleSignInEnabled, LOGIN_ERROR_MESSAGES } from "@/lib/auth/google";
 import { admitStudentSession } from "@/lib/auth/student-gate";
 
+/** Password forms: administrator sign-in and the password reset flow. Students sign in by email code or Google. */
 export type AuthFormState = { error?: string; success?: string; field?: "email" | "password" | "confirmPassword"; adminPortal?: boolean };
 
 function emailFrom(form: FormData) {
@@ -32,38 +33,55 @@ async function siteOrigin() {
   throw new Error("APP_URL must be configured for email links.");
 }
 
-export async function signUp(_previous: AuthFormState, form: FormData): Promise<AuthFormState> {
+export type EmailCodeState = {
+  error?: string;
+  field?: "email" | "code";
+  adminPortal?: boolean;
+  /** Set once a code has been sent: the address it went to and when (ms), for the resend cooldown. */
+  email?: string;
+  sentAt?: number;
+};
+
+const CODE_PATTERN = /^\d{6,10}$/;
+
+/**
+ * Step 1 of passwordless sign-in: emails a one-time code and a sign-in link.
+ * The same request signs up a new address (it becomes a student through the
+ * `auth.users` trigger) or signs in an existing one, so the reply never says which.
+ */
+export async function requestEmailCode(_previous: EmailCodeState, form: FormData): Promise<EmailCodeState> {
   const email = emailFrom(form);
-  const password = passwordFrom(form);
   if (!email) return { error: "Enter a valid email address.", field: "email" };
-  if (!password) return { error: "Use a password with 8 to 128 characters.", field: "password" };
-  if (form.get("confirmPassword") !== password) return { error: "Passwords do not match.", field: "confirmPassword" };
   const next = safeReturnPath(form.get("next"));
-  const supabase = await createSupabaseServerClient();
-  let hasSession = false;
   try {
     const origin = await siteOrigin();
-    const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` } });
+    const supabase = await createSupabaseServerClient();
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: true, emailRedirectTo: `${origin}/auth/callback?flow=email&next=${encodeURIComponent(next)}` },
+    });
     if (error) {
-      if (error.code === "weak_password") return { error: "Choose a stronger password." };
-      return { error: "Unable to create an account right now. Please try again." };
+      if (error.status === 429 || error.code === "over_email_send_rate_limit" || error.code === "over_request_rate_limit") {
+        return { error: "Too many emails were requested. Wait a minute, then try again.", field: "email" };
+      }
+      return { error: "We couldn’t send the email right now. Please try again.", field: "email" };
     }
-    hasSession = !!data.session;
   } catch {
-    return { error: "Unable to create an account right now. Please try again." };
+    return { error: "We couldn’t send the email right now. Please try again.", field: "email" };
   }
-  if (hasSession) redirect(next);
-  return { success: "If this address can be registered, check your email for a confirmation link. You can then log in." };
+  return { email, sentAt: Date.now() };
 }
 
-export async function logIn(_previous: AuthFormState, form: FormData): Promise<AuthFormState> {
+/** Step 2: verifies the emailed code, then applies the same student gate as every other sign-in. */
+export async function verifyEmailCode(_previous: EmailCodeState, form: FormData): Promise<EmailCodeState> {
   const email = emailFrom(form);
-  const password = form.get("password");
-  if (!email || typeof password !== "string" || !password) return { error: "Enter your email and password.", field: !email ? "email" : "password" };
+  const raw = form.get("code");
+  const code = typeof raw === "string" ? raw.replace(/\s+/g, "") : "";
+  if (!email) return { error: "Start again with your email address.", field: "email" };
+  if (!CODE_PATTERN.test(code)) return { error: "Enter the code from the email.", field: "code" };
   const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "Could not log in. Check your details or confirm your email, then try again." };
-  // Administrators never hold a student session; they use the separate admin portal.
+  const { data, error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
+  if (error || !data.user) return { error: "That code is incorrect or has expired. Check the email or request a new code.", field: "code" };
   const refusal = await admitStudentSession(supabase, data.user.id);
   if (refusal) return { error: LOGIN_ERROR_MESSAGES[refusal], adminPortal: refusal === "admin" || undefined };
   redirect(safeReturnPath(form.get("next")));

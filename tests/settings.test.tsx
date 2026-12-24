@@ -10,7 +10,7 @@ vi.mock("next/navigation", () => ({ redirect: vi.fn((path: string) => { throw ne
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import SettingsPage from "../app/settings/page";
-import { changeAccountPassword, saveDisplayName } from "../app/actions/settings";
+import { saveDisplayName } from "../app/actions/settings";
 import { logOut } from "../app/actions/auth";
 
 const owner = "11111111-1111-4111-8111-111111111111";
@@ -93,17 +93,6 @@ describe("account settings", () => {
     const denied = fakeClient({ failUpdate: true });
     clientMock.mockResolvedValue(denied.client as never);
     expect((await saveDisplayName({}, form({ displayName: "Valid" }))).error).toMatch(/Could not save/);
-  });
-
-  it("changes password through Auth with current password and handles failures", async () => {
-    const fake = fakeClient();
-    clientMock.mockResolvedValue(fake.client as never);
-    const data = form({ currentPassword: "old-password", newPassword: "new-password", confirmPassword: "new-password" });
-    expect((await changeAccountPassword({}, data)).success).toBe("Password changed.");
-    expect(fake.updateUser).toHaveBeenCalledWith({ password: "new-password", current_password: "old-password" });
-    expect((await changeAccountPassword({}, form({ currentPassword: "old", newPassword: "new-password", confirmPassword: "other" }))).error).toMatch(/match/);
-    fake.updateUser.mockResolvedValueOnce({ error: { message: "bad password" } } as never);
-    expect((await changeAccountPassword({}, data)).error).toMatch(/Could not change/);
   });
 
   it("signs out and redirects to login", async () => {

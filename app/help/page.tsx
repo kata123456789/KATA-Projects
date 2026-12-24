@@ -54,8 +54,8 @@ const groups: Group[] = [
     { q: "How do I report a problem with a project?", a: <p>Use <strong>Report</strong> on the project page to flag privacy, copyright, unsafe content, spam or another problem. Reports are confidential, go to archive administrators and can be sent without signing in.</p> },
   ] },
   { id: "help-account", title: "Your account", questions: [
-    { q: "I forgot my password.", a: <p>Use <Link href="/forgot-password">Forgot password</Link> on the login page. We will email you a link to choose a new one.</p> },
-    { q: "How do I change my display name or password?", a: <p>Open <strong>Settings</strong> from your account menu. Changing your display name does not change the byline on versions that were already approved.{googleSignInEnabled() && " If you signed up with Google you have no archive password yet; use Forgot password with the same email address to set one."}</p> },
+    { q: "How do I log in? I don’t have a password.", a: <p>There’s no password. Enter your email on the <Link href="/login">login page</Link> and we will email you a one-time code and a sign-in link. New email addresses get a free student account the same way.{googleSignInEnabled() && " You can also continue with Google."}</p> },
+    { q: "How do I change my display name?", a: <p>Open <strong>Settings</strong> from your account menu. Changing your display name does not change the byline on versions that were already approved.</p> },
   ] },
 ];
 

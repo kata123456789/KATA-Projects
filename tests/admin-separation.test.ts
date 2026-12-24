@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createAdminSessionClient } from "@/lib/supabase/admin-session";
 import { adminLogIn } from "../app/actions/admin-auth";
-import { logIn } from "../app/actions/auth";
+import { verifyEmailCode } from "../app/actions/auth";
 import { getCurrentViewer } from "../lib/auth/viewer";
 import { adminLoginHref, safeAdminReturnPath } from "../lib/auth/return-path";
 import { hidesSiteChrome } from "../components/layout/HideOnAuthRoutes";
@@ -30,6 +30,7 @@ function sessionClient(profile: { role: string; account_status: string } | null)
   const client = {
     auth: {
       signInWithPassword: vi.fn(async () => ({ data: { user: { id: userId } }, error: null })),
+      verifyOtp: vi.fn(async () => ({ data: { user: { id: userId } }, error: null })),
       getClaims: vi.fn(async () => ({ data: { claims: { sub: userId } }, error: null })),
       signOut,
     },
@@ -88,7 +89,7 @@ describe("student sign-in", () => {
   it("rejects administrator accounts and points them to the admin portal", async () => {
     const admin = sessionClient({ role: "admin", account_status: "active" });
     studentClient.mockResolvedValue(admin.client);
-    const result = await logIn({}, form({ email: "admin@example.org", password: "secret-pass", next: "/dashboard" }));
+    const result = await verifyEmailCode({}, form({ email: "admin@example.org", code: "123456", next: "/dashboard" }));
     expect(result).toMatchObject({ adminPortal: true });
     expect(admin.signOut).toHaveBeenCalledWith({ scope: "local" });
   });
@@ -96,7 +97,7 @@ describe("student sign-in", () => {
   it("still signs students in", async () => {
     const student = sessionClient({ role: "student", account_status: "active" });
     studentClient.mockResolvedValue(student.client);
-    await expect(logIn({}, form({ email: "s@example.org", password: "secret-pass", next: "/dashboard" })))
+    await expect(verifyEmailCode({}, form({ email: "s@example.org", code: "123456", next: "/dashboard" })))
       .rejects.toThrow("redirect:/dashboard");
     expect(student.signOut).not.toHaveBeenCalled();
   });

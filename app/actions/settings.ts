@@ -36,27 +36,3 @@ export async function saveDisplayName(_previous: SettingsState, form: FormData):
     return { error: "Could not save your display name. Please try again." };
   }
 }
-
-export async function changeAccountPassword(_previous: SettingsState, form: FormData): Promise<SettingsState> {
-  const current = form.get("currentPassword");
-  const next = form.get("newPassword");
-  if (typeof current !== "string" || !current) return { error: "Enter your current password." };
-  if (typeof next !== "string" || next.length < 8 || next.length > 128) return { error: "Use a new password with 8 to 128 characters." };
-  if (form.get("confirmPassword") !== next) return { error: "New passwords do not match." };
-  if (current === next) return { error: "Choose a different password." };
-
-  try {
-    const supabase = await createSupabaseServerClient();
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) return { error: "Your session has expired. Log in and try again." };
-    const { data: profile, error: profileError } = await supabase.from("profiles")
-      .select("account_status").eq("id", user.id).maybeSingle();
-    if (profileError || !profile || profile.account_status !== "active") return { error: "Account settings are unavailable." };
-
-    const { error } = await supabase.auth.updateUser({ password: next, current_password: current });
-    if (error) return { error: "Could not change your password. Check your current password or use the reset link below." };
-    return { success: "Password changed." };
-  } catch {
-    return { error: "Could not change your password. Try again or use the reset link below." };
-  }
-}

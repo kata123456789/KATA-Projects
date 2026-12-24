@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useFormStatus } from "react-dom";
-import { changeAccountPassword, saveDisplayName, type SettingsState } from "@/app/actions/settings";
+import { saveDisplayName, type SettingsState } from "@/app/actions/settings";
 
 function Submit({ children }: { children: string }) {
   const { pending } = useFormStatus();
@@ -31,33 +31,21 @@ export function DisplayNameSettings({ displayName, idPrefix = "settings" }: { di
   </section>;
 }
 
-export function PasswordSettings({ email, idPrefix = "settings" }: { email: string; idPrefix?: string }) {
-  const [passwordState, passwordAction] = useActionState(changeAccountPassword, {} as SettingsState);
-
+/** Students sign in with an emailed code or Google, so there is no password to manage. */
+export function SignInSettings({ email, idPrefix = "settings" }: { email: string; idPrefix?: string }) {
   return <section className="settings-section" aria-labelledby={`${idPrefix}-security`}>
-    <h2 id={`${idPrefix}-security`}>Sign-in and password</h2>
+    <h2 id={`${idPrefix}-security`}>Sign-in</h2>
     <p>Your email is used for sign-in and is not displayed as a project author name.</p>
     <p className="settings-email"><span>Email</span><strong>{email}</strong></p>
-    <form action={passwordAction} className="settings-form">
-      <label htmlFor={`${idPrefix}-current-password`}>Current password</label>
-      <input id={`${idPrefix}-current-password`} name="currentPassword" type="password" autoComplete="current-password" required className="settings-input" />
-      <label htmlFor={`${idPrefix}-new-password`}>New password</label>
-      <input id={`${idPrefix}-new-password`} name="newPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={128} className="settings-input" />
-      <label htmlFor={`${idPrefix}-confirm-password`}>Confirm new password</label>
-      <input id={`${idPrefix}-confirm-password`} name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={128} className="settings-input" />
-      {passwordState.error && <p role="alert" className="settings-error">{passwordState.error}</p>}
-      {passwordState.success && <p role="status" className="settings-success">{passwordState.success}</p>}
-      <Submit>Change password</Submit>
-    </form>
-    <Link href="/forgot-password" className="settings-text-link">Forgot your current password?</Link>
+    <p>There’s no password to remember. Each time you log in we email a one-time code and sign-in link to this address. If you use Google with the same address, that works too.</p>
   </section>;
 }
 
-type SettingsTab = "profile" | "password";
+type SettingsTab = "profile" | "sign-in";
 
 const tabIcons: Record<SettingsTab, ReactNode> = {
   profile: <><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></>,
-  password: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
+  "sign-in": <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
 };
 
 /**
@@ -75,7 +63,7 @@ export function AccountSettingsForm({ displayName, email, idPrefix = "settings",
   onClose?: () => void;
 }) {
   const [tab, setTab] = useState<SettingsTab>("profile");
-  const tabs: { id: SettingsTab; label: string }[] = [{ id: "profile", label: "Profile" }, { id: "password", label: "Password" }];
+  const tabs: { id: SettingsTab; label: string }[] = [{ id: "profile", label: "Profile" }, { id: "sign-in", label: "Sign-in" }];
   const heading = titleId ?? `${idPrefix}-title`;
 
   return <div className="settings-panel">
@@ -96,8 +84,8 @@ export function AccountSettingsForm({ displayName, email, idPrefix = "settings",
       <div role="tabpanel" id={`${idPrefix}-panel-profile`} aria-labelledby={`${idPrefix}-tab-profile`} hidden={tab !== "profile"} className="settings-content">
         <DisplayNameSettings displayName={displayName} idPrefix={idPrefix} />
       </div>
-      <div role="tabpanel" id={`${idPrefix}-panel-password`} aria-labelledby={`${idPrefix}-tab-password`} hidden={tab !== "password"} className="settings-content">
-        <PasswordSettings email={email} idPrefix={idPrefix} />
+      <div role="tabpanel" id={`${idPrefix}-panel-sign-in`} aria-labelledby={`${idPrefix}-tab-sign-in`} hidden={tab !== "sign-in"} className="settings-content">
+        <SignInSettings email={email} idPrefix={idPrefix} />
       </div>
     </div>
   </div>;

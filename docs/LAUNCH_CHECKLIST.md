@@ -36,15 +36,15 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] Bootstrap the first admin account through a privileged, documented process (there is no admin signup), then confirm it can sign in only at `/admin/login`.
 - [ ] **Domain for The Ambition Archive.** Register the chosen domain (WHOIS showed `ambitionarchive.org`, `.com` and `.net` unregistered on 20 December 2026; confirm at a registrar, and check `.co.zw` with a Zimbabwean registrar). Run a WIPO Global Brand Database search for "Ambition Archive" and check social handles before public branding.
 - [ ] Choose the host and domain. Set `APP_URL` (HTTPS), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` per environment.
-- [ ] Configure Supabase Auth: set the Site URL, add `APP_URL/auth/callback**` to the redirect allow list, enable email/password, and choose the Confirm email setting.
-- [ ] Configure reliable SMTP and the Confirm signup and Reset password email templates (`docs/AUTH_SETUP.md`). Test delivery to a real mailbox. Supabase's built-in mailer is heavily rate-limited, so signup confirmation and password reset will fail at real volume without a proper SMTP provider.
+- [ ] Configure Supabase Auth: set the Site URL, add `APP_URL/auth/callback**` to the redirect allow list, enable the Email provider (student email codes and admin passwords), set Email OTP length to 6, and choose the Confirm email setting.
+- [ ] Configure reliable SMTP and the Magic link (sign-in code), Confirm signup and Reset password email templates (`docs/AUTH_SETUP.md`). Test delivery to a real mailbox. Supabase's built-in mailer is heavily rate-limited, so student sign-in codes and password reset will fail at real volume without a proper SMTP provider.
 - [ ] Set up error monitoring/logging and database backups, and write a restore procedure. As of 9 December the code has no error-tracking, analytics or logging integration.
 - [ ] **Analytics (deferred, owner decision 23 December 2026).** PostHog is not set up yet. When added, start cookieless (no cookies/localStorage, no autocapture, no session replay, no `identify()` on student accounts) and update `/privacy`; consent-based tracking needs legal review first.
 
 ## 4. Scale and operations (needed for many users)
 
 - [ ] **Public images on the CDN: verify on a Vercel deployment.** The code was built on 20 December (`/api/media/public/[id]`, resized widths, tag purge). To verify on a deployment: request a cover twice and confirm `x-vercel-cache: HIT` on the second request. Unpublish that project and confirm the same URL returns 404 within seconds (no stale `HIT`). Repeat for a replaced revision and for a published editorial cover. The purge cannot be tested locally.
-- [ ] **Bot and abuse protection.** Add bot protection or a server-checked CAPTCHA to signup, login, password reset and reports, in addition to the `X-Forwarded-For` check in section 2 (`app/api/projects/[slug]/reports/route.ts`).
+- [ ] **Bot and abuse protection.** Add bot protection or a server-checked CAPTCHA to the email-code request (it sends mail to any address), admin login, password reset and reports, in addition to the `X-Forwarded-For` check in section 2 (`app/api/projects/[slug]/reports/route.ts`).
 - [ ] **Moderation capacity.** Every submission waits for a human admin. Decide how many reviewers are needed, the target review time students are told, and how reviewers learn that the queue is growing.
 - [ ] **Load and plan limits.** Load-test the public pages, search and image delivery against the production Supabase plan's limits on database connections, storage egress and auth email, and choose plans that match expected traffic.
 
@@ -60,7 +60,7 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 
 ## 6. Verification still outstanding
 
-- [ ] End-to-end signed-in journeys: signup, email confirmation, login, logout and password reset with real email delivery, and session expiry.
+- [ ] End-to-end signed-in journeys: email-code signup and login (code and link, same and other device), logout, admin password reset with real email delivery, and session expiry.
 - [ ] Student journey: create a project, complete Overview, Research, Media and Review, upload in the browser (picker, progress, retry, refresh, mobile), preview, submit, edit after approval, bookmarks and settings.
 - [ ] Admin journey: review queue, approve, reject with feedback, parallel/stale decision (409), categories, reports, unpublish, and opportunities/blog create, edit and publish.
 - [ ] Capture the authenticated admin portal at mobile, tablet and desktop widths (never done).

@@ -24,10 +24,35 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL(next, request.url));
   }
 
+  // Emailed sign-in link (the same email also carries the one-time code).
+  // token_hash works across devices; a PKCE code only in the requesting browser.
+  if (params.get("flow") === "email") {
+    const failed = (reason: LoginErrorCode) =>
+      NextResponse.redirect(new URL(`/login?error=${reason}&next=${encodeURIComponent(next)}`, request.url));
+    const supabase = await createSupabaseServerClient();
+    let userId: string | null = null;
+    if (token_hash && type === "email") {
+      const { data, error } = await supabase.auth.verifyOtp({ token_hash, type: "email" });
+      if (!error) userId = data.user?.id ?? null;
+    } else if (code) {
+      const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+      if (!error) userId = data.user?.id ?? null;
+    }
+    if (!userId) return failed("link");
+    const refusal = await admitStudentSession(supabase, userId);
+    if (refusal) return failed(refusal);
+    return NextResponse.redirect(new URL(next, request.url));
+  }
+
   if (token_hash && (type === "email" || type === "recovery")) {
     const supabase = await createSupabaseServerClient();
-    const { error } = await supabase.auth.verifyOtp({ token_hash, type });
-    if (!error) return NextResponse.redirect(new URL(type === "recovery" ? "/reset-password" : next, request.url));
+    const { data, error } = await supabase.auth.verifyOtp({ token_hash, type });
+    if (!error && type === "recovery") return NextResponse.redirect(new URL("/reset-password", request.url));
+    if (!error && data.user) {
+      const refusal = await admitStudentSession(supabase, data.user.id);
+      return NextResponse.redirect(new URL(refusal ? `/login?error=${refusal}` : next, request.url));
+    }
+    if (type === "email") return NextResponse.redirect(new URL(`/login?error=link&next=${encodeURIComponent(next)}`, request.url));
   }
   if (code) {
     const supabase = await createSupabaseServerClient();
