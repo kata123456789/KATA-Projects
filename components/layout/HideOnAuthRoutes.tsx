@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { usePathname, useSelectedLayoutSegment } from "next/navigation";
+import { useState, type ReactNode } from "react";
 
 /** Auth pages are a full-screen split layout with only the logo, so site chrome is hidden there. */
 export const AUTH_ROUTES = ["/login", "/signup", "/forgot-password", "/reset-password"] as const;
@@ -11,8 +11,21 @@ export function hidesSiteChrome(pathname: string) {
   return (AUTH_ROUTES as readonly string[]).includes(pathname) || pathname === "/admin" || pathname.startsWith("/admin/");
 }
 
-export function HideOnAuthRoutes({ children }: { children: ReactNode }) {
+/**
+ * The path the site chrome follows. While the sign-in popup is open over a page (the intercepted
+ * /login or /signup in the root `@auth` slot), the address bar shows the auth route but the page
+ * behind it, with its header and footer, stays as it was.
+ */
+function useChromePathname() {
   const pathname = usePathname();
+  const overlay = useSelectedLayoutSegment("auth")?.startsWith("(.)") ?? false;
+  const [background, setBackground] = useState(pathname);
+  if (!overlay && background !== pathname) setBackground(pathname);
+  return overlay ? background : pathname;
+}
+
+export function HideOnAuthRoutes({ children }: { children: ReactNode }) {
+  const pathname = useChromePathname();
   if (hidesSiteChrome(pathname)) return null;
   return children;
 }
@@ -30,7 +43,7 @@ export function showsSiteFooter(pathname: string) {
 }
 
 export function ShowOnFooterRoutes({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useChromePathname();
   if (!showsSiteFooter(pathname)) return null;
   return children;
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { requestEmailCode, signInWithGoogle, verifyEmailCode, type EmailCodeState } from "@/app/actions/auth";
+import { useCloseAuthModal } from "./AuthModal";
 
 const RESEND_COOLDOWN_SECONDS = 60;
 const initial: EmailCodeState = {};
@@ -63,7 +64,8 @@ function CodeForm({ email, next }: { email: string; next: string }) {
  * Passwordless student sign-in and sign-up in one card: email → one-time code
  * (the same email also carries a sign-in link), with optional Google.
  */
-export function EmailCodeAuth({ next = "/dashboard", google = false, initialError }: { next?: string; google?: boolean; initialError?: EmailCodeState }) {
+export function EmailCodeAuth({ next = "/dashboard", google = false, initialError, variant = "page" }: { next?: string; google?: boolean; initialError?: EmailCodeState; variant?: "page" | "modal" }) {
+  const closeModal = useCloseAuthModal();
   // A failed resend keeps the student on the code step with the earlier send time.
   const [requestState, requestAction] = useActionState(async (previous: EmailCodeState, form: FormData) => {
     const result = await requestEmailCode(previous, form);
@@ -84,15 +86,12 @@ export function EmailCodeAuth({ next = "/dashboard", google = false, initialErro
     return () => window.clearTimeout(timer);
   }, [secondsLeft, now]);
 
-  const close = <Link href="/" className="code-auth-close" aria-label="Close and go to the homepage">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
-  </Link>;
+  const closeIcon = <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>;
+  const close = variant === "modal" && closeModal
+    ? <button type="button" onClick={closeModal} className="code-auth-close" aria-label="Close">{closeIcon}</button>
+    : <Link href="/" className="code-auth-close" aria-label="Close and go to the homepage">{closeIcon}</Link>;
 
-  return <div className="code-auth-page">
-    <Link href="/" className="auth-logo" aria-label="The Ambition Archive, home">
-      <Image src="/logo/black_app_logo.svg" alt="" width={251} height={399} unoptimized loading="eager" />
-    </Link>
-    <section className="code-auth-card" aria-labelledby="code-auth-title">
+  const card = <section className="code-auth-card" aria-labelledby="code-auth-title">
       {close}
       {!sent ? <>
         <h1 id="code-auth-title">Log in or sign up</h1>
@@ -132,6 +131,13 @@ export function EmailCodeAuth({ next = "/dashboard", google = false, initialErro
           <button type="button" className="code-auth-link code-auth-muted" onClick={() => setDismissedAt(sent.at)}>Use a different email</button>
         </div>
       </>}
-    </section>
+    </section>;
+
+  if (variant === "modal") return card;
+  return <div className="code-auth-page">
+    <Link href="/" className="auth-logo" aria-label="The Ambition Archive, home">
+      <Image src="/logo/black_app_logo.svg" alt="" width={251} height={399} unoptimized loading="eager" />
+    </Link>
+    {card}
   </div>;
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Caveat, Inter } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -14,11 +13,12 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/logo/black_app_logo.svg", type: "image/svg+xml" }] },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+/* `auth` shows the sign-in card over the current page when a /login or /signup link is followed. */
+export default function RootLayout({ children, auth }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${caveat.variable}`}>
       <body>
-        <ToastProvider><SiteShell>{children}</SiteShell></ToastProvider>
+        <ToastProvider><SiteShell>{children}</SiteShell>{auth}</ToastProvider>
       </body>
     </html>
   );

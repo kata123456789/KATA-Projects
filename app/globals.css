@@ -1244,6 +1244,10 @@ h1, h2, h3 { font-family: inherit; }
 .code-auth-link:disabled { color: var(--muted-foreground); text-decoration: none; cursor: default; }
 .code-auth-muted { display: flex; margin-top: 4px; color: var(--muted-foreground); font-size: 14px; }
 @keyframes code-auth-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+/* The same card as a popup over the page that opened it, which shows through blurred. */
+.auth-modal { width: min(calc(100% - 32px), 440px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 12px; background: transparent; padding: 0; color: var(--foreground); box-shadow: 0 24px 60px -20px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.06); }
+.auth-modal::backdrop { background: rgb(255 255 255 / .35); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); }
+.auth-modal .code-auth-card { max-width: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .code-auth-card { animation: none; } }
 @media (min-width: 640px) { .code-auth-card { padding: 44px 32px 32px; } }
 @media (min-width: 900px) { .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); } .auth-panel { display: flex; } }
