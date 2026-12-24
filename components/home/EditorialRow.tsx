@@ -11,7 +11,7 @@ export function EditorialRow({ label, title, href, linkLabel, cards, compact = f
   return <Carousel label={label} className="home-editorial" heading={<h2>{title}</h2>}
     actions={<Link href={href} className="home-dark-button">{linkLabel}</Link>}>
     {cards.map(card => <li key={card.id} className={compact ? "home-editorial-item home-editorial-item-compact" : "home-editorial-item"}>
-      <EditorialCard card={card} compact={compact} ruled />
+      <EditorialCard card={card} compact={compact} />
     </li>)}
   </Carousel>;
 }
