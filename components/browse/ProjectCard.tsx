@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { isRecentlyPublished } from "@/lib/format/recent";
 import Image from "next/image";
 import { imageDeliveryProps } from "@/lib/media/public-url";
 import Link from "next/link";
@@ -24,7 +25,15 @@ function CoverFallback({ title, failed }: { title: string; failed: boolean }) {
   </div>;
 }
 
+const noSubscription = () => () => {};
+
+/** "New" depends on the visitor's clock, so it renders only after hydration (false on the server). */
+function useIsNew(publishedAt: string) {
+  return useSyncExternalStore(noSubscription, () => isRecentlyPublished(publishedAt, Date.now()), () => false);
+}
+
 export function ProjectCard({ project, save, eagerImage = false, showCategory = false }: ProjectCardProps) {
+  const isNew = useIsNew(project.publishedAt);
   const [imageFailed, setImageFailed] = useState(false);
   const [pending, setPending] = useState(false);
   const { announce } = useToast();
@@ -58,6 +67,7 @@ export function ProjectCard({ project, save, eagerImage = false, showCategory = 
       {project.cover && !imageFailed
         ? <Image src={project.cover.url} alt={project.cover.alt || `Cover photo for ${project.title}`} fill sizes="(min-width: 1200px) 25vw, (min-width: 640px) 50vw, 100vw" {...imageDeliveryProps(project.cover.url)} loading={eagerImage ? "eager" : "lazy"} className="object-cover" onError={() => setImageFailed(true)} />
         : <CoverFallback title={project.title} failed={imageFailed} />}
+      {isNew && <span className="project-card-new">New</span>}
       <LinkPending />
     </Link>
     <div className="project-card-body">
@@ -70,6 +80,7 @@ export function ProjectCard({ project, save, eagerImage = false, showCategory = 
       <p className="project-card-byline">By {project.authorByline?.trim() || "Student researcher"}</p>
       <p className="project-card-meta">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="project-card-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        {isNew && <span className="sr-only">New project, </span>}
         <time dateTime={project.publishedAt} suppressHydrationWarning>{published || String(project.projectYear)}</time>
         {showCategory && <><span aria-hidden="true">•</span><span>{project.category.name}</span></>}
       </p>

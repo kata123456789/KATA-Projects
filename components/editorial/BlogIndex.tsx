@@ -60,7 +60,7 @@ export function BlogIndex({ data }: { data: Page }) {
       <h1>The Ambition Archive blog</h1>
       <p>Guides on researching a question, coming up with project ideas and writing up your work.</p>
       <div className="blog-hero-actions">
-        <Link href="/discover" className="home-primary-button">Explore student projects</Link>
+        <Link href="/discover" className="blog-green-button">Explore student projects</Link>
         <Link href="/guidelines" className="blog-text-link">Read the publishing guidelines</Link>
       </div>
     </header>

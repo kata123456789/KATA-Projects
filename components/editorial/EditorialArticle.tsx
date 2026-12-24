@@ -44,7 +44,7 @@ export function EditorialArticle({ post, preview = false }: { post: EditorialPos
       <h2 id="editorial-cta-heading">Put it into practice</h2>
       <p>See how other students wrote up their research, then share your own project when it is ready.</p>
       <div className="editorial-cta-actions">
-        <Link href="/discover" className="home-primary-button">Explore student projects</Link>
+        <Link href="/discover" className="blog-green-button">Explore student projects</Link>
         <Link href="/blog" className="blog-text-link">More from the blog</Link>
       </div>
     </aside>}

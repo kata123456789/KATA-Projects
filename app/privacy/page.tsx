@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { googleSignInEnabled } from "@/lib/auth/google";
+import { newsletterEnabled } from "@/lib/newsletter";
 
 export const metadata: Metadata = {
   title: "Privacy draft | The Ambition Archive",
@@ -20,6 +21,10 @@ export default function PrivacyPage() {
       <h2 id="privacy-account">Account and project information</h2>
       <p>Student accounts sign in with an email address: each login sends a one-time code and sign-in link to it, and there is no password. Administrator accounts use an email address and password.{googleSignInEnabled() && " A student can instead sign in with Google; Google then shares the account’s email address, name and profile picture with the archive’s authentication provider, and the archive does not receive the Google password."} A display name is optional. The archive stores drafts, submitted research, uploaded media, review decisions and saved-project choices to provide those features. A chosen author byline appears with an approved published project; changing a profile name does not rewrite an older approved byline.</p>
     </section>
+    {newsletterEnabled() && <section className="info-section" aria-labelledby="privacy-newsletter">
+      <h2 id="privacy-newsletter">Newsletter</h2>
+      <p>If you sign up on the homepage, the archive stores your email address and the date you signed up, and uses them only to email you new guides and opportunities. You do not need an account. Every newsletter email has an unsubscribe link; using it deletes your address from the list. To limit abuse, the archive keeps an hourly count of sign-up attempts per connection, stored as a one-way code rather than your internet address, and deletes those counts after 48 hours.</p>
+    </section>}
     <section className="info-section" aria-labelledby="privacy-public">
       <h2 id="privacy-public">What becomes public</h2>
       <p>Visitors can read only a project&apos;s currently approved published version and its approved media. Drafts and versions waiting for review are not public. Before submitting, remove personal information from text, photos and PDFs. A public author byline and any details left in approved project content can be seen by visitors.</p>
