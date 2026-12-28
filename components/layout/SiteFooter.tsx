@@ -19,6 +19,7 @@ export function SiteFooter({ signedIn }: { signedIn: boolean }) {
     ] },
     { heading: "Archive", links: [
       { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact us" },
     ] },
   ];
 

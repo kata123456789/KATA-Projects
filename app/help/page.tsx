@@ -14,7 +14,7 @@ type Group = { id: string; title: string; questions: Question[] };
 /** Answers describe the archive as it actually behaves; keep them in step with the editor, review and media rules. */
 const groups: Group[] = [
   { id: "help-publishing", title: "Publishing a project", questions: [
-    { q: "Who can publish a project?", a: <p>Any student with an account can create a project. {googleSignInEnabled() ? "Sign up with your Google account, or with your email address and a password," : "Sign up with your email address and a password,"} then choose <strong>Publish</strong> in the header. Read the <Link href="/guidelines">submission guidelines</Link> before you begin.</p> },
+    { q: "Who can publish a project?", a: <p>Any student with an account can create a project. Log in or sign up with your email address, then choose <strong>Publish</strong> in the header. Read the <Link href="/guidelines">submission guidelines</Link> before you begin.</p> },
     { q: "What do I need before I start?", a: <>
       <p>The editor has four steps: Overview, Research, Media and Review. It helps to have these ready:</p>
       <ul>
@@ -64,7 +64,7 @@ export default function HelpPage() {
     <header className="info-intro">
       <p className="info-eyebrow">Help</p>
       <h1>Help and FAQ</h1>
-      <p className="info-lead">Answers to common questions about publishing your project, how review works, uploading files and managing your account.</p>
+      <p className="info-lead">Answers to common questions about publishing your project, how review works, uploading files and managing your account. Can&apos;t find what you need? <Link href="/contact">Contact us</Link>.</p>
     </header>
     <nav className="help-toc" aria-label="Help topics">
       <ul>{groups.map(group => <li key={group.id}><a href={`#${group.id}`}>{group.title}</a></li>)}</ul>
@@ -82,6 +82,7 @@ export default function HelpPage() {
       <Link href="/guidelines">Submission guidelines</Link>
       <Link href="/dashboard/projects/new">Create a project</Link>
       <Link href="/discover">Explore projects</Link>
+      <Link href="/contact">Contact us</Link>
     </nav>
   </article>;
 }

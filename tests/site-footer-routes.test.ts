@@ -3,7 +3,7 @@ import { showsSiteFooter } from "../components/layout/HideOnAuthRoutes";
 
 describe("site footer placement (marketing and editorial pages only)", () => {
   it("shows on marketing, policy and editorial pages", () => {
-    for (const path of ["/", "/about", "/guidelines", "/help", "/privacy", "/terms", "/categories", "/blog", "/blog/citing-sources", "/opportunities", "/opportunities/national-fair"]) {
+    for (const path of ["/", "/about", "/guidelines", "/help", "/contact", "/privacy", "/terms", "/categories", "/blog", "/blog/citing-sources", "/opportunities", "/opportunities/national-fair"]) {
       expect(showsSiteFooter(path), path).toBe(true);
     }
   });

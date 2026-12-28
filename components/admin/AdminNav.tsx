@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/admin/reviews", label: "Review queue" },
   { href: "/admin/reports", label: "Reports" },
+  { href: "/admin/messages", label: "Messages" },
   { href: "/admin/projects", label: "Published projects" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/opportunities", label: "Opportunities" },

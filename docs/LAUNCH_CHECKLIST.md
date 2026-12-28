@@ -2,7 +2,7 @@
 
 **Launch is blocked until every item below is done or explicitly waived by the owner.** In particular, the owner and a qualified legal reviewer must approve final Privacy and Terms text. The live policy pages are marked as drafts and excluded from indexing; keep those markings until the facts below are verified and approved.
 
-Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `docs/MEDIA_STORAGE_FOUNDATION.md`, `docs/AUTH_SETUP.md`, `docs/REPORTS_AND_UNPUBLICATION.md`, `docs/RESPONSIVE_QA.md`, `docs/ACCESSIBILITY_AUDIT.md`.
+Last reviewed: 27 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `docs/MEDIA_STORAGE_FOUNDATION.md`, `docs/AUTH_SETUP.md`, `docs/REPORTS_AND_UNPUBLICATION.md`, `docs/RESPONSIVE_QA.md`, `docs/ACCESSIBILITY_AUDIT.md`.
 
 ## 1. Owner and legal decisions (hard blockers)
 
@@ -11,10 +11,11 @@ Last reviewed: 9 December 2026. Sources: `docs/IMPLEMENTATION_PROGRESS.md`, `doc
 - [ ] **TODO(owner/legal):** Document the real data categories, purposes, service providers (Supabase, host, email/SMTP), security and request logging, access, any data transfers, and how accounts and projects are removed. State retention periods only once the actual practice is known.
 - [ ] **TODO(owner/legal):** Decide what licence contributors grant for displaying their work, whether visitors may reuse it, and how attribution, copyright complaints, privacy reports and removal disputes are handled.
 - [ ] **TODO(owner/legal):** Review the final terms, including any governing-law and dispute clauses the owner chooses. Do not publish a guessed jurisdiction or address.
-- [ ] Replace the draft Privacy and Terms with the approved text. Remove the draft-only `noindex` from `app/privacy/page.tsx` and `app/terms/page.tsx`, then check every policy, footer and menu link.
-- [ ] **TODO(owner):** Decide whether Newsletter and Contact us ship at launch (approved in principle, not built). If they ship: build them with a subscriber table, an admin inbox, rate limiting and policy coverage. If not: make sure no UI links to them.
-- [x] **Google sign-in approved (owner decision, 24 December 2026)** for students. Static Help and FAQ is built; a fuller Help Centre is not in scope.
-- [ ] **If Google sign-in ships at launch:** create a production Google OAuth client, enable the Google provider in the production Supabase project, publish the OAuth consent screen (app name The Ambition Archive, privacy and terms links), set `GOOGLE_SIGN_IN_ENABLED=true` in production and redeploy, then test new-account, existing-email linking, cancel and admin-refusal flows (see `docs/AUTH_SETUP.md`). Privacy text must name Google as a sign-in provider.
+- [ ] **Privacy and Terms rewritten as complete plain-language drafts (27 December 2026)** in `app/privacy/page.tsx` and `app/terms/page.tsx`. They describe what the archive actually does. Fill the nine blanks in `lib/legal.ts` (operator name and location, contact email, governing law, data protection authority, request response days, contact-message and moderation-record retention, effective date), have a qualified lawyer approve the text, then set `legalReviewComplete: true`. The draft notice and `noindex` then go automatically. Owner/legal should specifically confirm: the contributor licence (non-exclusive, while published) and visitor reuse (read, link, short quotes with credit); the under-18 approach (asks for parent/guardian permission but does not verify it, per the no-age-onboarding decision); whether Zimbabwe's data protection law requires more for children's data; and that there is no indemnity clause (left out deliberately, because many users are minors). Re-check every policy, footer and menu link after approval.
+- [x] **Newsletter deferred (owner decision, 27 December 2026).** Not built and not linked anywhere; revisit after launch.
+- [ ] **Contact us ships at launch (owner decision, 27 December 2026).** Built: `/contact` form → `POST /api/contact` (same-origin, honeypot, 3 messages an hour per hashed address) → private `contact_messages` table → admin inbox at `/admin/messages` (mark handled, reopen, delete; all audited without personal data). Still to do: apply migration `20261227090000_contact_messages.sql` to the test archive and run `tests/contact-permissions.sql`, then apply it to production; send a real message end to end; decide how long messages are kept and how admins learn a new one arrived (there is no email notification yet); and cover contact messages in the Privacy text.
+- [x] Static Help and FAQ is built; a fuller Help Centre is not in scope. (Google sign-in was approved on 24 December and cancelled on 27 December; see below.)
+- [x] ~~Google sign-in~~ **Cancelled (owner decision, 27 December 2026):** not needed now or planned. Keep `GOOGLE_SIGN_IN_ENABLED` unset in every environment and leave the Google provider off in production Supabase. Privacy text need not mention Google.
 
 ## 2. Security and safety blockers
 
