@@ -13,3 +13,6 @@ scripts/.generated-editorial-demo.sql
 scripts/.generated-demo-batch2.sql
 scripts/.generated-demo-refresh.sql
 .vercel
+
+# Local MCP server config (names the production Supabase project)
+.mcp.json
