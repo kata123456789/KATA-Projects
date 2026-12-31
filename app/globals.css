@@ -1678,15 +1678,46 @@ dialog.mobile-menu-dialog[open] { animation: motion-slide-down var(--motion-base
 .info-lead a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 .info-lead a:hover { color: var(--accent); }
 
-/* Privacy and Terms (/privacy, /terms). */
-.legal-updated { margin-top: 12px; color: var(--muted-foreground); font-size: 14px; }
+/* Privacy and Terms, after brilliant.org/privacy and /terms-of-use: an 800px document column of
+   14px text with bold headings, and on Terms a "Jump to..." list beside it (not sticky). */
 .legal-blank { padding: 1px 5px; border-radius: 4px; background: #fff3c4; color: #6b4e00; font-weight: 600; }
-.legal-summary { margin-top: 32px; padding: 22px 24px; border-radius: 8px; background: var(--accent-surface); }
-.legal-summary h2 { color: var(--brand); font-size: 14px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
-.legal-summary ul { margin-top: 12px; padding-left: 22px; list-style: disc; }
-.legal-summary li { margin-top: 6px; font-size: 16px; line-height: 1.6; }
-.legal-page .help-toc ul { gap: 6px; }
-.legal-page .info-section { scroll-margin-top: 88px; }
+.legal-doc { width: 100%; max-width: calc(800px + 2 * var(--page-gutter)); margin: 0 auto; padding: clamp(48px, 6vw, 80px) var(--page-gutter) clamp(72px, 8vw, 104px); color: #1a1a1a; font-size: 14px; line-height: 1.5; }
+.legal-doc-with-jump { max-width: calc(1200px + 2 * var(--page-gutter)); }
+@media (min-width: 1000px) {
+  .legal-doc-with-jump { display: grid; grid-template-columns: minmax(0, 800px) minmax(220px, 368px); gap: 32px; align-items: start; }
+}
+.legal-main { min-width: 0; }
+.legal-main h1 { font-size: clamp(30px, 4vw, 36px); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.legal-main p { margin-top: 12px; }
+.legal-main > p:first-of-type { margin-top: 20px; }
+.legal-effective strong, .legal-main strong { font-weight: 700; }
+.legal-draft-notice { padding: 12px 14px; border-left: 3px solid #1a1a1a; background: var(--surface-muted); }
+.legal-draft-notice strong { display: block; }
+.legal-snapshot-link, .legal-subtitle { display: inline-block; text-transform: uppercase; }
+.legal-snapshot-link { color: var(--brand); letter-spacing: .01em; }
+.legal-snapshot-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.legal-subtitle { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.legal-section { scroll-margin-top: 88px; }
+.legal-section h2 { margin-top: 48px; font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; scroll-margin-top: 88px; }
+.legal-doc-terms .legal-section h2 { font-size: 24px; text-transform: uppercase; }
+.legal-doc-terms .legal-snapshot h2 { text-transform: none; }
+.legal-section h2 + * { margin-top: 16px; }
+.legal-section ul { margin-top: 12px; padding-left: 24px; list-style: disc; }
+.legal-section li + li { margin-top: 8px; }
+.legal-main a:not(.legal-snapshot-link) { color: var(--brand); }
+.legal-main a:not(.legal-snapshot-link):hover { text-decoration: underline; text-underline-offset: 3px; }
+.legal-table-wrap { margin-top: 24px; overflow-x: auto; }
+.legal-table-wrap:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.legal-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.legal-table th, .legal-table td { padding: 8px; border: 1px solid #d9d9d9; text-align: left; vertical-align: middle; }
+.legal-table thead th { background: #f0f0f0; font-weight: 700; }
+.legal-table tbody th { font-weight: 400; }
+.legal-jump { margin-top: 48px; }
+@media (min-width: 1000px) { .legal-jump { margin-top: 0; } }
+.legal-jump h2 { font-size: 24px; font-weight: 700; line-height: 1.25; }
+.legal-jump li { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+.legal-jump a { color: var(--brand); }
+.legal-jump a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* About page (app/about/page.tsx): layout adapted from brilliant.org/about. */
 .about-page { overflow-x: clip; }

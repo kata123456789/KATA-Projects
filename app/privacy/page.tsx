@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ContactRoute, Fill, LegalDocument, type LegalSection } from "@/components/legal/LegalDocument";
+import { ContactRoute, Fill, LegalDocument, LegalTable, type LegalSection } from "@/components/legal/LegalDocument";
 import { legalPagesReady } from "@/lib/legal";
 
 export const metadata: Metadata = {
@@ -110,21 +110,35 @@ const sections: LegalSection[] = [
   </> },
 ];
 
+/** Each row restates the sections above; change both together. */
+const snapshotRows = [
+  ["Account details: email address, optional display name, sign-in times", "When you sign up, sign in or change Settings", "To sign you in and contact you about your account or projects", "Never public. Stored by Supabase; emails sent by Resend"],
+  ["Projects: text, images and the author name you choose", "You enter them in the project editor", "To keep your drafts, review what you submit and publish approved versions", "Public once approved. Stored by Supabase; delivered by Vercel"],
+  ["Review records and administrator logs", "Created when administrators review submissions or take action", "To keep moderation fair and accountable", "Administrators only"],
+  ["Saved projects", "When you bookmark a project", "So you can find it again", "Only you"],
+  ["Reports", "When you report a project; who sent it is not recorded", "To check possible problems; a hashed network address, kept 48 hours, limits abuse", "Administrators only"],
+  ["Contact messages: name, email, topic and message", "When you use the Contact us form", "To read and answer your message", "Administrators only"],
+  ["Technical information: network address, browser, pages requested", "Automatically when you visit", "To deliver the site, keep it secure and fix errors", "Short-term logs kept by Vercel and Supabase"],
+];
+
 export default function PrivacyPage() {
   return <LegalDocument
-    eyebrow="Policy"
-    title="Privacy"
-    lead="How The Ambition Archive collects, uses and protects information about students, visitors and anyone who contacts us."
-    summary={<>
-      <h2>The short version</h2>
+    variant="privacy"
+    title="Privacy Policy"
+    lead={<>
+      <p>The Ambition Archive is a public archive of student science projects from Zimbabwe. This policy explains how we collect, use and protect information about students, visitors and anyone who contacts us.</p>
+      <p>If you are a student under 18, or a parent or guardian, the <a href="#privacy-students">Students under 18</a> section explains how we look after students&apos; information and how a parent or guardian can ask us to remove a project or account.</p>
+    </>}
+    snapshot={{ id: "privacy-snapshot", title: "Privacy Snapshot", body: <>
+      <p>Here is a short summary of our privacy practices. Read the full policy above for the details.</p>
       <ul>
         <li>We collect your email, the projects you write and little else.</li>
         <li>Nothing is public until a reviewer approves it. Your email is never public.</li>
         <li>We do not sell your information, show ads or use tracking cookies.</li>
         <li>You can withdraw or delete your projects, and ask us to delete your account at any time.</li>
       </ul>
-    </>}
+      <LegalTable caption="Privacy snapshot" head={["Information", "How we collect it", "Why we use it", "Who can see it"]} rows={snapshotRows} />
+    </> }}
     sections={sections}
-    related={[{ href: "/terms", label: "Read the Terms" }, { href: "/contact?topic=privacy", label: "Make a privacy request" }, { href: "/guidelines", label: "Submission guidelines" }]}
   />;
 }

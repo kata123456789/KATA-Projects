@@ -15,30 +15,50 @@ export function ContactRoute({ topic = "privacy" }: { topic?: "privacy" | "gener
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
-export function LegalDocument({ eyebrow, title, lead, summary, sections, related }: {
-  eyebrow: string; title: string; lead: ReactNode; summary: ReactNode;
-  sections: LegalSection[]; related: { href: string; label: string }[];
+/**
+ * A policy page after brilliant.org/privacy and /terms-of-use: a plain document column with a
+ * bold effective date, and either an uppercase link to the snapshot at the end (Privacy) or a
+ * "Jump to..." list of sections beside the column that includes it (Terms).
+ */
+export function LegalDocument({ title, lead, snapshot, sections, jumpTo = false, variant }: {
+  title: string; lead: ReactNode; snapshot: { id: string; title: string; body: ReactNode };
+  sections: LegalSection[]; jumpTo?: boolean; variant: "privacy" | "terms";
 }) {
   const ready = legalPagesReady();
   const missing = missingLegalDetails().length;
-  return <article className="info-page legal-page">
-    <header className="info-intro">
-      <p className="info-eyebrow">{eyebrow}</p>
+  return <div className={`legal-doc legal-doc-${variant}${jumpTo ? " legal-doc-with-jump" : ""}`}>
+    <article className="legal-main">
       <h1>{title}</h1>
-      <p className="legal-updated">Effective <Fill field="effectiveDate" label="effective date" /></p>
-      <p className="info-lead">{lead}</p>
-      {!ready && <p className="info-review-notice" role="note"><strong>Draft: not yet in force.</strong> {missing > 0 ? `${missing} highlighted detail${missing === 1 ? "" : "s"} still need${missing === 1 ? "s" : ""} the owner's confirmation, and a` : "A"} qualified lawyer must approve this text before launch.</p>}
-    </header>
-    <aside className="legal-summary" aria-label="Summary">{summary}</aside>
-    <nav className="help-toc" aria-label={`${title} sections`}>
-      <ul>{sections.map((section, index) => <li key={section.id}><a href={`#${section.id}`}>{index + 1}. {section.title}</a></li>)}</ul>
-    </nav>
-    {sections.map((section, index) => <section key={section.id} className="info-section" aria-labelledby={section.id}>
-      <h2 id={section.id}>{index + 1}. {section.title}</h2>
-      {section.body}
-    </section>)}
-    <nav className="info-actions" aria-label={`${title} related pages`}>
-      {related.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
-    </nav>
-  </article>;
+      <p className="legal-effective"><strong>Effective as of: <Fill field="effectiveDate" label="effective date" /></strong></p>
+      {!ready && <p className="legal-draft-notice" role="note"><strong>Draft: not yet in force.</strong> {missing > 0 ? `${missing} highlighted detail${missing === 1 ? "" : "s"} still need${missing === 1 ? "s" : ""} the owner's confirmation, and a` : "A"} qualified lawyer must approve this text before launch.</p>}
+      {!jumpTo && <p><a href={`#${snapshot.id}`} className="legal-snapshot-link">{snapshot.title}</a></p>}
+      {lead}
+      {sections.map(section => <section key={section.id} className="legal-section" aria-labelledby={section.id}>
+        <h2 id={section.id}>{section.title}</h2>
+        {section.body}
+      </section>)}
+      <section className="legal-section legal-snapshot" aria-labelledby={snapshot.id}>
+        <h2 id={snapshot.id}>{snapshot.title}</h2>
+        {snapshot.body}
+      </section>
+    </article>
+    {jumpTo && <nav className="legal-jump" aria-label={`${title} sections`}>
+      <h2>Jump to...</h2>
+      <ul>
+        {sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}
+        <li><a href={`#${snapshot.id}`}>{snapshot.title}</a></li>
+      </ul>
+    </nav>}
+  </div>;
+}
+
+/** A scrollable table for snapshot summaries; the wrapper keeps wide tables usable on phones. */
+export function LegalTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+  return <div className="legal-table-wrap" role="region" aria-label={caption} tabIndex={0}>
+    <table className="legal-table">
+      <caption className="sr-only">{caption}</caption>
+      <thead><tr>{head.map(cell => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+      <tbody>{rows.map((row, index) => <tr key={index}>{row.map((cell, i) => i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody>
+    </table>
+  </div>;
 }

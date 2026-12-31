@@ -93,19 +93,22 @@ const sections: LegalSection[] = [
 
 export default function TermsPage() {
   return <LegalDocument
-    eyebrow="Policy"
-    title="Terms"
-    lead="The rules for browsing The Ambition Archive and publishing your science projects on it."
-    summary={<>
-      <h2>The short version</h2>
+    variant="terms"
+    title="Terms of Use"
+    jumpTo
+    lead={<>
+      <p className="legal-subtitle">The Ambition Archive terms of use</p>
+      <p>These terms set the rules for browsing The Ambition Archive and publishing your science projects on it. Please read them before you create an account or submit a project.</p>
+    </>}
+    snapshot={{ id: "terms-snapshot", title: "The Short Version", body: <>
+      <p>A summary to help you read these terms. The full terms above are what apply.</p>
       <ul>
         <li>Your project stays yours. You let us show it on the archive while it is published.</li>
         <li>Only submit work that is yours or that you have permission to share, and describe it honestly.</li>
         <li>Every project is reviewed before it is public, and we can remove anything that breaks the rules.</li>
         <li>Others may read and quote your project with credit, but not copy or republish it without asking you.</li>
       </ul>
-    </>}
+    </> }}
     sections={sections}
-    related={[{ href: "/privacy", label: "Read the Privacy policy" }, { href: "/guidelines", label: "Submission guidelines" }, { href: "/contact", label: "Contact us" }]}
   />;
 }
