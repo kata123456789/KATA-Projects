@@ -32,11 +32,11 @@ export function HideOnAuthRoutes({ children }: { children: ReactNode }) {
 
 /**
  * The footer follows mobbin.com: it closes marketing and editorial pages (home, about, contact, policies,
- * the categories directory, blog, opportunities) but never the browsing product (Discover, a
+ * the categories directory, blog, opportunities, the Resource Hub) but never the browsing product (Discover, a
  * category's project grid, project pages), the student workspace, auth pages or the admin portal.
  */
-const FOOTER_PAGES = ["/", "/about", "/guidelines", "/help", "/contact", "/privacy", "/terms", "/categories", "/blog", "/opportunities"] as const;
-const FOOTER_SECTIONS = ["/blog/", "/opportunities/"] as const;
+const FOOTER_PAGES = ["/", "/about", "/guidelines", "/help", "/contact", "/privacy", "/terms", "/categories", "/blog", "/opportunities", "/resources"] as const;
+const FOOTER_SECTIONS = ["/blog/", "/opportunities/", "/resources/"] as const;
 
 export function showsSiteFooter(pathname: string) {
   return (FOOTER_PAGES as readonly string[]).includes(pathname) || FOOTER_SECTIONS.some(prefix => pathname.startsWith(prefix));

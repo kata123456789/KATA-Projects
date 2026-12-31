@@ -12,6 +12,7 @@ import { AccountMenu } from "./AccountMenu";
 const infoLinks = [
   { href: "/opportunities", label: "Opportunities" },
   { href: "/blog", label: "Blog" },
+  { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
   { href: "/guidelines", label: "Guidelines" },
   { href: "/help", label: "Help" },
