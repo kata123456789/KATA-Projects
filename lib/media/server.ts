@@ -46,9 +46,15 @@ async function sessionActor(admin: SupabaseClient, session: SupabaseClient, role
   if (error || !user) return null;
   const { data: profile, error: profileError } = await admin.from("profiles")
     .select("role, account_status").eq("id", user.id).maybeSingle();
+  // A failed lookup is a server fault (for example a wrong SUPABASE_SECRET_KEY), not
+  // a signed-out visitor: say so instead of telling a signed-in student to sign in.
+  if (profileError) {
+    console.error("[media] profile lookup failed", profileError.code ?? "", profileError.message);
+    throw new MediaAccessError("Media is temporarily unavailable. Please try again later.", 503);
+  }
   // Each cookie only carries its own kind of account: student sessions never act
   // as admins, and the admin session never acts as a student.
-  if (profileError || !profile || profile.role !== role) return null;
+  if (!profile || profile.role !== role) return null;
   return { id: user.id, role: profile.role, accountStatus: profile.account_status };
 }
 
