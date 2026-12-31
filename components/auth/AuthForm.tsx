@@ -13,7 +13,7 @@ const initial: AuthFormState = {};
 
 function Submit({ label }: { label: string }) {
   const { pending } = useFormStatus();
-  return <><button type="submit" disabled={pending} aria-busy={pending} className="auth-submit min-h-11 w-full rounded-sm bg-primary px-4 py-2.5 font-medium text-primary-foreground hover:bg-primary-hover">{pending ? "Please wait…" : label}</button><span role="status" className="sr-only">{pending ? `${label} in progress…` : ""}</span></>;
+  return <><button type="submit" disabled={pending} aria-busy={pending} className="auth-submit min-h-11 w-full rounded-full bg-primary px-4 py-2.5 font-medium text-primary-foreground hover:bg-primary-hover">{pending ? "Please wait…" : label}</button><span role="status" className="sr-only">{pending ? `${label} in progress…` : ""}</span></>;
 }
 
 export function AuthForm({ mode, next = "/admin/reviews", initialState }: { mode: Mode; next?: string; initialState?: AuthFormState }) {

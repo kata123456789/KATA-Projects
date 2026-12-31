@@ -52,7 +52,7 @@ export function Popover({ label, options, value, onValueChange, disabled, classN
     <button ref={trigger} type="button" disabled={disabled} aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen(!open)} onKeyDown={event => {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); setOpen(true); }
       if (event.key === "Escape") setOpen(false);
-    }} className="inline-flex min-h-11 min-w-11 items-center justify-between gap-3 rounded-md bg-surface-muted px-4 py-2 text-sm font-medium hover:bg-surface-hover">
+    }} className="inline-flex min-h-11 min-w-11 items-center justify-between gap-3 rounded-full bg-surface-muted px-4 py-2 text-sm font-medium hover:bg-surface-hover">
       {label}<svg aria-hidden="true" className="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="m4 7 6 6 6-6"/></svg>
     </button>
     {open && <div id={id} role="menu" aria-label={label} onKeyDown={onMenuKeyDown} className="absolute right-0 z-30 mt-2 min-w-48 rounded-md border border-border bg-background p-1 shadow-sm">

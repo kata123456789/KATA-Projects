@@ -217,14 +217,14 @@ export function SiteHeader({ viewer, categories = [] }: { viewer: Viewer; catego
         {/* On phones Publish moves into the avatar menu (students) or the menu panel (guests). */}
         <Link href={publishHref} className="site-publish site-publish-header">Publish</Link>
         {viewer.account && <AccountMenu account={viewer.account} />}
-        {!viewer.account && <button ref={mobileTrigger} type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls={mobileId} onClick={() => setMobileOpen(open => !open)} className="inline-flex size-11 items-center justify-center rounded-md md:hidden">
+        {!viewer.account && <button ref={mobileTrigger} type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls={mobileId} onClick={() => setMobileOpen(open => !open)} className="inline-flex size-11 items-center justify-center rounded-full md:hidden">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={mobileOpen ? "M5 5l14 14M19 5 5 19" : "M4 7h16M4 12h16M4 17h16"} /></svg>
         </button>}
       </div>
     </div>
     {mobileOpen &&
       <dialog ref={mobilePanel} id={mobileId} aria-label="Navigation menu" onKeyDown={trapDialogFocus} onCancel={event => { event.preventDefault(); setMobileOpen(false); }} onClick={event => { if (event.target === mobilePanel.current) setMobileOpen(false); }} className="mobile-menu-dialog fixed inset-x-0 top-0 z-50 m-0 w-full max-w-none max-h-[100dvh] overflow-y-auto border-0 border-b border-border bg-surface-raised p-4 shadow-sm md:hidden">
-        <div className="mb-2 flex items-center justify-between"><span className="text-sm font-semibold">Menu</span><button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="inline-flex size-11 items-center justify-center rounded-md text-2xl">×</button></div>
+        <div className="mb-2 flex items-center justify-between"><span className="text-sm font-semibold">Menu</span><button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="inline-flex size-11 items-center justify-center rounded-full text-2xl">×</button></div>
         <MobileMenu viewer={viewer} close={() => setMobileOpen(false)} />
       </dialog>}
   </header>;

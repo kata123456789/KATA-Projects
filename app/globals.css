@@ -1883,3 +1883,26 @@ main:has(.about-page) ~ .site-footer { margin-top: 0; }
 .help-also a:hover { text-decoration-color: currentColor; }
 .help-page-article .help-still { border-top: 0; padding-top: 0; }
 @media (prefers-reduced-motion: reduce) { .help-hero h1 { animation: none; } }
+
+/* Pill-shaped buttons, after brilliant.org. Kept last so it wins over the
+   earlier per-component radii; icon-only square buttons become circles.
+   Panels, cards, form fields, tabs and nav links keep their own radii. */
+.site-publish, .site-icon-link,
+.home-primary-button, .home-outline-button, .home-dark-button, .home-carousel-buttons button,
+.home-empty a, .home-empty button, .home-pagination a, .home-pagination button, .home-skeleton-button,
+.info-actions a, .info-actions button,
+.browse-apply, .browse-query button, .browse-filter-toggle, .browse-close, .project-show-more button, .project-bookmark,
+.saved-page-empty a,
+.project-media-nav, .project-detail-save, .project-detail-share a, .project-detail-share button, .project-detail-report-action > button,
+.report-dialog-actions button, .report-dialog-close,
+.dashboard-create, .dashboard-empty a, .dashboard-project-actions a,
+.editor-primary, .editor-secondary, .editor-danger, .media-card-actions button,
+.preview-banner-actions a,
+.settings-submit, .settings-signout,
+.auth-submit, .auth-google, .code-auth-submit, .code-auth-secondary,
+.contact-submit, .contact-sent-actions button, .contact-sent-actions a,
+.editorial-official-link, .editorial-pagination a,
+.admin-shell-logout, .admin-category-secondary, .admin-refresh, .admin-review-action, .admin-pagination a,
+.admin-decision-actions button, .admin-decision-confirm-actions button,
+.admin-project-search button, .admin-moderation-actions button,
+.help-band-button, .about-secondary-button { border-radius: 999px; }
