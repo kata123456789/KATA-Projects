@@ -5,7 +5,7 @@
  *
  * Keep the guides general and accurate. Do not state competition rules, syllabus requirements or
  * statistics the archive cannot back up, and keep the "Publishing on the archive" guides in step
- * with the editor, media and review rules (see `app/help/page.tsx`).
+ * with the editor, media and review rules (see `lib/help/articles.ts`).
  */
 
 export type ResourceGuide = { slug: string; title: string; summary: string; body: string };
@@ -492,7 +492,7 @@ Upload only photos and files you made, or have permission to share. If someone e
 
 ## Changed your mind?
 
-You can withdraw a project you published. It leaves the public archive and becomes a private draft again. If you spot a problem with someone else's project, use **Report** on its page. See [Help and FAQ](/help) for more.`,
+You can withdraw a project you published. It leaves the public archive and becomes a private draft again. If you spot a problem with someone else's project, use **Report** on its page. See the [Help Center](/help) for more.`,
       },
     ],
   },

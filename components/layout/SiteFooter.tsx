@@ -16,7 +16,7 @@ export function SiteFooter({ signedIn }: { signedIn: boolean }) {
       { href: publishHref, label: "Publish a project" },
       { href: "/guidelines", label: "Submission guidelines" },
       { href: "/resources", label: "Resource Hub" },
-      { href: "/help", label: "Help and FAQ" },
+      { href: "/help", label: "Help Center" },
     ] },
     { heading: "Archive", links: [
       { href: "/about", label: "About" },

@@ -29,6 +29,6 @@ export default async function ResourcesPage() {
       <p>Practical guides for every stage of a science project, from your first question to publishing your work.</p>
     </header>
     <ResourceHub cards={cards} />
-    <p className="resource-help">Still need help? Read the <Link href="/help">Help and FAQ</Link> or <Link href="/contact">contact us</Link>.</p>
+    <p className="resource-help">Still need help? Read the <Link href="/help">Help Center</Link> or <Link href="/contact">contact us</Link>.</p>
   </div>;
 }

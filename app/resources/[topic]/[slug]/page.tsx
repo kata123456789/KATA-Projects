@@ -39,7 +39,7 @@ export default async function ResourceGuidePage({ params }: Props) {
         <h2 id="resource-related-heading">More in {topic.title}</h2>
         <ul>{related.map(item => <li key={item.slug}><Link href={resourcePath(topic.slug, item.slug)}>{item.title}</Link></li>)}</ul>
       </aside>}
-      <p className="resource-help">Still need help? Read the <Link href="/help">Help and FAQ</Link> or <Link href="/contact">contact us</Link>.</p>
+      <p className="resource-help">Still need help? Read the <Link href="/help">Help Center</Link> or <Link href="/contact">contact us</Link>.</p>
     </article>
   </div>;
 }

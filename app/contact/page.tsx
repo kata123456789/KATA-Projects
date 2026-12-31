@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<{ topic?: string }> };
 
 const shortcuts = [
-  { title: "Find a quick answer", body: "Publishing, review, uploads and your account are covered in the FAQ.", href: "/help", label: "Help and FAQ" },
+  { title: "Find a quick answer", body: "Publishing, review, uploads and your account are covered in the Help Center.", href: "/help", label: "Help Center" },
   { title: "Report a project", body: "Concerned about a specific project? Use Report on its page so we can review it quickly.", href: "/discover", label: "Find the project" },
   { title: "Before you publish", body: "Read what makes a project ready for review, and what to remove first.", href: "/guidelines", label: "Submission guidelines" },
 ];

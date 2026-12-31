@@ -3,7 +3,7 @@ import { showsSiteFooter } from "../components/layout/HideOnAuthRoutes";
 
 describe("site footer placement (marketing and editorial pages only)", () => {
   it("shows on marketing, policy and editorial pages", () => {
-    for (const path of ["/", "/about", "/guidelines", "/help", "/contact", "/privacy", "/terms", "/categories", "/blog", "/blog/citing-sources", "/opportunities", "/opportunities/national-fair", "/resources", "/resources/starting-a-project", "/resources/starting-a-project/choosing-a-research-question"]) {
+    for (const path of ["/", "/about", "/guidelines", "/help", "/contact", "/privacy", "/terms", "/categories", "/blog", "/blog/citing-sources", "/opportunities", "/opportunities/national-fair", "/help/publishing", "/help/publishing/how-do-i-submit", "/resources", "/resources/starting-a-project", "/resources/starting-a-project/choosing-a-research-question"]) {
       expect(showsSiteFooter(path), path).toBe(true);
     }
   });
