@@ -31,13 +31,13 @@ export function DisplayNameSettings({ displayName, idPrefix = "settings" }: { di
   </section>;
 }
 
-/** Students sign in with an emailed code or Google, so there is no password to manage. */
+/** Students sign in with an emailed code, so there is no password to manage. */
 export function SignInSettings({ email, idPrefix = "settings" }: { email: string; idPrefix?: string }) {
   return <section className="settings-section" aria-labelledby={`${idPrefix}-security`}>
     <h2 id={`${idPrefix}-security`}>Sign-in</h2>
     <p>Your email is used for sign-in and is not displayed as a project author name.</p>
     <p className="settings-email"><span>Email</span><strong>{email}</strong></p>
-    <p>There’s no password to remember. Each time you log in we email a one-time code and sign-in link to this address. If you use Google with the same address, that works too.</p>
+    <p>There’s no password to remember. Each time you log in we email a one-time code and sign-in link to this address.</p>
   </section>;
 }
 
