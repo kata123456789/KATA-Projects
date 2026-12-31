@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { EditorialKind } from "@/lib/validation/editorial";
+import { readingMinutes } from "@/lib/format/reading-time";
 
 export type EditorialCard = {
   id: string;
@@ -17,6 +18,8 @@ export type EditorialCard = {
   eventStartsOn: string | null;
   eventEndsOn: string | null;
   publishedAt: string | null;
+  /** Only set when the list was loaded with reading times (the blog feed). */
+  readingMinutes?: number;
 };
 
 export type EditorialPost = EditorialCard & { body: string; externalUrl: string | null; updatedAt: string };
@@ -65,11 +68,12 @@ export function parseEditorialPage(value: unknown) {
   return page >= 1 ? page : 1;
 }
 
-export async function getPublishedEditorial(kind: EditorialKind, page = 1, pageSize = EDITORIAL_PAGE_SIZE) {
+export async function getPublishedEditorial(kind: EditorialKind, page = 1, pageSize = EDITORIAL_PAGE_SIZE, { withReadingTime = false } = {}) {
   const client = await createSupabaseServerClient();
   const from = (page - 1) * pageSize;
+  // Bodies are read only to count words on the server; cards never carry them.
   const { data, error, count } = await client.from("editorial_posts")
-    .select(PUBLIC_COLUMNS, { count: "exact" })
+    .select(withReadingTime ? `${PUBLIC_COLUMNS},body` : PUBLIC_COLUMNS, { count: "exact" })
     .eq("kind", kind).eq("is_published", true)
     .order("published_at", { ascending: false }).order("id", { ascending: true })
     .range(from, from + pageSize - 1);
@@ -79,7 +83,7 @@ export async function getPublishedEditorial(kind: EditorialKind, page = 1, pageS
   const total = count ?? 0;
   return {
     outOfRange: page > 1 && !(data ?? []).length,
-    items: ((data ?? []) as Row[]).map(toCard),
+    items: ((data ?? []) as unknown as Row[]).map(row => withReadingTime ? { ...toCard(row), readingMinutes: readingMinutes(row.body ?? "") } : toCard(row)),
     page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)),
   };
 }

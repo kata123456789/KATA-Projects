@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EditorialArticle } from "@/components/editorial/EditorialArticle";
+import { BlogArticle } from "@/components/blog/BlogArticle";
 import { getPublishedEditorialBySlug } from "@/lib/data/editorial";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -13,5 +13,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const post = await getPublishedEditorialBySlug("blog_post", (await params).slug);
   if (!post) notFound();
-  return <EditorialArticle post={post} />;
+  return <BlogArticle post={post} />;
 }
